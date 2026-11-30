@@ -11,7 +11,7 @@ from the bib_p2.tex text.
 
 RSC style (rsc.org author guidelines for Chemical Science, read live 2026-12-01): Vancouver numbering in order of
 first citation; "A. Name, B. Name and C. Name, Journal Title, year, volume, page/article number(s), DOI";
-journal abbreviations from CASSI (Crossref's short container title, which is the ISO 4 form, is used; where
+year bold and volume italic (RSC house style); journal abbreviations from CASSI (Crossref's short container title, which is the ISO 4 form, is used; where
 Crossref has none the full title is printed, as the guidelines allow); article titles omitted for journal
 articles; preprints "A. Name, ChemRxiv/arXiv, year, preprint, DOI"; data "A. Name, Repository, Title, year, DOI".
 References cited only in the ESI are listed after those of the main text (as the guidelines allow), and the data
@@ -87,6 +87,10 @@ KNOWN_DIFF = {
     "ruan2026": "Crossref's first date is the 2025 online date; the issue (vol. 6) is 2026, as printed",
     "yu2026": "Crossref's first date is the 2025 online date; the issue (vol. 6) is 2026, as printed",
 }
+# Author lists printed where the Crossref record is malformed (all capitals, or a given name read as family name).
+AUTHORS = {"vajda1989": "S. Vajda, H. Rabitz, E. Walter and Y. Lecourtier",
+           "servia2024": "M. "+BS+"'{A}. de Carvalho Servia, I. O. Sandoval, K. K. Hii, K. Hellgardt, D. Zhang and "
+                         "E. A. del Rio Chanona"}
 # Year printed where it differs from Crossref's first date (the volume's year, as in the audited bib entry).
 YEAR = {"ruan2026": "2026", "yu2026": "2026"}
 
@@ -125,6 +129,7 @@ def fetch(doi):
 
 
 def initials(given):
+    given = re.sub(r"\([^)]*\)", " ", given)   # "K. K. (M. )" -> "K. K."
     out = []
     for part in re.split(r"\s+", given.strip()):
         if not part:
@@ -139,7 +144,7 @@ def tex(s):
            "é": BS + "'{e}", "è": BS + "`{e}", "á": BS + "'{a}", "ó": BS + "'{o}", "í": BS + "'{i}",
            "ö": BS + '"{o}', "ü": BS + '"{u}', "ä": BS + '"{a}', "ñ": BS + "~{n}", "ç": BS + "c{c}",
            "ğ": BS + "u{g}", "ş": BS + "c{s}", "ı": BS + "i{}", "Ö": BS + '"{O}', "Ü": BS + '"{U}',
-           "ø": BS + "o{}", "ł": BS + "l{}", "å": BS + "aa{}", "ã": BS + "~{a}", "ô": BS + "^{o}"}
+           "ø": BS + "o{}", "Á": BS + "'{A}", "É": BS + "'{E}", "à": BS + "`{a}", "ë": BS + '"{e}', "ï": BS + '"{i}', "č": BS + "v{c}", "ć": BS + "'{c}", "š": BS + "v{s}", "ž": BS + "v{z}", "ř": BS + "v{r}", "ł": BS + "l{}", "å": BS + "aa{}", "ã": BS + "~{a}", "ô": BS + "^{o}"}
     s = s.replace(BS, "")
     for a, b in rep.items():
         s = s.replace(a, b)
@@ -171,7 +176,7 @@ def fmt(key, ent, rec):
     if key in MANUAL:
         return MANUAL[key]
     doi = ent["doi"]
-    authors = tex(author_list(rec))
+    authors = AUTHORS.get(key) or tex(author_list(rec))
     typ = rec.get("type", "")
     year = YEAR.get(key) or year_of(rec)
     title = tex(re.sub(r"<[^>]+>", "", (rec.get("title") or [""])[0]))
@@ -194,9 +199,9 @@ def fmt(key, ent, rec):
     jour = tex(CASSI.get(full) or html.unescape(short or full))
     vol = rec.get("volume", "")
     pages = (rec.get("page") or rec.get("article-number") or "").replace("-", "--")
-    s = f"{authors}, {BS}textit{{{jour}}}, {year}"
+    s = f"{authors}, {BS}textit{{{jour}}}, {BS}textbf{{{year}}}"
     if vol:
-        s += f", {BS}textbf{{{vol}}}"
+        s += f", {BS}textit{{{vol}}}"
     if pages:
         s += f", {pages}"
     return s + f", DOI: {doi}."
