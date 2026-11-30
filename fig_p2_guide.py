@@ -78,7 +78,8 @@ def main():
         y -= 1.0
         first = False
     y -= 0.4
-    ax.text(X0 + 0.05, y + 0.55, "published columns (Supplementary Table 1)", fontsize=6.3, fontweight="bold")
+    ax.text(X0 + 0.05, y + 0.55, "published columns (" + ("Table S1" if S.TARGET == "rsc" else "Supplementary Table 1") + ")",
+            fontsize=6.3, fontweight="bold")
     for src, v in sorted(PRAC.items(), key=lambda kv: kv[1]["Da_low"]):
         ax.plot([np.log10(v["Da_low"]), np.log10(v["Da_high"])], [y, y], color=S.C["dark"], lw=3.0,
                 solid_capstyle="butt")
