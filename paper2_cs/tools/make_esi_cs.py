@@ -1,0 +1,55 @@
+"""Write paper2_cs/esi_body.tex and paper2_cs/esi_figs.tex for the Chemical Science version.
+
+The ESI text stays single-sourced: esi_body.tex is paper2/supplementary.tex with RSC-style labels
+(Supplementary Table N -> Table SN, Supplementary Note N -> Note SN, Extended Data Fig. N -> Fig. SN), and
+esi_figs.tex holds the nine former Extended Data figures as Figs. S1-S9 with their captions copied from
+paper2/article.tex, drawn at RSC widths (paper2_cs/figures/). Nothing else in the text is changed; the build
+(paper2_cs/build_cs.py) checks the SI numbers against the results files as the Nature build does.
+
+    python paper2_cs/tools/make_esi_cs.py
+"""
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CS = os.path.dirname(HERE)
+ROOT = os.path.dirname(CS)
+BS = chr(92)
+
+
+def relabel(t):
+    t = re.sub(r"Supplementary(\s+|~)Table(\s+|~)(\d)", lambda m: "Table" + m.group(2) + "S" + m.group(3), t)
+    t = re.sub(r"Supplementary(\s+|~)Notes(\s+|~)(\d)(\s+and(?:\s+|~))(\d)",
+               lambda m: "Notes" + m.group(2) + "S" + m.group(3) + m.group(4) + "S" + m.group(5), t)
+    t = re.sub(r"Supplementary(\s+|~)Note(\s+|~)(\d)", lambda m: "Note" + m.group(2) + "S" + m.group(3), t)
+    t = re.sub(r"Extended(\s+|~)Data(\s+|~)Figs\.(\s+|~)(\d)(\s+and(?:\s+|~))(\d)",
+               lambda m: "Figs." + m.group(3) + "S" + m.group(4) + m.group(5) + "S" + m.group(6), t)
+    t = re.sub(r"Extended(\s+|~)Data(\s+|~)Fig\.(\s+|~)(\d)", lambda m: "Fig." + m.group(3) + "S" + m.group(4), t)
+    return t
+
+
+def main():
+    sup = open(os.path.join(ROOT, "paper2", "supplementary.tex"), encoding="utf-8").read()
+    body = relabel(sup)
+    left = re.findall(r"Supplementary\s+(?:Table|Note|Fig)|Extended\s+Data", re.sub(r"(?m)(?<!\\)%.*$", "", body))
+    assert not left, f"labels not converted: {left[:5]}"
+    open(os.path.join(CS, "esi_body.tex"), "w", encoding="utf-8").write(
+        "% written by paper2_cs/tools/make_esi_cs.py from paper2/supplementary.tex; do not edit by hand\n" + body)
+
+    art = open(os.path.join(ROOT, "paper2", "article.tex"), encoding="utf-8").read()
+    ed = art[art.index(BS + "renewcommand{" + BS + "figurename}{Extended Data Fig.}"):art.index(BS + "end{document}")]
+    figs = re.findall(r"(" + re.escape(BS) + r"begin\{figure\}.*?" + re.escape(BS) + r"end\{figure\})", ed, flags=re.S)
+    assert len(figs) == 9, f"expected 9 Extended Data figures, found {len(figs)}"
+    out = ["% written by paper2_cs/tools/make_esi_cs.py from the Extended Data of paper2/article.tex; do not edit",
+           BS + "renewcommand{" + BS + "thefigure}{S" + BS + "arabic{figure}}",
+           BS + "setcounter{figure}{0}"]
+    for f in figs:
+        f = f.replace("[p]", "[htbp]").replace(BS + "makebox[" + BS + "textwidth][c]{", "{")
+        f = re.sub(r"includegraphics\{(fig_ed[^}]*)\}", lambda m: "includegraphics{figures/" + m.group(1) + "}", f)
+        out.append(relabel(f))
+    open(os.path.join(CS, "esi_figs.tex"), "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+    print("wrote esi_body.tex and esi_figs.tex")
+
+
+if __name__ == "__main__":
+    main()

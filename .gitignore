@@ -47,3 +47,8 @@ kaggle_e13/queue.log
 
 kaggle_e14/out/
 kaggle_e14/queue.log
+
+# Chemical Science version: LaTeX build products (PDFs tracked)
+paper2_cs/*.aux
+paper2_cs/*.log
+paper2_cs/*.out

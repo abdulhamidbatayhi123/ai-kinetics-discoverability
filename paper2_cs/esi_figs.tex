@@ -1,0 +1,98 @@
+% written by paper2_cs/tools/make_esi_cs.py from the Extended Data of paper2/article.tex; do not edit
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\setcounter{figure}{0}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed1_h2b_langmuir.pdf}}
+\caption{\textbf{Every slice of the confirmatory test, Langmuir sorbent.} Fraction of the 45
+estimation replicates in which the best method recovered the law (blue circles) and in which $k$
+was identifiable (vermilion open squares), against $\log_{10}\Da$; rows, noise $\sigma$ and
+isotherm error $\varepsilon$; columns, P\'eclet number. Smooth curves are the pre-registered falling-logistic fits, drawn only where the fit crosses 50\,\%
+inside the grid; otherwise the measured fractions are joined, and they may cross 50\,\% without
+defining a boundary. The square beside each panel gives the verdict (dark grey, \verdict{discovery fails
+before identifiability}; light grey, no boundary on the grid for one of the two) and the number
+gives the gap in decades.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed2_h2b_step.pdf}}
+\caption{\textbf{Every slice of the confirmatory test, MOF-303-like step isotherm.} As Fig.~S1.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed3_ident.pdf}}
+\caption{\textbf{Accuracy of the O1 identifiability estimator, and the confirmatory test without
+the top two levels (post hoc).} \textbf{a}, Median ratio of the
+estimated to the true $k$ with exact data ($\sigma = \varepsilon = 0$), against $\Da$, for both
+isotherms and three P\'eclet numbers; dark band, 0.9 to 1.1; light band, the criterion's
+$[0.5, 2]$. \textbf{b}, For the 37 slices with a verdict, the gap against the gap computed from the
+highest level up to $\Da = 100$ at which $k$ was identifiable in half the replicates (so without
+$\Da = 316$ and 1,000); dashed lines, the $-0.25$ decade threshold.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed4_h2a.pdf}}
+\caption{\textbf{The error-ratio test (H2a) could not be decided.} \textbf{a}, Success of the best
+method in each condition against $R = \delta/\varepsilon_{\mathrm{eff}}$, the realised driving
+force over the combined observation and isotherm error, on probes with uptake (O1, dark blue) and
+without (O2, light blue); points, binned fractions; curves, logistic fits. \textbf{b}, The 50\,\%
+crossing $R^{*}$ of each condition with its 95\,\% interval; one of the twelve conditions crosses;
+green band and dashed line, the pre-registered 0.5- and 1-decade spread thresholds measured from that crossing.
+\textbf{c}, The pre-registered decision regions for the spread of $\log_{10}R^{*}$; with fewer
+than two crossings, the test has no verdict.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed5_methods.pdf}}
+\caption{\textbf{Every method against $\Da$, and the methods outside the confirmatory pool.}
+\textbf{a}--\textbf{d}, Fraction of the 45 estimation replicates in which each method recovered
+the law, at $\Pe \approx 94$, with 2\,\% noise and an exact isotherm (\textbf{a}, Langmuir;
+\textbf{b}, step) and with 0.5\,\% noise and 2\,\% isotherm error (\textbf{c}, \textbf{d}); each
+panel lists the methods with no success at any $\Da$. \textbf{e}, Slow-manifold discovery against
+its own target, pooled over noise, isotherm error and P\'eclet number. \textbf{f}, The
+Kolmogorov--Arnold network (KAN; exploratory, declared before the verdicts; 0 of 216 fits) and the
+neural-network demonstration (one replicate per level).}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed6_reaction.pdf}}
+\caption{\textbf{A second system: a reversible reaction in a stirred tank (post hoc).} Fraction of
+the 45 estimation replicates in which the best discovery method recovered the law (blue circles)
+and in which $k$ was identifiable (vermilion open squares), against $\log_{10}\Da$ with $\Da = k\,
+\tau$, for unequal feeds (E12b); \textbf{a}--\textbf{d}, noise 0.5 or 2\,\% and an exact or 2\,\% wrong equilibrium
+constant. Triangles: the panel's selected method (named in the panel) on the noise-free trajectory
+with the exact equilibrium constant, filled where it recovers the law (post hoc). The declared
+positive control failed, so no gap is read. Lines join the measured fractions.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed7_h2d.pdf}}
+\caption{\textbf{Loading-dependent rate (H2d, exploratory).} MOF-303-like step isotherm, with a
+rate falling to 20\,\% of its value across the step. Best success over the six sparse
+methods and three P\'eclet numbers, an upper bound for any single method, for each noise and
+isotherm-error pair (rows) and $\Da$ (columns), over all 60 replicates; values printed in the
+cells.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed8_coverage.pdf}}
+\caption{\textbf{Precision against coverage of the identifiability criterion (exploratory,
+declared before the verdicts).} Fraction of identifiability rows that meet the criterion (95\,\%
+interval inside $[k/2, 2k]$) and fraction whose interval contains the true $k$, by $\Da$ on O1
+and in total on O2 and O3.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+{\includegraphics{figures/fig_ed9_asrun.pdf}}
+\caption{\textbf{Results as first run, after intermediate corrections, and corrected.}
+\textbf{a}, Positive-control fractions as first run (hatched) and corrected; the step isotherm
+failed as first run because of the identifiability search range. \textbf{b}, Slices by verdict as
+first run, after the search range and refinement were corrected, and after the final correction
+of the O1 update (the primary result). \textbf{c}, Corrected gap of each slice against its gap in
+each earlier run (dark grey, after the range and refinement corrections; light grey, as first run,
+Langmuir only, the step slices having been withheld; squares, step isotherm). Dashed: a, the 0.9 pass
+level; c, the $-0.25$ decade threshold; hatched in b, the step slices withheld because its control failed. No correction changed a verdict word
+(Note~S2).}
+\end{figure}
