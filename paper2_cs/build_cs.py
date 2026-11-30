@@ -32,7 +32,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "paper2"))
 sys.path.insert(0, os.path.join(HERE, "tools"))
 import build_p2 as B  # noqa: E402   (bindings, si_bindings, strip_comments, norm, word counts)
-from make_esi_cs import relabel  # noqa: E402
+from make_esi_cs import CS_WORDING, relabel  # noqa: E402
 
 BS = chr(92)
 TECTONIC = os.environ.get("TECTONIC") or "tectonic"
@@ -85,6 +85,7 @@ def main():
     reworded = {
         "H2b slices with a verdict (abstract)": "In all 37 of 96 conditions with both limits",
         "E11 gaps (abstract)": "with 2,000 observations it still failed first, by 0.7 to 2.0 decades",
+        "M1 successes": "recovered the law in one of its nine fits",
         "best subset weak vs noise at 2 % isotherm error (counts in SI Note 3)":
             "With 2" + BS + "," + BS + "% isotherm error and no noise, weak-form best-subset selection fitted the error "
             "with extra terms",
@@ -97,9 +98,14 @@ def main():
         if alt and B.norm(alt) in flat and all(n in alt for n in nums):
             continue
         fail("G3", f"{desc}: expected {relabel(lit)!r} in the main text or the ESI")
+    def esi_form(lit):   # the ESI's labels and its few reworded phrases (tools/make_esi_cs.py)
+        lit = relabel(lit)
+        for a, b in CS_WORDING:
+            lit = lit.replace(a, b)
+        return lit
     for desc, lit in si_binds:
-        if B.norm(relabel(lit)) not in esi_flat:
-            fail("G3", f"ESI {desc}: expected {relabel(lit)!r}")
+        if B.norm(esi_form(lit)) not in esi_flat:
+            fail("G3", f"ESI {desc}: expected {esi_form(lit)!r}")
     for name, txt in (("main", body), ("ESI", esi_body)):
         for p in re.split(r"\n\s*\n", txt):
             if re.match(r"[a-z0-9]", p.strip()):

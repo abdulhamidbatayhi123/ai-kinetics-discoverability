@@ -19,6 +19,16 @@ E12/E12b), is [doi:10.5281/zenodo.24244392](https://doi.org/10.5281/zenodo.24244
 supersedes it as the version for submission (fixes from a fresh referee read of the final PDF), is
 [doi:10.5281/zenodo.24275696](https://doi.org/10.5281/zenodo.24275696).
 
+**Chemical Science version (December 2026).** The manuscript was prepared for *Chemical Science* (RSC) as an Edge
+article, with Hasan Cankurt (Yıldız Technical University) as supervisor and corresponding author, under the title
+"Well-determined rate constants need not reveal the rate law: equation discovery in simulated adsorption columns".
+The study, its results and the SI text are unchanged; the layout, abstract, Introduction and Conclusions are
+rewritten for chemists, the Extended Data figures are ESI Figs. S1-S9, part of the Methods is ESI Note S4, and the
+figures are redrawn at RSC widths from the same scripts (`P2_FIG_TARGET=rsc`). Sources and build: `paper2_cs/`
+(`main_cs.tex`, `esi_cs.tex`; `python paper2_cs/build_cs.py` rebuilds both PDFs and re-checks every number
+binding of `paper2/build_p2.py`, the references against Crossref, the figures and the RSC sections; checked rules
+in `paper2_cs/COMPLIANCE_chemsci.md`). In that version the examples figure (here Fig. 2) is Fig. 3.
+
 ## The question and the answer in brief
 
 Equation-discovery methods offer to learn the uptake rate law of a fixed-bed adsorption column
@@ -313,7 +323,7 @@ MIT (see `LICENSE`). Citation metadata is in `CITATION.cff`.
 ## Use of AI
 
 The author used a generative AI assistant (Claude, Anthropic; through the Claude Code and Claude desktop
-applications, September to November 2026) as a tool to assist with
+applications, September to December 2026) as a tool to assist with
 drafting and language editing, with writing and checking code, with critical review of drafts
 and code, and with checking bibliographic records. The author designed the study, made every scientific decision,
 reviewed and edited all content, and takes full responsibility for it.

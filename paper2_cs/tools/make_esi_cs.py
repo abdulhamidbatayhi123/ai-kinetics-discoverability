@@ -28,9 +28,29 @@ def relabel(t):
     return t
 
 
+# Wording changed for the Chemical Science ESI only (paper2/supplementary.tex, the frozen Nature SI, is untouched).
+CS_WORDING = [
+    ("(Fig.~4, read off)", "(their Fig.~4, read off)"),
+    ("(Fig.~10, read off)", "(their Fig.~10, read off)"),
+    ("correlation (Table~7)", "correlation (their Table~7)"),
+    ("breakthrough (Table~6)", "breakthrough (their Table~6)"),
+    ("breakthrough (Table~8)", "breakthrough (their Table~8)"),
+    ("(Table~6) & 7.6", "(their Table~6) & 7.6"),
+    ("Declared after a review of the target journal's editorials, which name missing recent methods as the most\n"
+     "frequent referee request. PSE (Ruan et al., Nat. Comput. Sci. 6, 53--66, 2026;",
+     "Declared after an independent review, which noted that recent methods were missing. PSE (ref.~" + BS
+     + "citenum{ruan2026};"),
+    ("Bi-level identification (Li et al., Nat. Comput. Sci. 5, 456--466, 2025) was not run (Methods).",
+     "Bi-level identification (ref.~" + BS + "citenum{li2025bilevel}) was not run (Note~S4)."),
+]
+
+
 def main():
     sup = open(os.path.join(ROOT, "paper2", "supplementary.tex"), encoding="utf-8").read()
     body = relabel(sup)
+    for a, b in CS_WORDING:
+        assert a in body, a
+        body = body.replace(a, b)
     left = re.findall(r"Supplementary\s+(?:Table|Note|Fig)|Extended\s+Data", re.sub(r"(?m)(?<!\\)%.*$", "", body))
     assert not left, f"labels not converted: {left[:5]}"
     open(os.path.join(CS, "esi_body.tex"), "w", encoding="utf-8").write(

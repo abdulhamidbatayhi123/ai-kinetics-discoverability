@@ -31,18 +31,18 @@ estimates.
 Study & System and conditions & $k$ and $t_{\mathrm{stoich}}$ & $\Da$ \\
 \midrule
 Lassitter et al.\ 2024, \url{https://doi.org/10.1016/j.ces.2023.119430} & water on MOF-303 pellets, packed bed,
-  air at about 32\,\% relative humidity & $k$ from frequency response (Fig.~4, read off), from the
+  air at about 32\,\% relative humidity & $k$ from frequency response (their Fig.~4, read off), from the
   minimum at the isotherm step to the feed humidity; $t_{\mathrm{stoich}}$ from the first moment of
-  the effluent curve (Fig.~10, read off) & 96 to 3,100 \\
+  the effluent curve (their Fig.~10, read off) & 96 to 3,100 \\
 Dantas et al.\ 2011, \url{https://doi.org/10.1590/S0104-66322011000300018} & CO$_2$ on zeolite 13X, two packed
-  beds, 12 runs at 301 to 423\,K & $k$ computed from a macropore correlation (Table~7);
+  beds, 12 runs at 301 to 423\,K & $k$ computed from a macropore correlation (their Table~7);
   $t_{\mathrm{stoich}}$ from $W$, $q$ and flow (Tables 1, 2, 5) & 200 to 23{,}000 \\
 Krishnamurthy et al.\ 2025, \url{https://doi.org/10.1021/acs.iecr.5c00734} & CO$_2$ (15\,\%) on MIL-91(Ti) pellets,
-  two carrier gases & $k$ fitted to breakthrough (Table~6); $t_{\mathrm{stoich}}$ from $W$, $q$ and
+  two carrier gases & $k$ fitted to breakthrough (their Table~6); $t_{\mathrm{stoich}}$ from $W$, $q$ and
   flow & 280 to 560 \\
 Stampi-Bombelli et al.\ 2024, \url{https://doi.org/10.1021/acs.iecr.4c01392} & CO$_2$ (400\,ppm and 5.6\,\%) on an
-  amine sorbent, packed bed for direct air capture & $k_1$ fitted to breakthrough (Table~8);
-  $t_{50}$ as reported (Table~6) & 7.6 to 9.7 \\
+  amine sorbent, packed bed for direct air capture & $k_1$ fitted to breakthrough (their Table~8);
+  $t_{50}$ as reported (their Table~6) & 7.6 to 9.7 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -583,8 +583,7 @@ therefore gives only a lower bound on the size of the gap and is not evidence th
 % declaration 8c74426, kernels stamped 2f662bf); EXPLORATORY_P2 E13.
 
 \subsection*{E14: parallel symbolic enumeration (post hoc, declared before it ran)}
-Declared after a review of the target journal's editorials, which name missing recent methods as the most
-frequent referee request. PSE (Ruan et al., Nat. Comput. Sci. 6, 53--66, 2026; official code, commit 7105cab) ran on M7's subgrid
+Declared after an independent review, which noted that recent methods were missing. PSE (ref.~\citenum{ruan2026}; official code, commit 7105cab) ran on M7's subgrid
 ($\Pe \approx 94$, both isotherms, noise 0.5 and 2\,\%, isotherm error 0 and 2\,\%, all nine $\Da$) on replicates
 15--29 (1,080 fits on Kaggle GPUs, 30\,s each, no errors). It received the raw variables $c$, $q$, $T$ and $\qsm$
 and the Savitzky--Golay derivative of $q$ times $t_{\mathrm{stoich}}$; operators $+$, $-$ and $\times$; no fitted
@@ -598,7 +597,7 @@ first-ranked expression by M7's knee. Each of these changes made PSE more able t
 per fit was halved to 30\,s, because 1,080 fits at 60\,s (about 18 GPU-hours) exceeded the weekly GPU
 allowance left after other work. PSE's pinned deap 1.3.3 and symengine 0.11.0 had no wheels for
 Python 3.13, so current releases were used (deap 1.4.4, symengine 0.15.0).
-Bi-level identification (Li et al., Nat. Comput. Sci. 5, 456--466, 2025) was not run (Methods).
+Bi-level identification (ref.~\citenum{li2025bilevel}) was not run (Note~S4).
 
 \begin{center}
 \small
