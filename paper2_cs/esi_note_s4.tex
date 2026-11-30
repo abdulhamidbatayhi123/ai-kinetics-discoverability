@@ -1,0 +1,113 @@
+% Note S4 of the ESI: methods detail moved from the main text of the Chemical Science version (text as in the
+% Nature version, paper2/article.tex, Methods). Hand-maintained; numbers bound by build_cs.py (G3).
+\section*{Note S4: methods detail}
+This note holds, unchanged, the methods text that the main article summarises.
+
+\subsection*{The neural-network demonstration (M1) and the Kolmogorov--Arnold network}
+M1 could be trained for at most 50 L-BFGS steps or 2\,h per fit on the machine available, so it ran as a declared demonstration: Langmuir,
+$\Pe \approx 94$, $\sigma = 2\,\%$, $\varepsilon = 0$, O3, the nine $\Da$ levels, one
+replicate. The best parameters seen during training were kept. As first run, a column solve
+that exhausted its step budget during training ended the fit with no readout (four of the
+nine fits); the corrected code keeps the best parameters in that case, and both runs are
+reported (Note~S2). A Kolmogorov--Arnold network\cite{liu2024} failed its known-answer test and its
+cost gate before the freeze and was not run on the grid. Method settings, solver thresholds
+and their known-answer tests are listed in Note~S3.
+% PREREG_P2 s.3 and A4; p2/methods.py, p2/weak.py, p2/eiv.py, p2/pysr_method.py,
+% p2_grid_extra.py (fit_m1: M1_MAXITER 50, M1_BUDGET_S 7200; _train_lbfgs, B88);
+% results/p2_extra_m1_asrun.json; results/p2_cost_gates.json.
+
+\subsection*{Corrections to the identifiability profiles}
+Three corrections to the identifiability profiles were made during the study and are reported
+in full (Note~S2). First, on O2 and O3 a measured isotherm with $\varepsilon > 0$ could stall the stiff
+solver at large trial $k$ for days; each solve was therefore capped at 600\,s and a capped
+solve was scored as a failed solve (amendment A5; two O3 rows had capped solves, none next to
+its interval). Second, the O1 grid first spanned $10^{-5}$ to $10$\,s$^{-1}$, which excluded the
+step cells at $\Da = 0.1$; it was widened to $10^{-7}$ to $10$\,s$^{-1}$, a peak on the grid
+edge was made an error, and all O1 rows were recomputed (amendment A6). Before that
+recomputation, the O1 refinement was found to use 21 points per pass instead of the
+pre-registered 41 and was set to 41, so every corrected O1 row uses the declared settings.
+Third, a later review of the code found that the O1 update, meant to be exact, carried a wrong
+coefficient: it differed from the exact solution only by a term of order $(kh)^2$ ($h$ the
+interval between observations), so a check made at small $kh$ had passed, but it misfit the data when $kh$ was of
+order one or larger, that is, at high $\Da$. The update was corrected and tested against a
+numerical ODE solver for $kh$ from $10^{-4}$ to 100, and all 51,840 O1 rows were recomputed with
+the analysis unchanged (amendment A7 records this correction and the refinement setting).
+% PREREG_P2 s.4.3; p2/identifiability.py (profile_interval_o1, O1_K_GRID, _profile, _ldf_exact,
+% SOLVE cap); p2_grid_o23.py SOLVE_CAP_S 600; results/p2_o3_ident.json (n_capped);
+% RETRACTIONS_P2 B86, B87, B89, B90; tests/test_ldf_exact.py; kaggle_b90/, p2_b90_merge.py
+% (51,840 rows, 24 sampled rows recomputed locally and identical); PREREG_P2 A7 (539d9a7).
+
+\subsection*{Exploratory analyses}
+Every exploratory analysis was declared in writing, with what it would compute, before it ran,
+and none enters a confirmatory test; the descriptive checks listed at the end of this section were
+not declared in advance. Three were declared before the verdicts: M1 trained at the
+scale a universal differential equation needs (E1), the Kolmogorov--Arnold network on its
+declared subgrid (E2), and how often an interval that meets $[k/2, 2k]$ misses the true $k$
+(E3). E1 needs a graphics processor or many-core machine, about 36\,h for its first replicate (nine
+fits of up to 4\,h; up to 27 fits if its cost cap allows), and has not run; it is not reported here. Twelve more were declared after the verdicts, prompted by AI-assisted reviews of the draft, and are labelled post hoc: H2b
+with matched success criteria for the two tasks (E4), the conditioning of the library against
+$\Da$ (E5), choice among three candidate laws by likelihood (E6), a systematic shift of the step
+of the measured isotherm (E7), the sampling rate, 200 against 400 observation times (E8,
+declared after E6's results), E6 with $\qsm$ computed from noise-free $c$ and $T$
+(E9, declared after a second review), E6 on noise-free data sampled up to 20 times more finely
+(E10, declared after E9), every boundary at about 2,000 observation times per run, with the
+fields re-solved at finer time resolution (E11, declared after a third review, with its reading
+fixed in advance); the same comparison on a second system, a reversible reaction in a
+stirred tank (E12, and E12b with unequal feeds after E12's positive control failed; both reported),
+200 observation times with the noise divided by $\sqrt{10}$, which matches E11's information at the
+grid's resolution (E13), and parallel symbolic enumeration\cite{ruan2026} on the
+symbolic-regression subgrid with 15 replicates (E14). The enumeration's declared inputs, constants and expression
+selection were replaced, and its operators restricted to the declared ones, in five unreported three-row
+pilots before the main run, and its time limit was halved from the declared 60\,s to 30\,s per fit to fit
+the available GPU time. Bi-level identification
+\cite{li2025bilevel} was not run: the repository its article cites was unavailable when checked
+(16 November 2026), and its released demonstration selects terms from a user-supplied library, which here
+would reduce to the sparse regression already tested.
+E6 fits each law by implicit Euler along the same upsampled path
+of $\qsm$ as the identifiability profile, with its rate constant profiled on a logarithmic grid
+and refined by a bounded one-dimensional search; all three laws have one parameter, so the
+Bayesian information criterion picks the largest likelihood. In E8 every method runs unchanged,
+so its windows, defined in samples, span half the time at 400 samples. Descriptive checks made
+after the verdicts are labelled post hoc wherever they are used: the accuracy of the O1 profile with
+exact data, H2b without the two highest $\Da$ levels, a classification of the slices without a
+verdict, each slice's best method judged on the estimation replicates, the last level at which
+symbolic regression reached 50\,\%, the O3 identifiability
+boundaries against the last level of O1 discovery, the number of terms selected against noise, the sparse
+solvers on exact data, $kh$ at the boundaries, and the noise-free check of the second system. They are
+reported where they are used: in Results and discussion, Fig.~S3 and Notes~S1 and~S3.
+% EXPLORATORY_P2.md (E1-E3 committed 787bb29 before any of them ran; E4-E7 declared 2026-11-05,
+% E8 2026-11-08 f245d0f/ac56e9d, each before running); results/p2_e2_m8.json, p2_e3_coverage.json,
+% p2_e4_criteria.json, p2_e5_conditioning.json, p2_e6_modelselect.json, p2_e7_summary.json,
+% p2_e8_summary.json; p2_e6_modelselect.py (NSUB 4, minimize_scalar bounded, B91);
+% p2_ident_robustness.py -> results/p2_ident_robustness.json.
+
+\subsection*{Boundaries with perfect separation}
+Where every replicate is identifiable at one level of $\Da$ and none at the next, the
+unpenalised logistic fit has no finite maximum-likelihood slope: the optimiser stops at a
+steep curve whose crossing lies between the two levels, near their geometric midpoint. Every
+bootstrap resample reproduces the same data, so the interval has zero width. Such a boundary
+is reported as lying between those two levels; the gap used by H2b is computed from it exactly
+as from any other crossing. Such a boundary is interval-censored. This was so for the
+identifiability boundary in 18 of the 37 slices with a verdict; placing each of these at the
+lower of its two levels, nearest the discovery boundary, every gap is still at least 1.35
+decades, so no verdict depends on where in its interval the boundary lies, and the gaps quoted
+in the main text are point estimates within these bounds.
+% p2/analysis.py _fit (sklearn LogisticRegression, penalty=None, max_iter=1000; crossing -c/w)
+% and boundary_draws (resampling within each level). Checked on results/p2_figdata.json: every
+% zero-width da_ident_ci is all-to-none between the two adjacent levels (e.g. 562 between 316 and 1000).
+
+\subsection*{Software and computation}
+The grid ran on a single computer without a graphics processor, one job at a time, from
+12 October to 1 November 2026; the corrected O1 identifiability rows and the four M1 refits
+were computed from 1 to 4 November. After the last correction, the O1 identifiability rows were
+recomputed on 8 November on cloud CPU sessions (Kaggle) with the same code, and a random sample
+of rows recomputed locally agreed to a relative $10^{-6}$; the exploratory model-selection and
+sampling analyses ran the same way, and parallel symbolic enumeration (E14) on Kaggle GPU sessions.
+Package versions are pinned in the repository.
+% p2_grid_chain.log.gz (start 2026-10-12 17:59:58, P2_GRID_CHAIN_DONE 2026-11-01 03:07:21);
+% p2_rerun_A6.log.gz (A6_RERUN_DONE 2026-11-04 10:28:06); logs/p2_rerun_m1_B88.log (2026-11-04 17:16:30);
+% kaggle_b90/registry.txt, p2_b90_merge.py (24 of 24 sampled rows match), logs/p2_rerun_B90.log;
+% kaggle_e6/, p2_e6_merge.py (6 of 6); kaggle_e8/, p2_e8_merge.py (4 of 4; 8-9 November);
+% COMMIT_MAP.tsv (old -> new commit IDs);
+% requirements_p2.txt.
+

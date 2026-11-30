@@ -6,7 +6,7 @@ this build re-checks them in the RSC layout. Gates:
       from paper2/bib_p2.tex and live Crossref records (tools/refs_rsc_p2.py) with no problem reported
   G2  main_cs.tex and esi_cs.tex compile with no error, no undefined reference or citation, no overfull box > 2 pt
   G3  every number binding of paper2/build_p2.py (recomputed from the results files) appears verbatim in the
-      comment-free main text (labels translated to the ESI's: Table S1, Note S1, Fig. S1), every SI binding in
+      comment-free main text or the ESI (labels translated to the ESI's: Table S1, Note S1, Fig. S1), every SI binding in
       the ESI text; no paragraph starts mid-sentence (text lost after a % comment)
   G4  abstract 50-250 words (RSC); title <= 20 words
   G6  em dashes <= 5
@@ -64,11 +64,14 @@ def main():
         if r.returncode or re.search(r"^error|undefined", log, re.M | re.I):
             fail("G2", f"{doc}: " + "; ".join(l for l in log.splitlines() if re.search("error|undefined", l, re.I))[:600])
         texlog = open(doc[:-4] + ".log", encoding="utf-8", errors="replace").read()
+        und = re.findall(r"(?:Citation|Reference) `([^']*)' on page \d+ undefined", texlog)
+        if und:
+            fail("G2", f"{doc}: undefined citation(s) or reference(s) in the log: {sorted(set(und))}")
         over = [float(x) for x in re.findall(r"Overfull \\hbox \(([\d.]+)pt too wide\)", texlog)]
         if any(x > 2.0 for x in over):
             fail("G2", f"{doc}: overfull box(es) of {', '.join(f'{x:.0f}' for x in over if x > 2)} pt")
     tex = open("main_cs.tex", encoding="utf-8").read()
-    esi = open("esi_body.tex", encoding="utf-8").read() + open("esi_figs.tex", encoding="utf-8").read()
+    esi = "".join(open(f, encoding="utf-8").read() for f in ("esi_body.tex", "esi_note_s4.tex", "esi_figs.tex"))
     body, esi_body = B.strip_comments(tex), B.strip_comments(esi)
     flat, esi_flat = B.norm(body), B.norm(esi_body)
     cwd = os.getcwd()
@@ -77,9 +80,23 @@ def main():
         binds, si_binds = B.bindings(), B.si_bindings()
     finally:
         os.chdir(cwd)
-    for desc, lit in binds:
-        if B.norm(relabel(lit)) not in flat:
-            fail("G3", f"{desc}: expected {relabel(lit)!r}")
+    # Bindings whose sentence was reworded for this version: the new wording is accepted only if it appears in the
+    # text AND carries every number of the binding's recomputed literal (so the number is still checked).
+    reworded = {
+        "H2b slices with a verdict (abstract)": "In all 37 of 96 conditions with both limits",
+        "E11 gaps (abstract)": "with 2,000 observations it still failed first, by 0.7 to 2.0 decades",
+        "best subset weak vs noise at 2 % isotherm error (counts in SI Note 3)":
+            "With 2" + BS + "," + BS + "% isotherm error and no noise, weak-form best-subset selection fitted the error "
+            "with extra terms",
+    }
+    for desc, lit in binds:   # a methods passage moved to ESI Note S4 keeps its numbers there
+        if B.norm(relabel(lit)) in flat or B.norm(relabel(lit)) in esi_flat:
+            continue
+        alt = reworded.get(desc)
+        nums = re.findall(r"\d+(?:[.,]\d+)*", lit)
+        if alt and B.norm(alt) in flat and all(n in alt for n in nums):
+            continue
+        fail("G3", f"{desc}: expected {relabel(lit)!r} in the main text or the ESI")
     for desc, lit in si_binds:
         if B.norm(relabel(lit)) not in esi_flat:
             fail("G3", f"ESI {desc}: expected {relabel(lit)!r}")
@@ -106,7 +123,7 @@ def main():
         for b in banned:
             for m in re.finditer(b, text, re.I):
                 fail("G7", f"{name}: banned phrase {m.group(0)!r}")
-        for p in ("PENDING", "VERIFY", "[CHECK", "TODO", "XXX"):
+        for p in ("PENDING", "VERIFY", "[CHECK", "TODO", "XXX", "ZENODO_CS"):
             if p in text:
                 fail("G8", f"{name}: placeholder {p}")
     first = []

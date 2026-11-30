@@ -79,7 +79,7 @@ CASSI = {
     "Bulletin of Mathematical Biology": "Bull. Math. Biol.", "Brazilian Journal of Chemical Engineering": "Braz. J. Chem. Eng.",
     "Physical Review E": "Phys. Rev. E", "Multiscale Modeling & Simulation": "Multiscale Model. Simul.",
     "SIAM Journal on Applied Dynamical Systems": "SIAM J. Appl. Dyn. Syst.",
-    "The Journal of Physical Chemistry C": "J. Phys. Chem. C",
+    "The Journal of Physical Chemistry C": "J. Phys. Chem. C", "Process Biochemistry": "Process Biochem.",
 }
 
 # Differences between the Crossref record and bib_p2.tex that are understood (key: reason).
@@ -229,8 +229,12 @@ def main():
     refresh = "--refresh" in sys.argv
     bib = bib_entries()
     main_keys = cited_keys(os.path.join(CS, "main_cs.tex"))
-    esi_path = os.path.join(CS, "esi_cs.tex")
-    esi_keys = [k for k in (cited_keys(esi_path) if os.path.exists(esi_path) else []) if k not in main_keys]
+    esi_keys = []
+    for f in ("esi_body.tex", "esi_note_s4.tex", "esi_figs.tex"):   # the files esi_cs.tex inputs
+        path = os.path.join(CS, f)
+        for k in (cited_keys(path) if os.path.exists(path) else []):
+            if k not in main_keys and k not in esi_keys:
+                esi_keys.append(k)
     keys = main_keys + esi_keys
     cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
     problems = []

@@ -4568,6 +4568,1091 @@
 "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
 "volume": "82"
 },
+"10.1016/S0032-9592(98)00112-5": {
+"DOI": "10.1016/s0032-9592(98)00112-5",
+"ISSN": [
+"1359-5113"
+],
+"URL": "https://doi.org/10.1016/s0032-9592(98)00112-5",
+"alternative-id": [
+"S0032959298001125"
+],
+"author": [
+{
+"affiliation": [],
+"family": "Ho",
+"given": "Y.S",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "first"
+},
+{
+"affiliation": [],
+"family": "McKay",
+"given": "G",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+}
+],
+"container-title": [
+"Process Biochemistry"
+],
+"content-domain": {
+"crossmark-restriction": false,
+"domain": []
+},
+"created": {
+"date-parts": [
+[
+2002,
+7,
+25
+]
+],
+"date-time": "2002-07-25T19:39:33Z",
+"timestamp": 1027625973000
+},
+"deposited": {
+"date-parts": [
+[
+2020,
+1,
+29
+]
+],
+"date-time": "2020-01-29T08:02:52Z",
+"timestamp": 1580284972000
+},
+"indexed": {
+"date-parts": [
+[
+2026,
+11,
+29
+]
+],
+"date-time": "2026-11-29T16:20:54Z",
+"timestamp": 1795969254479,
+"version": "4.11.3"
+},
+"is-referenced-by-count": 16143,
+"issn-type": [
+{
+"type": "print",
+"value": "1359-5113"
+}
+],
+"issue": "5",
+"issued": {
+"date-parts": [
+[
+1999,
+7
+]
+]
+},
+"journal-issue": {
+"issue": "5",
+"published-print": {
+"date-parts": [
+[
+1999,
+7
+]
+]
+}
+},
+"language": "en",
+"license": [
+{
+"URL": "https://www.elsevier.com/tdm/userlicense/1.0/",
+"content-version": "tdm",
+"delay-in-days": 0,
+"start": {
+"date-parts": [
+[
+1999,
+7,
+1
+]
+],
+"date-time": "1999-07-01T00:00:00Z",
+"timestamp": 930787200000
+}
+}
+],
+"link": [
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0032959298001125?httpAccept=text/xml",
+"content-type": "text/xml",
+"content-version": "vor",
+"intended-application": "text-mining"
+},
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0032959298001125?httpAccept=text/plain",
+"content-type": "text/plain",
+"content-version": "vor",
+"intended-application": "text-mining"
+}
+],
+"member": "78",
+"original-title": [],
+"page": "451-465",
+"prefix": "10.1016",
+"published": {
+"date-parts": [
+[
+1999,
+7
+]
+]
+},
+"published-print": {
+"date-parts": [
+[
+1999,
+7
+]
+]
+},
+"publisher": "Elsevier BV",
+"reference": [
+{
+"article-title": "Kinetics of reaction in pure and mixed systems",
+"author": "Sparks",
+"first-page": "83",
+"key": "10.1016/S0032-9592(98)00112-5_BIB1",
+"series-title": "Soil Physical Chemistry",
+"year": "1986"
+},
+{
+"DOI": "10.1061/(ASCE)0733-9372(1984)110:1(110)",
+"article-title": "Removal of cadmium(II) by low cost adsorption",
+"author": "Bhattacharya",
+"doi-asserted-by": "crossref",
+"first-page": "110",
+"journal-title": "J. Env. Eng. ASCE",
+"key": "10.1016/S0032-9592(98)00112-5_BIB2",
+"volume": "110",
+"year": "1984"
+},
+{
+"key": "10.1016/S0032-9592(98)00112-5_BIB3",
+"unstructured": "Lagergren S. Zur theorie der sogenannten adsorption gel\u00f6ster stoffe. Kungliga Svenska Vetenskapsakademiens. Handlingar 1898;24(4):1\u201339."
+},
+{
+"DOI": "10.1021/ja01203a066",
+"article-title": "The exchange adsorption of ions from aqueous solutions by organic zeolites II. Kinetics",
+"author": "Boyd",
+"doi-asserted-by": "crossref",
+"first-page": "2836",
+"journal-title": "J. Am. Chem. Soc.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB4",
+"volume": "69",
+"year": "1947"
+},
+{
+"DOI": "10.1016/0014-3057(73)90036-0",
+"article-title": "Adsorption of cellulose triacetate on calcium silicate",
+"author": "Trivedi",
+"doi-asserted-by": "crossref",
+"first-page": "525",
+"journal-title": "Eur. Polym. J.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB5",
+"volume": "9",
+"year": "1973"
+},
+{
+"article-title": "As(III) removal from aqueous solution by adsorption",
+"author": "Singh",
+"first-page": "373",
+"journal-title": "Wat. Air Soil Pollut.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB6",
+"volume": "42",
+"year": "1988"
+},
+{
+"DOI": "10.1007/BF00279511",
+"article-title": "Use of wollastonite in the removal of Ni(II) from aqueous solutions",
+"author": "Sharma",
+"doi-asserted-by": "crossref",
+"first-page": "69",
+"journal-title": "Wat. Air Soil Pollut.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB7",
+"volume": "49",
+"year": "1990"
+},
+{
+"DOI": "10.1080/00207239108710629",
+"article-title": "Removal of Ni(II) from aqueous solutions by sorption",
+"author": "Sharma",
+"doi-asserted-by": "crossref",
+"first-page": "183",
+"journal-title": "Intern. J. Environmental Studies",
+"key": "10.1016/S0032-9592(98)00112-5_BIB8",
+"volume": "37",
+"year": "1991"
+},
+{
+"DOI": "10.1016/0043-1354(90)90063-C",
+"article-title": "Removal of chrome dye from aqueous solutions by mixed adsorbents: fly ash and coal",
+"author": "Gupta",
+"doi-asserted-by": "crossref",
+"first-page": "45",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB9",
+"volume": "24",
+"year": "1990"
+},
+{
+"DOI": "10.1016/0960-8524(95)00007-2",
+"article-title": "Biosorption of basic dyes by water hyacinth roots",
+"author": "Low",
+"doi-asserted-by": "crossref",
+"first-page": "79",
+"journal-title": "Bioresource Technology",
+"key": "10.1016/S0032-9592(98)00112-5_BIB10",
+"volume": "52",
+"year": "1995"
+},
+{
+"DOI": "10.1021/ie950417r",
+"article-title": "Adsorption of lead ions on composite biopolymer adsorbent",
+"author": "Seki",
+"doi-asserted-by": "crossref",
+"first-page": "1378",
+"journal-title": "Ind Eng. Chem. Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB11",
+"volume": "35",
+"year": "1996"
+},
+{
+"DOI": "10.1016/0043-1354(86)90209-5",
+"article-title": "Batch metal removal by peat kinetics and thermodynamics",
+"author": "Gosset",
+"doi-asserted-by": "crossref",
+"first-page": "21",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB12",
+"volume": "20",
+"year": "1986"
+},
+{
+"DOI": "10.1016/0043-1354(93)90012-7",
+"article-title": "Removal of hexavalent chromium using sphagnum moss peat",
+"author": "Sharma",
+"doi-asserted-by": "crossref",
+"first-page": "1201",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB13",
+"volume": "27",
+"year": "1993"
+},
+{
+"DOI": "10.1016/0960-8524(94)90170-8",
+"article-title": "The treatment of chromium wastewaters using the sorptive potential of leaf mold",
+"author": "Sharma",
+"doi-asserted-by": "crossref",
+"first-page": "31",
+"journal-title": "Bioresource Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB14",
+"volume": "49",
+"year": "1998"
+},
+{
+"article-title": "Removal of hexavalent chromium from aqueous solutions by granular activated carbon",
+"author": "Sharma",
+"first-page": "153",
+"journal-title": "Water SA",
+"key": "10.1016/S0032-9592(98)00112-5_BIB15",
+"volume": "22",
+"year": "1996"
+},
+{
+"article-title": "The adsorption of divalent copper ions from aqueous solution by sphagnum moss peat",
+"author": "Ho",
+"first-page": "185",
+"journal-title": "Trans IChemE Part B",
+"key": "10.1016/S0032-9592(98)00112-5_BIB16",
+"volume": "17",
+"year": "1994"
+},
+{
+"DOI": "10.1016/0043-1354(94)00236-Z",
+"article-title": "Batch nickel removal from aqueous solution by sphagnum moss peat",
+"author": "Ho",
+"doi-asserted-by": "crossref",
+"first-page": "1327",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB17",
+"volume": "29",
+"year": "1995"
+},
+{
+"DOI": "10.1080/09593331708616362",
+"article-title": "Kinetic studies of competitive heavy metal adsorption by sphagnum moss peat",
+"author": "Ho",
+"doi-asserted-by": "crossref",
+"first-page": "71",
+"journal-title": "Environ. Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB18",
+"volume": "17",
+"year": "1996"
+},
+{
+"DOI": "10.1097/00010694-197901000-00001",
+"article-title": "Soil interactions of herbicide-derivated aniline residue: a thermodynamic approach",
+"author": "Moreale",
+"doi-asserted-by": "crossref",
+"first-page": "1",
+"journal-title": "Soil Sci.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB19",
+"volume": "127",
+"year": "1979"
+},
+{
+"DOI": "10.1016/0021-9797(86)90130-X",
+"article-title": "Sorption of cadmium on hydrous ferric oxide at high sorbate/sorbent ratios: equilibrium, kinetics and modelling",
+"author": "Dzombak",
+"doi-asserted-by": "crossref",
+"first-page": "588",
+"journal-title": "J. Colloid Interface Sci.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB20",
+"volume": "112",
+"year": "1986"
+},
+{
+"DOI": "10.1346/CCMN.1996.0440104",
+"article-title": "Influence of citric acid and glycine on the adsorption of mercury(II) by kaolinite under various pH conditions",
+"author": "Singh",
+"doi-asserted-by": "crossref",
+"first-page": "41",
+"journal-title": "Clays Clay Miner.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB21",
+"volume": "44",
+"year": "1996"
+},
+{
+"DOI": "10.1016/0927-7757(96)03546-7",
+"article-title": "Kinetics of adsorption of phosphamidon on antimony(V) phosphate cation-exchange\u2013evaluation of the order of reaction and some physical parameters",
+"author": "Varshney",
+"doi-asserted-by": "crossref",
+"first-page": "19",
+"journal-title": "Physicochem. Eng. Aspects",
+"key": "10.1016/S0032-9592(98)00112-5_BIB22",
+"volume": "113",
+"year": "1996"
+},
+{
+"DOI": "10.1006/jcis.1993.1179",
+"article-title": "Activation parameters for kinetics of protein adsorption at silicawater interface",
+"author": "Sarkar",
+"doi-asserted-by": "crossref",
+"first-page": "219",
+"journal-title": "J. Colloid Interface Sci.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB23",
+"volume": "157",
+"year": "1993"
+},
+{
+"article-title": "Adsorption of 4,4\u2032-isopropylidene diphenol and diphenylolpropane 4,4\u2032-dioxyacetic acid from aqueous solution on kaolinite",
+"author": "Atun",
+"first-page": "2055",
+"journal-title": "J. Environ. Sci. Health Part A Environ. Sci. Eng.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB24",
+"volume": "31",
+"year": "1996"
+},
+{
+"DOI": "10.1016/0045-6535(96)00244-5",
+"article-title": "Kinetics of trace metal sorption to estuarine suspended particulate matter",
+"author": "Comber",
+"doi-asserted-by": "crossref",
+"first-page": "1027",
+"journal-title": "Chemosphere",
+"key": "10.1016/S0032-9592(98)00112-5_BIB25",
+"volume": "33",
+"year": "1996"
+},
+{
+"author": "Sparks",
+"key": "10.1016/S0032-9592(98)00112-5_BIB26",
+"series-title": "Kinetics of Soil Chemical Processes",
+"year": "1989"
+},
+{
+"DOI": "10.1080/10934529209375751",
+"article-title": "Uptake of cadmium from water by beech leaves",
+"author": "Salim",
+"doi-asserted-by": "crossref",
+"first-page": "603",
+"journal-title": "J. Environ. Sci. Health Part A Environ. Sci. Eng.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB27",
+"volume": "27",
+"year": "1992"
+},
+{
+"DOI": "10.1080/10934529409376166",
+"article-title": "Removal of lead from polluted water using decaying leaves",
+"author": "Salim",
+"doi-asserted-by": "crossref",
+"first-page": "2087",
+"journal-title": "J. Environ. Sci. Health Part A Environ. Sci. Eng.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB28",
+"volume": "29",
+"year": "1994"
+},
+{
+"DOI": "10.1016/0304-3894(95)00104-2",
+"article-title": "A kinetic study of metal ion binding by biomass immobilized in polymers",
+"author": "Ramelow",
+"doi-asserted-by": "crossref",
+"first-page": "37",
+"journal-title": "J. Hazard. Mater.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB29",
+"volume": "46",
+"year": "1996"
+},
+{
+"DOI": "10.1016/S0045-6535(96)00368-2",
+"article-title": "A study of the adsorption kinetics of isoproturon on soil and subsoil",
+"author": "Worrall",
+"doi-asserted-by": "crossref",
+"first-page": "71",
+"journal-title": "Chemosphere",
+"key": "10.1016/S0032-9592(98)00112-5_BIB30",
+"volume": "34",
+"year": "1997"
+},
+{
+"DOI": "10.1021/jf960240r",
+"article-title": "Acifluorfen sorption and sorption kinetics in soil",
+"author": "Locke",
+"doi-asserted-by": "crossref",
+"first-page": "286",
+"journal-title": "J. Agric. Food Chem.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB31",
+"volume": "45",
+"year": "1997"
+},
+{
+"DOI": "10.2136/sssaj1980.03615995004400020013x",
+"article-title": "Application of Elovich equation to the kinetics of phosphate release and sorption in soils",
+"author": "Chien",
+"doi-asserted-by": "crossref",
+"first-page": "265",
+"journal-title": "Soil Sci. Soc. Am. J.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB32",
+"volume": "44",
+"year": "1980"
+},
+{
+"DOI": "10.1080/00103629509369407",
+"article-title": "Kinetics of zinc sorption by soils",
+"author": "Taylor",
+"doi-asserted-by": "crossref",
+"first-page": "1761",
+"journal-title": "Commun. Soil Sci. Plant Anal.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB33",
+"volume": "26",
+"year": "1995"
+},
+{
+"DOI": "10.1002/jctb.280380206",
+"article-title": "Removal of Victoria Blue from aqueous solution by fly ash",
+"author": "Khare",
+"doi-asserted-by": "crossref",
+"first-page": "99",
+"journal-title": "J. Chem. Technol. Biotechnol. A\u2014Chem. Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB34",
+"volume": "38",
+"year": "1987"
+},
+{
+"DOI": "10.1002/jctb.280420106",
+"article-title": "Wollastonite as adsorbent for removal of Fe(II) from water",
+"author": "Singh",
+"doi-asserted-by": "crossref",
+"first-page": "39",
+"journal-title": "J. Chem. Technol. Biotechnol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB35",
+"volume": "42",
+"year": "1998"
+},
+{
+"article-title": "Removal of copper and lead from wastewater by adsorption on bottom ash",
+"author": "Kaur",
+"first-page": "433",
+"journal-title": "Indian J. Environ. Prot.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB36",
+"volume": "11",
+"year": "1991"
+},
+{
+"DOI": "10.1016/0043-1354(93)90090-5",
+"article-title": "Use of TNSAC in phosphate adsorption studies and relationships. Literature, experimental methodology, justification and effects of process variables",
+"author": "Bhargava",
+"doi-asserted-by": "crossref",
+"first-page": "303",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB37",
+"volume": "27",
+"year": "1993"
+},
+{
+"DOI": "10.1002/jctb.280610109",
+"article-title": "Comparative sorption kinetic studies of phenolic compounds on fly ash and impregnated fly ash",
+"author": "Singh",
+"doi-asserted-by": "crossref",
+"first-page": "57",
+"journal-title": "J. Chem. Tech. Biotech.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB38",
+"volume": "61",
+"year": "1994"
+},
+{
+"DOI": "10.1007/BF02039913",
+"article-title": "Adsorption of low level 51Cr(VI) from aqueous solution by bismuth trioxide: kinetic and IR study",
+"author": "Bhutani",
+"doi-asserted-by": "crossref",
+"first-page": "145",
+"journal-title": "J. Radioanal. Nucl. Chem.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB39",
+"volume": "180",
+"year": "1994"
+},
+{
+"article-title": "Removal of cadmium from polluted water using decaying leaves\u2014effects of type of leaves",
+"author": "Sayrafi",
+"first-page": "2503",
+"journal-title": "J. Environ. Sci. Health Part A Environ. Sci. Eng.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB40",
+"volume": "31",
+"year": "1996"
+},
+{
+"DOI": "10.1126/science.123.3191.330",
+"article-title": "Formation constants for Cu(II)\u2013peat complexes",
+"author": "Coleman",
+"doi-asserted-by": "crossref",
+"first-page": "330",
+"journal-title": "Science",
+"key": "10.1016/S0032-9592(98)00112-5_BIB41",
+"volume": "123",
+"year": "1956"
+},
+{
+"DOI": "10.1002/jctb.5040340703",
+"article-title": "Removal of Cr(VI) from aqueous solution by adsorption on fly ash wollastonite",
+"author": "Panday",
+"doi-asserted-by": "crossref",
+"first-page": "367",
+"journal-title": "J. Chem. Techol. Biotechnol. A\u2014Chemical Technology",
+"key": "10.1016/S0032-9592(98)00112-5_BIB42",
+"volume": "34",
+"year": "1984"
+},
+{
+"DOI": "10.1016/0043-1354(85)90145-9",
+"article-title": "Copper(II) removal from aqueous solution by fly ash",
+"author": "Panday",
+"doi-asserted-by": "crossref",
+"first-page": "869",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB43",
+"volume": "19",
+"year": "1985"
+},
+{
+"DOI": "10.1177/026361749801600401",
+"article-title": "Kinetic model for lead (II) sorption onto peat",
+"author": "Ho",
+"doi-asserted-by": "crossref",
+"first-page": "943",
+"journal-title": "Ads. Sci. Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB44",
+"volume": "16",
+"year": "1998"
+},
+{
+"article-title": "Removal of chrome dye from dye aqueous solutions by fly ash",
+"author": "Gupta",
+"first-page": "13",
+"journal-title": "Wat. Air Soil Pollut.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB45",
+"volume": "37",
+"year": "1988"
+},
+{
+"DOI": "10.1007/BF00279509",
+"article-title": "Defluoridation of water by adsorption on fly ash",
+"author": "Chaturvedi",
+"doi-asserted-by": "crossref",
+"first-page": "51",
+"journal-title": "Wat. Air Soil Pollut.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB46",
+"volume": "49",
+"year": "1990"
+},
+{
+"DOI": "10.1097/00010694-199012000-00002",
+"article-title": "Adsorption of cyanazine on peat and montmorillonite clay surfaces",
+"author": "Cancela",
+"doi-asserted-by": "crossref",
+"first-page": "836",
+"journal-title": "Soil Sci.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB47",
+"volume": "150",
+"year": "1990"
+},
+{
+"article-title": "Studies on chromium(VI) removal by activated groundnut husk carbon",
+"author": "Periasamy",
+"first-page": "433",
+"journal-title": "Indian. J. Environ. Health",
+"key": "10.1016/S0032-9592(98)00112-5_BIB48",
+"volume": "33",
+"year": "1991"
+},
+{
+"DOI": "10.1016/0045-6535(92)90316-J",
+"article-title": "Waste banana pith as adsorbent for color removal from wastewaters",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "1691",
+"journal-title": "Chemosphere",
+"key": "10.1016/S0032-9592(98)00112-5_BIB49",
+"volume": "25",
+"year": "1992"
+},
+{
+"DOI": "10.1080/10934529209375851",
+"article-title": "Kinetic studies on adsorption of chromium by coconut shell carbons from synthetic effluents",
+"author": "Rao",
+"doi-asserted-by": "crossref",
+"first-page": "2227",
+"journal-title": "J. Environ. Sci. Health Part A Environ. Sci. Eng.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB50",
+"volume": "27",
+"year": "1992"
+},
+{
+"DOI": "10.1002/jctb.280530208",
+"article-title": "Removal of Congo Red from aqueous solution by biogas waste slurry",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "153",
+"journal-title": "J. Chem. Tech. Biotech.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB51",
+"volume": "53",
+"year": "1992"
+},
+{
+"DOI": "10.1007/BF00482752",
+"article-title": "Removal of Rhodamine-B by biogas waste slurry from aqueous solution",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "101",
+"journal-title": "Wat. Air Soil Pollut.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB52",
+"volume": "65",
+"year": "1992"
+},
+{
+"DOI": "10.1080/02772249309357884",
+"article-title": "Color removal from aqueous solution by biogas residual slurry",
+"author": "Yamuna",
+"doi-asserted-by": "crossref",
+"first-page": "131",
+"journal-title": "Toxicol. Environ. Chem.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB53",
+"volume": "38",
+"year": "1993"
+},
+{
+"DOI": "10.1016/0043-1354(93)90130-A",
+"article-title": "Bicarbonate-treated peanut hull carbon for mercury(II) removal from aqueous solution",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "1663",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB54",
+"volume": "27",
+"year": "1993"
+},
+{
+"DOI": "10.2166/wst.1993.0114",
+"article-title": "The removal of heavy metals by using agricultural wastes",
+"author": "Orhan",
+"doi-asserted-by": "crossref",
+"first-page": "247",
+"journal-title": "Wat. Sci. Tech.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB55",
+"volume": "28",
+"year": "1993"
+},
+{
+"DOI": "10.1016/0269-7491(93)90127-A",
+"article-title": "Waste Fe(III)/Cr(III) hydroxide as adsorbent for the removal of Cr(VI) from aqueous solution and chromium plating industry wastewater",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "255",
+"journal-title": "Envir. Pollu.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB56",
+"volume": "82",
+"year": "1993"
+},
+{
+"DOI": "10.1002/ps.2780410103",
+"article-title": "Removal of paraquat by adsorption on \u2018waste\u2019 Fe(III)/Cr(III) hydroxide: adsorption rates and equilibrium studies",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "7",
+"journal-title": "Pestic. Sci.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB57",
+"volume": "41",
+"year": "1994"
+},
+{
+"DOI": "10.1021/ie00026a022",
+"article-title": "Process development for removal and recovery of cadmium from wastewater by a low-cost adsorbent: adsorption rates and equilibrium studies",
+"author": "Periasamy",
+"doi-asserted-by": "crossref",
+"first-page": "317",
+"journal-title": "Ind. Eng. Chem. Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB58",
+"volume": "33",
+"year": "1994"
+},
+{
+"DOI": "10.1080/01496399508013903",
+"article-title": "Adsorption of Pb(II) by peanut hull carbon from aqueous solution",
+"author": "Periasamy",
+"doi-asserted-by": "crossref",
+"first-page": "2223",
+"journal-title": "Sep. Sci. Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB59",
+"volume": "30",
+"year": "1995"
+},
+{
+"DOI": "10.1016/0956-053X(94)00071-S",
+"article-title": "Removal of nickel(II) from aqueous solution and nickel plating industry wastewater using an agricultural waste: peanut hulls",
+"author": "Periasamy",
+"doi-asserted-by": "crossref",
+"first-page": "63",
+"journal-title": "Waste Manage.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB60",
+"volume": "15",
+"year": "1995"
+},
+{
+"DOI": "10.1016/0043-1354(94)00320-7",
+"article-title": "Removal of Cd(II) from wastewater by adsorption on \u2018waste\u2019 Fe(III)/Cr(III) hydroxide",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "1737",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB61",
+"volume": "29",
+"year": "1995"
+},
+{
+"DOI": "10.1016/0960-8524(95)00130-1",
+"article-title": "Removal of chromium from aqueous solution",
+"author": "Lee",
+"doi-asserted-by": "crossref",
+"first-page": "183",
+"journal-title": "Bioresource Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB62",
+"volume": "54",
+"year": "1995"
+},
+{
+"DOI": "10.1016/0960-8524(95)00000-3",
+"article-title": "Adsorption of lauryl benzyl sulfonate on algae",
+"author": "Fernadez",
+"doi-asserted-by": "crossref",
+"first-page": "111",
+"journal-title": "Bioresource Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB63",
+"volume": "54",
+"year": "1995"
+},
+{
+"DOI": "10.1016/0269-7491(94)00056-J",
+"article-title": "Adsorption of Direct red 12 B by biogas residual slurry: equilibrium and rate processes",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "1",
+"journal-title": "Envir. Pollu.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB64",
+"volume": "89",
+"year": "1995"
+},
+{
+"DOI": "10.1016/0045-6535(94)00418-T",
+"article-title": "Adsorption of chromium(VI) by a low-cost adsorbent: biogas residual slurry",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "561",
+"journal-title": "Chemosphere",
+"key": "10.1016/S0032-9592(98)00112-5_BIB65",
+"volume": "30",
+"year": "1995"
+},
+{
+"DOI": "10.1016/0960-8524(95)00006-Z",
+"article-title": "Waste biogas residual slurry as an adsorbent for the removal of Pb(II) from aqueous solution and radiator manufacturing industry wastewater",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "125",
+"journal-title": "Bioresource Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB66",
+"volume": "52",
+"year": "1995"
+},
+{
+"DOI": "10.1080/01496399508015405",
+"article-title": "Kinetic model for the decomposition of cyanide during the elution of gold from activated carbon",
+"author": "Van Deventer",
+"doi-asserted-by": "crossref",
+"first-page": "883",
+"journal-title": "Sep. Sci. Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB67",
+"volume": "30",
+"year": "1995"
+},
+{
+"DOI": "10.1524/ract.1995.68.4.251",
+"article-title": "Efficient removal of cadmium ions from aqueous solutions by hydrous ceric oxide: a radiotracer study",
+"author": "Mishra",
+"doi-asserted-by": "crossref",
+"first-page": "251",
+"journal-title": "Radiochim. Acta",
+"key": "10.1016/S0032-9592(98)00112-5_BIB68",
+"volume": "68",
+"year": "1995"
+},
+{
+"DOI": "10.1016/0969-8043(95)00260-X",
+"article-title": "Radiotracer technique in adsorption study: Part XIV. Efficient removal of mercury from aqueous solutions by hydrous zirconium oxide",
+"author": "Mishra",
+"doi-asserted-by": "crossref",
+"first-page": "15",
+"journal-title": "Appl. Radiat. Isot.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB69",
+"volume": "47",
+"year": "1996"
+},
+{
+"DOI": "10.1002/(SICI)1097-4660(199604)65:4<363::AID-JCTB435>3.0.CO;2-3",
+"article-title": "Removal of lead from water by adsorption on a kaolinitic clay",
+"author": "Orumwense",
+"doi-asserted-by": "crossref",
+"first-page": "363",
+"journal-title": "J. Chem. Tech. Biotech.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB70",
+"volume": "65",
+"year": "1996"
+},
+{
+"DOI": "10.1016/0927-7757(95)03468-4",
+"article-title": "Adsorption technique for the treatment of As(V)-rich effluents",
+"author": "Singh",
+"doi-asserted-by": "crossref",
+"first-page": "49",
+"journal-title": "Physicochem. Eng. Aspects",
+"key": "10.1016/S0032-9592(98)00112-5_BIB71",
+"volume": "111",
+"year": "1996"
+},
+{
+"DOI": "10.1080/01496399608001027",
+"article-title": "Studies on separation characteristics of hexavalent chromium from aqueous solution by fly ash",
+"author": "Dasmahapatra",
+"doi-asserted-by": "crossref",
+"first-page": "2001",
+"journal-title": "Sep. Sci. Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB72",
+"volume": "31",
+"year": "1996"
+},
+{
+"DOI": "10.1016/0045-6535(95)00332-0",
+"article-title": "Removal of copper(II) by adsorption onto peanut hull carbon from water and copper plating industry wastewater",
+"author": "Periasamy",
+"doi-asserted-by": "crossref",
+"first-page": "769",
+"journal-title": "Chemosphere",
+"key": "10.1016/S0032-9592(98)00112-5_BIB73",
+"volume": "32",
+"year": "1996"
+},
+{
+"DOI": "10.2175/106143096X127730",
+"article-title": "Adsorption of fluoride, phosphate, and arsenate ions on lanthanum-impregnated silica gel",
+"author": "Wasay",
+"doi-asserted-by": "crossref",
+"first-page": "295",
+"journal-title": "Water Environ. Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB74",
+"volume": "68",
+"year": "1996"
+},
+{
+"DOI": "10.1016/0043-1354(95)00293-6",
+"article-title": "Removal of arsenite and arsenate ions from aqueous-solution by basic yttrium carbonate",
+"author": "Wasay",
+"doi-asserted-by": "crossref",
+"first-page": "1143",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB75",
+"volume": "30",
+"year": "1996"
+},
+{
+"DOI": "10.1016/S0273-1223(96)00700-7",
+"article-title": "Biosorption of cationic dyes by dead macro fungus Fomitopsis carnes: batch studies",
+"author": "Mittal",
+"doi-asserted-by": "crossref",
+"first-page": "81",
+"journal-title": "Wat. Sci. Tech.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB76",
+"volume": "34",
+"year": "1996"
+},
+{
+"DOI": "10.1016/0960-8524(96)00044-2",
+"article-title": "Removal of dyes from aqueous solutions by cellulosic waste orange peel",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "37",
+"journal-title": "Bioresource Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB77",
+"volume": "57",
+"year": "1996"
+},
+{
+"DOI": "10.1080/09593331708616471",
+"article-title": "Chrome sludge as an adsorbent for colour removal",
+"author": "Lee",
+"doi-asserted-by": "crossref",
+"first-page": "1023",
+"journal-title": "Environ. Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB78",
+"volume": "17",
+"year": "1996"
+},
+{
+"DOI": "10.1016/S0045-6535(96)00383-9",
+"article-title": "Recycling of industrial solid waste for the removal of mercury(II) by adsorption process",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "357",
+"journal-title": "Chemosphere",
+"key": "10.1016/S0032-9592(98)00112-5_BIB79",
+"volume": "34",
+"year": "1997"
+},
+{
+"DOI": "10.1016/S0045-6535(96)00384-0",
+"article-title": "Agricultural solid wastes for the removal of heavy metals: Adsorption of Cu(II) by coirpith carbon",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "377",
+"journal-title": "Chemosphere",
+"key": "10.1016/S0032-9592(98)00112-5_BIB80",
+"volume": "34",
+"year": "1997"
+},
+{
+"DOI": "10.1016/S0045-6535(96)00385-2",
+"article-title": "Removal of Congo red from wastewater by adsorption onto waste red mud",
+"author": "Namasivayam",
+"doi-asserted-by": "crossref",
+"first-page": "401",
+"journal-title": "Chemosphere",
+"key": "10.1016/S0032-9592(98)00112-5_BIB81",
+"volume": "34",
+"year": "1997"
+},
+{
+"DOI": "10.1021/es9603214",
+"article-title": "Kinetics of mercury(II) adsorption and desorption on soil",
+"author": "Yin",
+"doi-asserted-by": "crossref",
+"first-page": "496",
+"journal-title": "Environ. Sci. Technol.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB82",
+"volume": "31",
+"year": "1997"
+},
+{
+"DOI": "10.1002/(SICI)1097-4628(19970207)63:6<725::AID-APP5>3.0.CO;2-P",
+"article-title": "Effect of deacetylation on sorption of dyes and chromium on chitin",
+"author": "Kim",
+"doi-asserted-by": "crossref",
+"first-page": "725",
+"journal-title": "J. Appl. Polym. Sci.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB83",
+"volume": "63",
+"year": "1997"
+},
+{
+"DOI": "10.1016/S0043-1354(96)00003-6",
+"article-title": "Adsorption kinetics of o-xylene by fly ash",
+"author": "Banerjee",
+"doi-asserted-by": "crossref",
+"first-page": "249",
+"journal-title": "Water Res.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB84",
+"volume": "31",
+"year": "1997"
+},
+{
+"DOI": "10.1016/0021-9797(80)90221-0",
+"article-title": "Electrical properties and the surface characteristic and structure of clays",
+"author": "Lockhart",
+"doi-asserted-by": "crossref",
+"first-page": "520",
+"journal-title": "J. Colloid Interface Sci.",
+"key": "10.1016/S0032-9592(98)00112-5_BIB85",
+"volume": "74",
+"year": "1980"
+}
+],
+"reference-count": 85,
+"references-count": 85,
+"relation": {},
+"resource": {
+"primary": {
+"URL": "https://linkinghub.elsevier.com/retrieve/pii/S0032959298001125"
+}
+},
+"score": 1,
+"short-container-title": [
+"Process Biochemistry"
+],
+"short-title": [],
+"source": "Crossref",
+"subject": [],
+"subtitle": [],
+"title": [
+"Pseudo-second order model for sorption processes"
+],
+"type": "journal-article",
+"volume": "34"
+},
 "10.1016/j.cej.2019.123412": {
 "DOI": "10.1016/j.cej.2019.123412",
 "ISSN": [

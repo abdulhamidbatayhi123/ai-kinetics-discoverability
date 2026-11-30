@@ -12,13 +12,15 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{xcolor}
+\usepackage[super,comma,sort&compress]{natbib}
+\makeatletter\renewcommand\@biblabel[1]{#1}\makeatother
 \usepackage[font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false]{caption}
 \usepackage{titlesec}
 \titleformat{\section}{\sffamily\bfseries\large}{\thesection}{0.7em}{}
 \titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{0.7em}{}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xurl}
-\hypersetup{pdftitle={Electronic supplementary information: Equation discovery fails before rate constants become unidentifiable in simulated adsorption columns},pdfauthor={Abdulhamid Batayhi, Hasan Cankurt}}
+\hypersetup{pdftitle={Electronic supplementary information: Well-determined rate constants need not reveal the rate law: equation discovery in simulated adsorption columns},pdfauthor={Abdulhamid Batayhi, Hasan Cankurt}}
 \renewcommand{\figurename}{Fig.}
 \setlength{\emergencystretch}{3em}
 \sloppy
@@ -33,8 +35,7 @@
 \begin{flushleft}
 {\sffamily\bfseries\Large Electronic supplementary information\par}
 \vspace{4pt}
-{\sffamily\bfseries\large Equation discovery fails before rate constants become unidentifiable in simulated adsorption
-columns\par}
+{\sffamily\bfseries\large Well-determined rate constants need not reveal the rate law: equation discovery in simulated adsorption columns\par}
 \vspace{6pt}
 {\sffamily Abdulhamid Batayhi\textsuperscript{a} and Hasan Cankurt\textsuperscript{*b}\par}
 \vspace{4pt}
@@ -46,16 +47,28 @@ University, 34220 Istanbul, T\"urkiye. E-mail: hasan.cankurt@yildiz.edu.tr\par}
 
 \noindent\textbf{Contents.} Table S1: where real columns sit on the Damk\"ohler-number map. Table S2: column, flow
 and physical parameters. Note S1: the analyses added to the pre-registered design (E2 to E14). Note S2: corrections
-made during the study. Note S3: methods, settings and known-answer tests. Figs.~S1--S9: every slice of the
+made during the study. Note S3: methods, settings and known-answer tests. Note S4: methods detail summarised in the main article
+(the neural-network demonstration, corrections to the identifiability profiles, exploratory analyses, boundaries with
+perfect separation, software and computation). Figs.~S1--S9: every slice of the
 confirmatory test (S1, S2), accuracy of the identifiability estimator (S3), the error-ratio test (S4), every method
 against the Damk\"ohler number (S5), the second system (S6), the loading-dependent rate (S7), precision against
 coverage of the identifiability criterion (S8), and the results as first run, after intermediate corrections and
-corrected (S9). Published sources used in Table S1 are given there with their DOIs.
+corrected (S9). Published sources used in Table S1 are given there with their DOIs; references cited in the ESI carry the numbers of
+the main article's reference list, which is repeated at the end.
 
 \input{esi_body.tex}
+
+\input{esi_note_s4.tex}
 
 \clearpage
 \section*{ESI figures}
 \input{esi_figs.tex}
+
+\clearpage
+\begingroup
+\renewcommand\refname{References (numbered as in the main article)}
+\small
+\input{refs_cs.tex}
+\endgroup
 
 \end{document}
