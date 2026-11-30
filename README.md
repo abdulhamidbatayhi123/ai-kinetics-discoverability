@@ -27,7 +27,8 @@ rewritten for chemists, the Extended Data figures are ESI Figs. S1-S9, part of t
 figures are redrawn at RSC widths from the same scripts (`P2_FIG_TARGET=rsc`). Sources and build: `paper2_cs/`
 (`main_cs.tex`, `esi_cs.tex`; `python paper2_cs/build_cs.py` rebuilds both PDFs and re-checks every number
 binding of `paper2/build_p2.py`, the references against Crossref, the figures and the RSC sections; checked rules
-in `paper2_cs/COMPLIANCE_chemsci.md`). In that version the examples figure (here Fig. 2) is Fig. 3.
+in `paper2_cs/COMPLIANCE_chemsci.md`). In that version the examples figure (here Fig. 2) is Fig. 3. The state for
+submission to Chemical Science is release v1.1.0-chemsci, [doi:10.5281/zenodo.24699777](https://doi.org/10.5281/zenodo.24699777).
 
 ## The question and the answer in brief
 
