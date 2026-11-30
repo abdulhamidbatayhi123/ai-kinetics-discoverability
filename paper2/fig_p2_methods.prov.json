@@ -1,5 +1,6 @@
 {
  "figure": "fig_p2_methods",
+ "target": "nature",
  "size_mm": [
   183.0,
   150.0
@@ -8,10 +9,10 @@
   5.8,
   8.0
  ],
- "made": "2026-11-16 11:43:31",
- "style_sha256": "a5aa98eb80fc2bfa01f2de6eb05585e2cc935b5ace342bf107160919e137de6c",
+ "made": "2026-12-01 01:35:47",
+ "style_sha256": "ee4d8684ab363f1cb4ba9eb5e22261aff75c083f25f399a8580463532700dea3",
  "script": "fig_p2_results.py",
- "script_sha256": "00448798b5d82b5f1f52849ac7ced37fed3ad4f7b1668769b0de09608478fa67",
+ "script_sha256": "973c520a63f0723ae32afc4811f6b5885b65b263ebaea0d5305b4a9a00fc3101",
  "inputs": {
   "results/p2_verdicts.json": "2952af38f89385b6418b6ad5b96f5efb0f10e22099657133e8fef40172837636",
   "results/p2_figdata.json": "a3704bd598a2a0d083d5b2d5e61e39764e8f32c231e0a4a809f2207c7e6a44aa",

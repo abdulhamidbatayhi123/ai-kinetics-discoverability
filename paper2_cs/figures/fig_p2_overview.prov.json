@@ -1,0 +1,22 @@
+{
+ "figure": "fig_p2_overview",
+ "target": "rsc",
+ "size_mm": [
+  171.0,
+  105.0
+ ],
+ "font_pt": [
+  5.4,
+  8.0
+ ],
+ "made": "2026-12-01 01:30:51",
+ "style_sha256": "097ea98e859b12359b67a02b1614d54e4fd94fe07edb97a4cd7f7d5ae74bfd1b",
+ "script": "fig_p2_overview.py",
+ "script_sha256": "3fcb17a4cc2fcea076f41c3dfbed0fd5ea471e2507aa6d0a00ad5c8b85f552aa",
+ "inputs": {
+  "PREREG_P2_discoverability.md": "2a1038ad68df7cde412444a2aca563f0b00a9ef0858a16325c16bd1b537fa9aa",
+  "data/p2/manifest.json": "1b0f61179eaab5582c93f0846d231d15e241792214ce509ff2a145e8bfe206d0",
+  "p2_generate.py": "ba4cae71ff7df64e6c4ac5e83dd3498a252dbc9ea183a874e0e0c3c046e7b818",
+  "isotherm.py": "083603fc5171dd20d5c864421fec575fafc0f9609b1274cbc9c95dc4de6023b3"
+ }
+}

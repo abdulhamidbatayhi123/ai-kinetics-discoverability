@@ -1,0 +1,22 @@
+{
+ "figure": "fig_p2_guide",
+ "target": "rsc",
+ "size_mm": [
+  171.0,
+  88.0
+ ],
+ "font_pt": [
+  5.5,
+  7.0
+ ],
+ "made": "2026-12-01 01:32:04",
+ "style_sha256": "097ea98e859b12359b67a02b1614d54e4fd94fe07edb97a4cd7f7d5ae74bfd1b",
+ "script": "fig_p2_guide.py",
+ "script_sha256": "16cdba0f209c702083b5b04dac79a804451cf83626e9613dd159c24d8fe2e5e2",
+ "inputs": {
+  "results/p2_verdicts.json": "2952af38f89385b6418b6ad5b96f5efb0f10e22099657133e8fef40172837636",
+  "results/p2_e8_summary.json": "a579e98443fe2d702d587c542e0d52e18a9e1eb483cacb9416bda597193172f0",
+  "results/p2_practical_da.json": "cb8221a334b7d232ceeaed25a76ef752443bbca8ec20aeb1d1df4b186bd32431",
+  "results/p2_s1_anchor.json": "c24078048c0a48834e93d6ba61e1cf2a9c7072748042e9253882965536978495"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "figure": "fig_ed6_reaction",
+ "target": "rsc",
+ "size_mm": [
+  171.0,
+  58.0
+ ],
+ "font_pt": [
+  5.5,
+  8.0
+ ],
+ "made": "2026-12-01 01:32:53",
+ "style_sha256": "097ea98e859b12359b67a02b1614d54e4fd94fe07edb97a4cd7f7d5ae74bfd1b",
+ "script": "fig_p2_ed6_reaction.py",
+ "script_sha256": "158ebd1ecb0a55330e39fe59de28750b7ce455719546b941c6e8ea266caad044",
+ "inputs": {
+  "results/p2_e12b_summary.json": "e2c28d3dfc17d33fd85ee7f3612b61dc345a2b43b412bf3945f72a4b618512db",
+  "results/p2_e12_noisefree.json": "eb39ca2478dd273d4e482169aa1f90378ffc0a8c54d5f780740fd1a1a45d20e8"
+ }
+}

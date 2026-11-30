@@ -29,8 +29,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 MM = 1 / 25.4
-W1, W2 = 89 * MM, 183 * MM            # Nature single and double column (inches)
-H_MAX = 170 * MM
+# Target journal (set P2_FIG_TARGET before importing): "nature" (default; the Nature Portfolio version in
+# paper2/) or "rsc" (Chemical Science / RSC version in paper2_cs/figures/). RSC artwork rules, read live
+# 2026-12-01 (rsc.org author guidelines for Chemical Science, "Figures, graphics and images"): single
+# column 8.3 cm or double column 17.1 cm wide, no longer than 23.3 cm; text clearly legible.
+TARGET = os.environ.get("P2_FIG_TARGET", "nature")
+assert TARGET in ("nature", "rsc"), f"P2_FIG_TARGET={TARGET!r}: use nature or rsc"
+W1_MM, W2_MM = (83.0, 171.0) if TARGET == "rsc" else (89.0, 183.0)
+W1, W2 = W1_MM * MM, W2_MM * MM       # single and double column (inches)
+H_MAX = 170 * MM                      # Nature's limit; also inside RSC's 233 mm
+OUT_DIR = "paper2_cs/figures" if TARGET == "rsc" else "paper2"
 BODY_PT, SMALL_PT, LETTER_PT, MIN_PT, MAX_PT = 7.0, 6.0, 8.0, 5.0, 8.0
 PNG_DPI = 600
 
@@ -141,8 +149,11 @@ def check_prov(prov_path):
 def save(fig, stem, inputs=(), allow_coloured_text=()):
     """Check the figure against the rules, then write stem.pdf, stem.png and stem.prov.json.
     Raises AssertionError instead of writing a figure that breaks a rule."""
+    stem = stem.replace(chr(92), "/")                 # scripts build paths with os.path.join
+    if TARGET != "nature" and stem.startswith("paper2/"):
+        stem = OUT_DIR + "/" + stem[len("paper2/"):]   # scripts name the Nature path; redirect per target
     w, h = fig.get_size_inches()
-    assert w <= W2 + 1e-6, f"{stem}: width {w / MM:.1f} mm > 183 mm"
+    assert w <= W2 + 1e-6, f"{stem}: width {w / MM:.1f} mm > {W2_MM:.0f} mm"
     assert h <= H_MAX + 1e-6, f"{stem}: height {h / MM:.1f} mm > 170 mm"
     lo, hi = font_range(fig)
     assert lo is None or lo >= MIN_PT - 1e-9, f"{stem}: text at {lo} pt < {MIN_PT} pt"
@@ -154,7 +165,7 @@ def save(fig, stem, inputs=(), allow_coloured_text=()):
     fig.savefig(stem + ".pdf", metadata=meta)
     fig.savefig(stem + ".png", dpi=PNG_DPI)
     script = os.path.abspath(sys.argv[0]) if sys.argv and sys.argv[0] else None
-    prov = {"figure": os.path.basename(stem), "size_mm": [round(w / MM, 1), round(h / MM, 1)],
+    prov = {"figure": os.path.basename(stem), "target": TARGET, "size_mm": [round(w / MM, 1), round(h / MM, 1)],
             "font_pt": [lo, hi], "made": time.strftime("%Y-%m-%d %H:%M:%S"),
             "style_sha256": _sha(__file__),
             "script": os.path.basename(script) if script and os.path.exists(script) else None,

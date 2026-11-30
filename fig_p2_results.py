@@ -44,7 +44,7 @@ from p2.analysis import H2B_WORDS, r_collapse  # noqa: E402
 from p2_analyze import MDE, WITHHELD  # noqa: E402
 
 MM = 1 / 25.4
-W1, W2 = 89 * MM, 183 * MM            # Nature single and double column widths
+W1, W2 = figstyle.W1, figstyle.W2     # single and double column widths of the target journal
 _RC = inspect.signature(r_collapse).parameters
 SPREAD_OK, SPREAD_FAIL = _RC["spread_ok"].default, _RC["spread_fail"].default
 FACTOR2 = float(np.log10(2.0))        # H2c's predicted factor 2 (p2.analysis.h2c_verdict)

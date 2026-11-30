@@ -1,0 +1,21 @@
+{
+ "figure": "fig_p2_examples",
+ "target": "rsc",
+ "size_mm": [
+  171.0,
+  92.0
+ ],
+ "font_pt": [
+  5.6,
+  8.0
+ ],
+ "made": "2026-12-01 01:31:29",
+ "style_sha256": "097ea98e859b12359b67a02b1614d54e4fd94fe07edb97a4cd7f7d5ae74bfd1b",
+ "script": "fig_p2_examples.py",
+ "script_sha256": "3b603d87e5e2b1fe7536dbc37adec27b3a62cbad9f307c4a0cdf642dd00575fd",
+ "inputs": {
+  "results/p2_figdata.json": "a3704bd598a2a0d083d5b2d5e61e39764e8f32c231e0a4a809f2207c7e6a44aa",
+  "results/p2_o1.json": "50b7a9943b367ff0afab5209e3c740ace0af9186abbf171421fff7ab41374cdc",
+  "data/p2/manifest.json": "1b0f61179eaab5582c93f0846d231d15e241792214ce509ff2a145e8bfe206d0"
+ }
+}

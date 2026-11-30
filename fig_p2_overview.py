@@ -160,41 +160,42 @@ def panel_b(c, x, y, w, h):
 
 def main():
     S.apply()
-    W, H = 183.0, 105.0
+    W, H = S.W2_MM, 105.0
+    X = W / 183.0                         # horizontal positions were laid out on 183 mm; scale to the target width
     c = Canvas(W, H)
-    S.letter(c.ax, "a", x=0.6 / W, y=(H - 4.2) / H)
-    L, R = 4.0, 179.0
+    S.letter(c.ax, "a", x=0.6 * X / W, y=(H - 4.2) / H)
+    L, R = 4.0 * X, 179.0 * X
 
     # tier 1: what was simulated, varied and observed
     y1, h1 = H - 30.0, 25.5
-    gt = c.titled(L, y1, 57, h1, "Ground truth", "Verified non-isothermal\ncolumn model\n"
+    gt = c.titled(L, y1, 57 * X, h1, "Ground truth", "Verified non-isothermal\ncolumn model\n"
                   "(companion study)\nRate law: LDF (L1) or\nloading-dependent k(q) (L2)", TINT["truth"], "1")
-    isotherm_inset(c.inset(L + 37.5, y1 + 3.5, 17.5, 15.5))
-    dg = c.titled(67, y1, 50, h1, "Design grid", "Damköhler number Da: 0.1 to 1,000,\nnine levels\n"
+    isotherm_inset(c.inset(L + 37.5 * X, y1 + 3.5, 17.5 * X, 15.5))
+    dg = c.titled(67 * X, y1, 50 * X, h1, "Design grid", "Damköhler number Da: 0.1 to 1,000,\nnine levels\n"
                   "Péclet number: about 470, 94, 19\nNoise σ and isotherm error ε:\n"
                   "0, 0.5, 2 and 5 % each\n60 replicates (15 select, 45 estimate)", TINT["truth"], "2")
-    ob = c.titled(123, y1, R - 123, h1, "Observation models", "O1  probes of c, q, T\n"
+    ob = c.titled(123 * X, y1, R - 123 * X, h1, "Observation models", "O1  probes of c, q, T\n"
                   "O2  probes of c, T (q rebuilt)\nO3  outlet c(t), T(t) only", TINT["truth"], "3")
-    column_sketch(c, 131.0, y1 + 5.6, 34.0, 4.0)
-    c.text(131.0 + 34.0 + 4.6, y1 + 5.6 + 2.0, "O3", box=ob, fs=FS_S, ha="left", va="center")
-    c.text(123 + 1.6, y1 + 1.2, "methods get a measured isotherm", box=ob, fs=FS_S, va="bottom")
+    column_sketch(c, 131.0 * X, y1 + 5.6, 34.0 * X, 4.0)
+    c.text((131.0 + 34.0 + 4.6) * X, y1 + 5.6 + 2.0, "O3", box=ob, fs=FS_S, ha="left", va="center")
+    c.text(123 * X + 1.6, y1 + 1.2, "methods get a measured isotherm", box=ob, fs=FS_S, va="bottom")
     c.arrow((gt[2], y1 + h1 / 2), (dg[0], y1 + h1 / 2))
     c.arrow((dg[2], y1 + h1 / 2), (ob[0], y1 + h1 / 2))
 
     # the same observations feed both questions
     y2, h2 = 42.5, 24.5
     bus = y1 - 2.6
-    xo, xd, xi = 151.0, 47.0, 137.5
+    xo, xd, xi = 151.0 * X, 47.0 * X, 137.5 * X
     c.line([xo, xo], [y1, bus])
     c.line([xd, xo], [bus, bus])
     c.arrow((xd, bus), (xd, y2 + h2))
     c.arrow((xi, bus), (xi, y2 + h2))
-    c.titled(L, y2, 86, h2, "Can the rate law be discovered?",
+    c.titled(L, y2, 86 * X, h2, "Can the rate law be discovered?",
              "Sparse regression (thresholding, ensemble, exact best\nsubset), weak and strong forms; errors-in-variables\n"
              "(oracle); symbolic regression; neural network in the\ncolumn model (demonstration); slow manifold;\n"
              "implicit regression without an isotherm (isothermal)\n"
              "Success: exactly the true terms and signs, with the\ncoefficient ratio of q* to q within 10 % of −1", TINT["disc"], "4")
-    c.titled(96, y2, R - 96, h2, "Is the rate constant identifiable?",
+    c.titled(96 * X, y2, R - 96 * X, h2, "Is the rate constant identifiable?",
              "The true law is given; only k is fitted, on the same\nobservations with the same measured isotherm\n"
              "Profile likelihood of k (O1 exact; O2 and O3 by\nfull column solves)\n"
              "Identifiable: 95 % interval inside [k/2, 2k]", TINT["ident"], "5")
@@ -202,8 +203,8 @@ def main():
     # tier 3: boundaries and the analyses that use them, each tagged; panel b
     y3, h3 = 3.0, 35.0
     c.arrow((xd, y2), (xd, y3 + h3))
-    c.arrow((110.0, y2), (110.0, y3 + h3))
-    res = c.box(L, y3, 120, h3, fc=TINT["out"])
+    c.arrow((110.0 * X, y2), (110.0 * X, y3 + h3))
+    res = c.box(L, y3, 120 * X, h3, fc=TINT["out"])
     c.text(L + 1.6, y3 + h3 - 1.3, "6  Boundaries and the analyses that use them",
            box=res, fs=FS_T, fontweight="bold")
     rows = [("H2b", "discovery against identifiability boundary, 96 slices", "confirmatory"),
@@ -218,10 +219,10 @@ def main():
     for i, (h, txt, kind) in enumerate(rows):
         yy = y3 + h3 - 7.0 - i * 3.25
         c.text(L + 1.6, yy, h, box=res, fs=FS, va="center", fontweight="bold")
-        c.text(L + 10.5, yy, txt, box=res, fs=FS, va="center")
-        c.tag(L + 93.0, yy, kind, res)
-    S.letter(c.ax, "b", x=129.0 / W, y=(y3 + h3 - 3.0) / H)
-    panel_b(c, 140.0, y3 + 5.5, 38.0, h3 - 9.0)
+        c.text(L + 10.5 * X, yy, txt, box=res, fs=FS, va="center")
+        c.tag(L + 93.0 * X, yy, kind, res)
+    S.letter(c.ax, "b", x=129.0 * X / W, y=(y3 + h3 - 3.0) / H)
+    panel_b(c, 140.0 * X, y3 + 5.5, 38.0 * X, h3 - 9.0)
     c.check()
     return c.fig
 
