@@ -28,8 +28,9 @@ figures are redrawn at RSC widths from the same scripts (`P2_FIG_TARGET=rsc`). S
 (`main_cs.tex`, `esi_cs.tex`; `python paper2_cs/build_cs.py` rebuilds both PDFs and re-checks every number
 binding of `paper2/build_p2.py`, the references against Crossref, the figures and the RSC sections; checked rules
 in `paper2_cs/COMPLIANCE_chemsci.md`). In that version the examples figure (here Fig. 2) is Fig. 3. Release v1.1.0-chemsci is
-[doi:10.5281/zenodo.24699777](https://doi.org/10.5281/zenodo.24699777); the state for submission, with the final author
-contributions, is release v1.1.1-chemsci, [doi:10.5281/zenodo.24700797](https://doi.org/10.5281/zenodo.24700797).
+[doi:10.5281/zenodo.24699777](https://doi.org/10.5281/zenodo.24699777); release v1.1.1-chemsci (final author
+contributions) is [doi:10.5281/zenodo.24700797](https://doi.org/10.5281/zenodo.24700797); the state for submission, with both
+affiliations of the corresponding author, is release v1.1.2-chemsci, [doi:10.5281/zenodo.24701256](https://doi.org/10.5281/zenodo.24701256).
 
 ## The question and the answer in brief
 
