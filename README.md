@@ -20,7 +20,7 @@ supersedes it as the version for submission (fixes from a fresh referee read of 
 [doi:10.5281/zenodo.24275696](https://doi.org/10.5281/zenodo.24275696).
 
 **Chemical Science version (December 2026).** The manuscript was prepared for *Chemical Science* (RSC) as an Edge
-article, with Hasan Cankurt (Yıldız Technical University) as supervisor and corresponding author, under the title
+article, with Hasan Cankurt (Yıldız Technical University and Biruni University) as supervisor and corresponding author, under the title
 "Well-determined rate constants need not reveal the rate law: equation discovery in simulated adsorption columns".
 The study, its results and the SI text are unchanged; the layout, abstract, Introduction and Conclusions are
 rewritten for chemists, the Extended Data figures are ESI Figs. S1-S9, part of the Methods is ESI Note S4, and the
