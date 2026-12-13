@@ -39,7 +39,8 @@ the law chosen among three candidates, 200 against about 2,000 observations, and
 and 5 tables. The study, results and SI text are unchanged. Sources and build: `paper2_dd/` (`part1_front.tex` to
 `part4_end.tex` assembled into `main_dd.tex`; `esi_dd.tex`; `python paper2_dd/build_dd.py` re-checks every number
 binding, the references, the figures and the RSC sections; rules and overrides in `paper2_dd/COMPLIANCE_dd.md`). In this
-version the examples figure is Fig. 4.
+version the examples figure is Fig. 4. The state for submission is release v1.2.0-dd,
+[doi:10.5281/zenodo.25160971](https://doi.org/10.5281/zenodo.25160971).
 
 ## The question and the answer in brief
 
