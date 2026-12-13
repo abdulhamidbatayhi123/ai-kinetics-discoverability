@@ -1,0 +1,313 @@
+
+\section{Results and discussion}
+
+\subsection{What the data look like}
+Both isotherms passed the positive control (lowest $\Da$, no noise or isotherm error): the law was recovered, and $k$
+identifiable, in 135 of 135 replicates for each (as first run, the step isotherm failed it because of the
+identifiability search range, corrected in amendment A6). Fig.~4 shows why the two questions part as $\Da$ grows. At
+$\Da = 0.32$ the loading lags far behind its equilibrium value, the driving force $\qs - q$ is large, and the best
+method returned the true pair of terms. At $\Da = 31.6$ the loading follows equilibrium so closely that the driving
+force is buried in the noise; discovery failed in every replicate, yet the same curves still fixed $k$ in every
+replicate. At $\Da = 1{,}000$ both failed. The outlet curves at $\Da = 31.6$ and 1,000 in the lower row are almost
+the same, although the uptake behind them differs by more than an order of magnitude in rate.
+
+\begin{figure}[tbp]
+\centering
+{\includegraphics{figures/fig_p2_examples.pdf}}
+\caption{\textbf{What the data look like where discovery works, where only identifiability works, and where neither
+does.} Langmuir sorbent, $\Pe \approx 94$, 2\,\% noise and an exact isotherm, at $\Da = 0.32$, 31.6 and 1,000.
+\textbf{a}--\textbf{c}, A mid-column probe as the methods see it: observed loading (points, every fourth time shown),
+simulated loading (line) and the measured isotherm evaluated on the observed $c$ and $T$ (dashed); the shaded band is
+the driving force $\qs - q$. Each panel gives the numbers of the 45 estimation replicates in which the law was
+discovered and in which $k$ was identifiable, and the law the best method returned for one replicate.
+\textbf{d}--\textbf{f}, The outlet breakthrough curve of the same replicate.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Discovery fails before identifiability}
+The main test (H2b) compares the two boundaries, $\Da^{*}_{\mathrm{disc}}$ and $\Da^{*}_{\mathrm{ident}}$, in each
+condition. Of the 96 slices, 37 had both
+boundaries on the grid. In all 37 the verdict was \verdict{discovery fails before
+identifiability}, so H2b's pre-registered overall word is the same (Fig.~5, Table~5; every condition in Figs.~S2
+and~S3). The gap was 1.6 to 3.7 decades of $\Da$, with a median of 2.2
+decades for the Langmuir sorbent (23 slices) and 2.5 for the step isotherm (14 slices); allowing
+for boundaries known only to lie between two levels, every gap is at least 1.35 decades (Methods). The 37 slices come
+from six ground-truth families, so they are not independent. Discovery failed between $\Da = 0.11$ and 13, while $k$
+stayed identifiable up to $\Da$
+between 43 and 994, and discovery was weak even below its boundary: in 14 of the 37 slices the best
+method never succeeded in more than 70\,\% of the replicates. Of the 59 conditions without a verdict, discovery never
+reached 50\,\% in 40 (including all 24 with 5\,\% isotherm error), never fell below it in 8 (all without noise), and
+crossed it without a fitted crossing in range in 11.
+
+Noise moved both boundaries, but not equally. With 0.5\,\% noise and an exact isotherm, discovery
+held to $\Da \approx 4$ to 7 and identifiability to $\Da \approx 320$ to 740; at 2\,\% noise
+discovery fell to $\Da \approx 1$, and at 5\,\% to $\Da \approx 0.1$ to 0.3, while identifiability
+stayed between $\Da \approx 57$ and 172. A small isotherm error hurt discovery more than noise
+did. At 0.5\,\% noise, adding a 0.5\,\% isotherm error moved $\Da^{*}_{\mathrm{disc}}$ from about 5
+to about 0.1 to 0.2 (in the three slices that kept a boundary), while $\Da^{*}_{\mathrm{ident}}$
+moved by less than 0.2 decade. With 2\,\% isotherm error and no noise, weak-form best-subset selection fitted the
+error with extra terms, so adding noise improved its success (post hoc).
+
+Two checks support the verdict. First, with exact data the identifiability estimator recovered $k$ to within 5\,\% at
+every $\Da$ up to 100 but was biased low at $\Da = 316$ ($kh = 6.4$, with $h$ the interval between observations, longer than the uptake time) and
+1,000 ($kh = 20$), with medians of 0.39 to 0.91 times $k$. This time-resolution bias can only shorten the gaps: without those two levels every slice still has a gap of at least 0.89 decade (post hoc; Fig.~S4). Second, when
+success also required the fitted $k$ within a factor of two of the truth (a pre-registered sensitivity
+analysis), all 37 verdicts held and two more slices without noise gained the same verdict, with gaps of only 0.35
+and 0.89 decade.
+
+\begin{figure}[tbp]
+\centering
+{\includegraphics{figures/fig_p2_map.pdf}}
+\caption{\textbf{Discovery fails before identifiability.} \textbf{a},\textbf{b}, Fraction of the 45 estimation
+replicates in which the best discovery method recovered the LDF law (blue) and in which $k$ was practically
+identifiable (vermilion), against $\Da$, for an exact isotherm and noise of 0.5, 2 and 5\,\% (light to dark), at
+$\Pe \approx 94$; \textbf{a}, Langmuir sorbent; \textbf{b}, MOF-303-like step isotherm. Curves are the pre-registered
+logistic fits where they cross 50\,\% inside the grid; otherwise measured fractions are joined; diamonds, crossings.
+\textbf{c}, $\Da^{*}_{\mathrm{disc}}$ against $\Da^{*}_{\mathrm{ident}}$ for the 37 slices with both boundaries;
+grey band, the pre-registered threshold ($\pm 0.25$ decade) around equality; bars, 95\,\% bootstrap intervals.
+\textbf{d}, The verdict of every condition with its gap in decades; light grey, no boundary on the grid for one of
+the two.}
+\label{fig:map}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{\textbf{Pre-registered hypotheses, two checks of the main test and their verdicts.} Words in quotation
+marks are the pre-registered verdict words, except the two ``no verdict'' entries, which are the analysis code's
+words where no pre-registered rule applies. The gap is negative when discovery fails first. Intervals are 95\,\%
+bootstrap intervals over the estimation replicates.}
+\label{tab:verdicts}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+& Question & Result & Verdict \\
+\midrule
+Positive control & Do discovery and identifiability both succeed at the lowest $\Da$, without
+noise or isotherm error ($\ge 90\,\%$)? & Langmuir 135/135 and 135/135; step 135/135 and
+135/135 & Both isotherms enter every verdict \\
+H2b & Does discovery fail before, with, or after identifiability ($\pm 0.25$ decade)? & 37 of 96
+slices with both boundaries; gap $-1.60$ to $-3.72$ decades (median $-2.23$ Langmuir, $-2.50$
+step) & \verdict{discovery fails before identifiability} (37 of 37 slices) \\
+H2b, $k$-aware & As H2b, with success also requiring $\hat{k}$ within a factor of 2 &
+39 of 96 slices with both boundaries; the 37 verdicts unchanged; the two added slices (no noise, step
+isotherm, 0.5\,\% isotherm error) have gaps of only $-0.35$ and $-0.89$ & \verdict{discovery fails before identifiability} (39 of 39) \\
+H2b, any method (post hoc) & How small a gap does any method allow? & Each slice's best
+method judged on the estimation replicates gives the same 37 gaps and two more ($\sigma =
+\varepsilon = 0.5\,\%$; $-3.22$ and $-3.73$), all \verdict{discovery fails before identifiability}; symbolic regression
+(four slices, success in a window of $\Da$) last reached 50\,\% 1.0 to 1.4 decades below
+$\Da^{*}_{\mathrm{ident}}$ & Descriptive \\
+H2a & Is the boundary at one value of $R = \delta/\varepsilon_{\mathrm{eff}}$ (spread
+$< 0.5$ decade)? & One of 12 conditions crosses ($R^{*} = 123$, 113 to 135) &
+\verdict{no verdict: fewer than two conditions have a crossing} \\
+H2c & Does errors-in-variables fitting move the boundary up by $\ge 0.25$ decade (two thirds of slices) at $\varepsilon > 0$? &
+No slice with a boundary for both estimators & \verdict{no verdict} at every $\varepsilon$ \\
+H2d (exploratory) & Is a loading-dependent rate discovered for the step isotherm? & At
+$\Da = 1$ in 46 to 60 of 60 replicates (best method); at most 58\,\% elsewhere & Descriptive \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The other two confirmatory tests could not be decided. Whether one value of $R = \delta/\varepsilon_{\mathrm{eff}}$,
+the realised driving force over the combined observation and isotherm error, places the discovery boundary (H2a) has
+no verdict: only one of
+twelve conditions crossed 50\,\% in $R$ (Fig.~S5). Whether an errors-in-variables
+estimator moves the boundary up (H2c; 18 slices at 2\,\% noise) has none either: no slice had a
+boundary for both estimators and the errors-in-variables estimator reached at most 40\,\%;
+the test was uninformative, because that estimator builds on strong-form best-subset selection,
+which never recovered the law even from exact data.
+
+\subsection{Which methods discover the law, and where}
+Exact best-subset selection in the weak form was the most reliable method, the best in 34 of the 37
+verdict slices (the weak-form ensemble in the other three): its success crossed 50\,\% within the
+grid in 36 of the 96 slices, against 8 for weak-form sequential
+thresholding and 7 for the weak-form ensemble (Fig.~6c). No strong-form sparse
+method had a crossing in any slice. These regress a smoothed numerical derivative of uptake,\cite{wentz2023} and
+even on exact data they recovered the law only from $\Da \approx 32$ to 316 upward (thresholding,
+ensemble, depending on the slice) or never (best-subset selection; post hoc), so their results
+also reflect that derivative.
+
+Symbolic regression was run only at $\Pe \approx 94$, with noise of 0.5 or 2\,\% and isotherm error of 0 or
+2\,\%. It failed at the lowest rates, where weak-form sparse regression worked best
+(symbolic regression added a constant term in 953 of its 960 fits there; post hoc), and succeeded at intermediate rates,
+from $\Da = 1$: up to about 32 at 0.5\,\% noise and 3 to 10 at 2\,\% without isotherm error, and up to
+10 with 2\,\% isotherm error (narrower for the Langmuir sorbent),
+where no sparse method reached 50\,\% (Fig.~6a and b; Fig.~S6). The pre-registered boundary, a falling logistic
+curve, cannot describe such a window. If the boundary is instead taken
+as the last level with at least 50\,\% success (post hoc), H2b is unchanged: in the four such
+slices with a verdict, that level lay 1.0 to 1.4 decades below the identifiability boundary. Parallel symbolic
+enumeration\cite{ruan2026} did no better on the same subgrid (post hoc, declared before it ran; 15 replicates, 30\,s
+per fit instead of the declared 60\,s; settings fixed in pilots): its last level with at least
+50\,\% success lay 1.2 to 2.1 decades below
+the identifiability boundary in every slice, never closer than symbolic regression's on the same
+replicates (1.0 to 1.6).
+
+The neural pipeline of the closest prior work, run as a one-replicate demonstration on outlet data with 2\,\% noise,
+recovered the law in one of its nine fits
+($\Da = 3.2$), and implicit sparse regression without an isotherm (SINDy-PI) in none of 2{,}160 fits,
+even without noise, each keeping one term too many. A Kolmogorov--Arnold network,\cite{liu2024} which had failed its
+known-answer test before the freeze, recovered the law in none of 216 fits in an exploratory run.
+
+\begin{figure}[tbp]
+\centering
+{\includegraphics{figures/fig_p2_methods.pdf}}
+\caption{\textbf{Methods compared.} \textbf{a},\textbf{b}, Fraction of the 45 estimation replicates in which each
+method recovered the law, against $\Da$, at 2\,\% noise and 2\,\% isotherm error, $\Pe \approx 94$; \textbf{a},
+Langmuir; \textbf{b}, step isotherm; sparse methods: solid, weak form; dashed, strong form. \textbf{c},
+$\log_{10}\Da^{*}_{\mathrm{disc}}$ of each sparse method in every condition where it crosses 50\,\% (circles,
+Langmuir; squares, step; bar, median); grey numbers count the conditions without a crossing, of 96. \textbf{d},
+Fraction of replicates in which the LDF law was chosen among three candidate laws (black, post hoc), recovered by the
+best discovery method (reddish purple) or had an identifiable $k$ (vermilion), at the same conditions.}
+\label{fig:methods}
+\end{figure}
+
+\subsection{Choosing among candidate laws}
+Where open discovery fails, a law can still be chosen among a few candidates. In a post hoc check, the LDF law, the
+quadratic driving force and the pseudo-second-order law were each fitted by the likelihood used for identifiability
+and the best fit chosen ($\Pe \approx 94$, noise 0.5 and 2\,\%, isotherm error 0 and 2\,\%). The LDF law was chosen in
+all 45 replicates at every
+$\Da \le 10$ with an exact isotherm, and in at least 35 of 45 with 2\,\% isotherm error, where
+sparse regression failed at every rate (Fig.~7). With an exact isotherm it was chosen in none of the replicates from
+$\Da = 100$ on, and at $\Da = 316$ the
+pseudo-second-order law, a widely fitted empirical law of sorption kinetics,\cite{ho1999} was preferred in all 45
+replicates of each of the four conditions (post hoc). These misfits come at least partly from the time resolution of
+the data: on noise-free data sampled about 20 times more finely, the LDF law was chosen in three of the four cells
+tested at $\Da = 100$ and 1,000 (E10), although with noise even about 2,000 observations did not restore it at
+$\Da = 316$ (E11). At the grid's sampling, a better-fitting alternative law therefore need not be evidence against the
+true one, which echoes the warnings against reading batch kinetic fits as mechanism.\cite{simonin2016,canzano2012}
+This choice uses the same likelihood as the identifiability test and only three candidates, an easier task than open
+discovery, yet its boundary still lay 0.6 to 1.5 decades below the identifiability boundary (0.4 to 0.7
+with 2,000 observations), so the gap
+is not an artefact of comparing regression with likelihood.
+
+\begin{figure}[tbp]
+\centering
+{\includegraphics{figures/fig_p2_choice.pdf}}
+\caption{\textbf{Which law the likelihood chooses among three candidates (post hoc).} Fraction of the 45 estimation
+replicates in which the LDF law (the true law, black), the quadratic driving force (sky blue) or the
+pseudo-second-order law (orange) gave the best likelihood, against $\Da$, at $\Pe \approx 94$ with an exact isotherm;
+\textbf{a}, \textbf{b}, Langmuir sorbent at 0.5 and 2\,\% noise; \textbf{c}, \textbf{d}, step isotherm at the same
+noise levels. Each law has one fitted rate constant.}
+\label{fig:choice}
+\end{figure}
+
+\subsection{Ten times more observations narrow the gap but do not close it}
+The boundaries above assume 200 observation times per run. With about 2,000, on the $\Pe \approx 94$ slices of both
+isotherms at 0.5 and 2\,\% noise (post hoc,
+declared before it ran), discovery moved up by 0.7 to 1.9 decades and identifiability by 0.2 to
+0.5 decade (Fig.~8). Discovery still failed first in the three slices with both boundaries, by 0.7 to 2.0 decades, and in
+the fourth (step isotherm, 0.5\,\% noise) discovery reached $\Da \approx 310$
+while $k$ stayed identifiable beyond the grid. A test whose reading was fixed in advance showed that the gain came
+from information, not time resolution: 200 observations with the noise divided by $\sqrt{10}$, which carry about the
+same information, placed every
+discovery boundary within 0.25 decade of its 2,000-observation value (post hoc); the choice
+among laws stayed 0.4 to 1.0 decade lower, needing the finer resolution. At that
+lowest noise (0.16\,\%) discovery still failed first by 0.95 decade for the Langmuir sorbent. For
+the step isotherm the fitted boundaries met (0.02 decade), yet discovery fell to
+4\,\% of replicates at $\Da = 316$, where $k$ remained identifiable in all. In both 0.16\,\% slices the identifiability
+boundary is capped by the estimator's low bias at $\Da = 1{,}000$, so these gaps are lower bounds.
+
+\begin{figure}[tbp]
+\centering
+{\includegraphics{figures/fig_p2_obs.pdf}}
+\caption{\textbf{Ten times more observations (post hoc, declared before it ran).} Fraction of the 45 estimation
+replicates in which the law was discovered by the best method (blue), the LDF law was chosen among three candidates
+(black) or $k$ was identifiable (vermilion), against $\Da$, with 200 observation times per run (dashed) and about
+2,000 (solid); $\Pe \approx 94$, exact isotherm; \textbf{a}, \textbf{b}, Langmuir sorbent at 0.5 and 2\,\% noise;
+\textbf{c}, \textbf{d}, step isotherm. In \textbf{a} the method selected at about 2,000 observations failed at
+$\Da = 0.1$, where weak-form best-subset selection succeeded, so its curve rises before it falls.}
+\label{fig:obs}
+\end{figure}
+
+\subsection{Other observations and a loading-dependent rate}
+Without uptake probes (O2), uptake must be reconstructed from the gas-phase mass balance, and
+no method succeeded in more than 29\,\% of the replicates at any level
+of any slice. Identifiability, computed on a subgrid with three replicates per level ($\Pe \approx 94$,
+noise 0.5 and 2\,\%, isotherm error 0 and 2\,\%), held to $\Da \approx 57$ to 286
+from these probes and to $\Da \approx 38$ to 172 from the outlet alone (O3). In every slice the
+outlet curve alone determined $k$ beyond the last level at which any method discovered the law
+from probes of $c$, $q$ and $T$ ($\Da = 3$ to 32; post hoc).
+
+For the step isotherm a rate falling to 20\,\% of its value across the isotherm step (L2, eqn~(\ref{eq:l2})) was also simulated
+(exploratory). By the pre-registered rule the state dependence
+was discovered mostly at $\Da = 1$ (46 to 60 of 60 replicates; elsewhere at most 58\,\%, above
+50\,\% twice,
+best over methods and P\'eclet numbers; Fig.~S7). Because the library cannot
+represent a sigmoidal fall across the step, this measures which polynomial terms are selected more than
+discoverability.
+
+\subsection{Why discovery fails first}
+Discovery is more fragile because the two tasks ask different things of the same data.
+Identifiability asks whether a known law with one free coefficient fits well only near the true
+value. Discovery asks the data to choose that law among many and to return the coefficients of
+$\qsm$ and $q$ in the ratio $-1$ within 10\,\%. An isotherm
+error enters discovery as an error in a regressor, which biases exactly that ratio. In the
+identifiability fit the same smooth error is absorbed into $k$. This shifts the estimate, but in identifiable rows by
+less than the factor-of-two tolerance; the cost is calibration, since the 95\,\% intervals contained the true $k$ in
+only about 10\,\% of O1 rows (23\,\% on O3; exploratory; Fig.~S8). Judged by the point estimate alone, every verdict
+still holds. The asymmetry of the two success rules does not make the gap: dropping the ratio test, requiring
+the interval to lie within 10\,\% of $k$, or judging by the point estimate alone kept every verdict,
+with gaps of 0.89 to 3.75 decades (post hoc).
+
+A second effect is classical: as $\Da$ grows, uptake approaches equilibrium and the law's two
+terms become nearly collinear on the slow manifold.\cite{delgado2025,gallo2026} In a post hoc
+check, the smaller singular value of the standardised pair $\{q, \qsm\}$ fell from about 0.75 of
+the larger at $\Da = 0.1$ to about 0.001 at $\Da = 1{,}000$. Exact data still separate the two terms,
+which is why weak-form discovery never failed with exact data (no noise and no isotherm error), but noise and
+isotherm error soon swamp the shrinking signal that tells the two terms apart; with less noise per sample the gap
+narrowed. A one-parameter fit needs no such distinction: it uses the whole curve to place $k$. The same two effects may
+arise wherever a rate relaxes towards an equilibrium set by a separately measured input.
+
+How accurately the isotherm must be known was tested directly (post hoc): shifting the step of the
+MOF-303-like isotherm by 1\,\% relative humidity kept discovery at or below 31\,\% at every rate,
+biased the fitted $k$ to 0.67 and 1.74 to 1.76 times its true value at $\Da = 10$ unseen by its intervals, and
+lowered the identifiability boundary to $\Da \approx 17$ to 57 (5.6 with a 2\,\% shift). Isotherm error therefore
+limits discovery first and, when it is larger, estimation as well.
+
+\subsection{A second system}
+A post hoc second system, declared before it ran, replaced the column by a reversible reaction
+A + B $\rightleftharpoons$ C in a stirred tank, whose temperature-dependent equilibrium constant plays the
+role of the isotherm (Fig.~9). With unequal feeds and exact data, weak-form best-subset
+selection recovered the law at every $\Da$, but with 0.5 or 2\,\% noise discovery reached at most
+40\,\% of replicates in two declared designs, while $k$ stayed identifiable up to $\Da \approx 110$ to 870.
+The declared positive control therefore failed and no gap was read, so whether the same asymmetry holds outside
+adsorption remains untested.
+
+\begin{figure}[tbp]
+\centering
+{\includegraphics{figures/fig_ed6_reaction.pdf}}
+\caption{\textbf{A second system: a reversible reaction in a stirred tank (post hoc).} Fraction of the 45 estimation
+replicates in which the best discovery method recovered the law (blue circles) and in which $k$ was identifiable
+(vermilion squares), against $\log_{10}\Da$ with $\Da = k\tau$, for unequal feeds; \textbf{a}--\textbf{d}, noise 0.5
+or 2\,\% and an exact or 2\,\% wrong equilibrium constant. Triangles: the selected method on the noise-free
+trajectory, filled where it recovers the law. The declared positive control failed, so no gap is read.}
+\label{fig:reaction}
+\end{figure}
+
+\subsection{What column data allow, and where real columns sit}\label{sec:allow}
+On the pre-registered grid, with 0.5\,\% noise or more or with isotherm error, the law could be discovered only over a
+narrow part of the range in which its rate constant could be
+estimated, ending 1.6 to 3.7 decades of $\Da$ short of it at 200 observations per run. For practice this sets an
+order of operations in three steps (Fig.~1). First, where
+uptake is slow compared with the passage of the front ($\Da$ of order one or below) and the
+isotherm is known almost exactly, weak-form sparse regression on interior probes of uptake can propose the law; with
+0.5\,\% noise and 0.5\,\% isotherm error, every fitted discovery boundary fell to $\Da \le 0.23$.
+Second, at that sampling and up to $\Da \approx 10$, the law can still be chosen among a few candidates by likelihood,
+even with 2\,\% isotherm error. Third, at that sampling and beyond $\Da \approx 10$ to 30, the law has to be assumed.
+The data still give its coefficient: from interior probes for one and a half to nearly four decades of
+$\Da$ beyond the discovery boundary, and, in the few conditions tested, from the outlet alone,
+beyond the last level with discovery.
+
+At 200 observations per run, real columns sit mostly beyond the discovery boundaries. Published data for water on
+MOF-303\cite{lassitter2024} and carbon dioxide on zeolite 13X\cite{dantas2011} or MIL-91(Ti)\cite{krishnamurthy2025}
+place physisorbent packed beds between $\Da \approx 100$ and 23{,}000
+(Table~S1). An amine bed for
+direct air capture lay at $\Da \approx 8$ to 10,\cite{stampi2024} within reach of the highest
+discovery boundaries at 200 observations ($\Da \approx 7$ with noise, 13 without). With 2,000 observations and 0.5\,\%
+noise, discovery reached the lower end of the physisorbent range.
+
+The closest prior work\cite{santana2023} is one point against this map. From its published
+equations (as pre-registered, after the verdicts), its columns ran at $\Da \approx 8.8$
+(Langmuir) and 9.2 (Sips) with 5\,\% outlet noise and an exact isotherm, above every discovery
+boundary found here with noise at 200 observations per run (it used 55). Under the rule used here its Langmuir readout
+(the LDF terms plus a constant) fails, but its Sips readout, $0.198\,\qs - 0.200\,q$, succeeds, in one unreplicated
+realisation of a different model.

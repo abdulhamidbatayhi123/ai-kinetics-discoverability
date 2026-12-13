@@ -1,0 +1,64 @@
+
+\section{Conclusions}
+Equation-discovery methods and profile likelihood were applied to the same simulated breakthrough data, with the
+linear-driving-force law as the known truth, across four decades of the Damk\"ohler number, three dispersion levels,
+four noise levels and four levels of isotherm error, under a pre-registered design. The main findings are:
+\begin{itemize}
+\item Discovery of the law failed before the rate constant stopped being identifiable in every condition where both
+limits were found, by 1.6 to 3.7 decades of the Damk\"ohler number at 200 observations per run, and still by 0.7 to
+2.0 decades with about 2,000.
+\item A well-determined rate constant shows that the data constrain the coefficient of the assumed law; it does not
+show that the data could have revealed the law. At coarse sampling even a better fit by another law, such as the
+pseudo-second-order law, need not be evidence against the true one.
+\item The gap has two sources: near equilibrium the two terms of the law become almost collinear, and an error in the
+separately measured isotherm biases the coefficient ratio that discovery must recover, while a one-parameter fit
+absorbs it into the rate constant.
+\item A small isotherm error harmed discovery more than the same level of noise did, so the accuracy of the
+isotherm, above all at its step, limits whether a rate law can be discovered.
+\item Weak-form exact best-subset selection was the most reliable discovery method; choosing among a few candidate
+laws by likelihood extended the useful range to $\Da \approx 10$, and beyond about 10 to 30 the law had to be assumed.
+\item At this sampling the published physisorbent packed beds examined operate beyond every discovery boundary found;
+reports of equation discovery should therefore state where a law is discoverable beside where its coefficients are
+identifiable.
+\end{itemize}
+The boundaries hold for one verified column model, two isotherms and the error models used; real columns add
+errors in geometry, dispersion and heat transfer, and interior probes of uptake are a best case, so real discovery
+boundaries are expected to lie lower. Whether the same asymmetry holds for other rates that relax towards a separately
+measured equilibrium, such as dissolution or reversible reactions, remains to be tested with a design whose positive
+control passes.
+
+\section*{Author contributions}
+Abdulhamid Batayhi: conceptualization, methodology, software, validation, formal analysis, investigation, data
+curation, visualization, writing -- original draft, writing -- review \& editing. Hasan Cankurt: supervision, writing
+-- review \& editing. Both authors approved the final manuscript.
+
+\section*{Conflicts of interest}
+There are no conflicts to declare.
+
+\section*{Data availability}
+The code, the ground-truth manifest, every results file, the run logs, the frozen pre-registration with its dated
+amendments, the as-run and corrected verdicts, and the source of this manuscript and its ESI are public at
+\url{https://github.com/abdulhamidbatayhi123/ai-kinetics-discoverability} (MIT licence) and archived on Zenodo at
+\url{https://doi.org/10.5281/zenodo.23325994};\cite{zenodo_p2} the version used for this article is release
+v1.2.0-dd of that archive. The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
+and the README gives a reviewer path that rebuilds every verdict and every figure except Figs.~3 and~4 from the
+shipped results without solving any column (those two need the fields, regenerated in about half an hour). The column
+solver is imported unchanged from the companion study's archive,
+\url{https://doi.org/10.5281/zenodo.23323685}.\cite{zenodo_p1} The data behind every figure are in the results files
+named in the source comments of the manuscript source. References cited only in the ESI are listed at the end of the
+reference list.
+
+\section*{Acknowledgements}
+This work received no specific funding. During the preparation of this work the first author used Claude
+(Anthropic; through the Claude Code and Claude desktop applications, most recently the Claude Opus 5.5 model) for
+writing, running and checking code, drafting, language editing and checking of the manuscript and the ESI, critical
+review of drafts and code, and checking bibliographic records, as described in Methods.
+The first author reviewed and edited the output; both authors take full responsibility for the content of this
+publication.
+
+\begingroup
+\setstretch{1.0}\small
+\input{refs_dd.tex}
+\endgroup
+
+\end{document}
