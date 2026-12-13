@@ -145,8 +145,8 @@ def main():
         for n in (int(x) for x in re.findall(r"S(\d+)", grp)):
             if n not in first:
                 first.append(n)
-    if first != list(range(1, 9)):
-        fail("G9", f"ESI figures first cited in the order {first}, expected S1..S8 each cited")
+    if first != list(range(1, 10)):
+        fail("G9", f"ESI figures first cited in the order {first}, expected S1..S9 each cited")
     sys.path.insert(0, ROOT)
     from p2_figstyle import check_prov
     os.chdir(ROOT)

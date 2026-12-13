@@ -35,7 +35,7 @@
 \titlespacing*{\subsection}{0pt}{1.8ex plus 0.5ex minus 0.2ex}{0.6ex}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xurl}
-\hypersetup{pdftitle={Well-determined rate constants need not reveal the rate law: equation discovery in simulated adsorption columns},pdfauthor={Abdulhamid Batayhi, Hasan Cankurt}}
+\hypersetup{pdftitle={Machine-learning equation discovery fails before rate constants become unidentifiable in simulated adsorption columns},pdfauthor={Abdulhamid Batayhi, Hasan Cankurt}}
 \renewcommand{\figurename}{Fig.}
 \setlength{\emergencystretch}{1.5em}
 
@@ -50,7 +50,7 @@
 \begin{flushleft}
 {\sffamily\bfseries\LARGE\setstretch{1.15}
 %TITLE
-Well-determined rate constants need not reveal the rate law: equation discovery in simulated adsorption columns\textsuperscript{\textdagger}
+Machine-learning equation discovery fails before rate constants become unidentifiable in simulated adsorption columns\textsuperscript{\textdagger}
 \par}
 \vspace{10pt}
 {\sffamily\large Abdulhamid Batayhi\textsuperscript{a} and Hasan Cankurt\textsuperscript{*bc}\par}
@@ -71,14 +71,13 @@ methods detail (Notes S1--S4). See DOI: [assigned by the publisher].}
 \noindent\rule{\linewidth}{0.4pt}
 
 \begin{abstract}
-Rate laws connect kinetic measurements to mechanism and to the design of reactors and adsorbers. Machine-learning
-methods for equation discovery are now used to propose such laws directly from data. A rate constant estimated with a
-narrow confidence interval is often read as support for the assumed law, but whether the same data could have
-revealed that law is rarely tested. Here, the two questions were compared in a pre-registered computational benchmark
+Machine-learning methods for equation discovery are increasingly used to propose kinetic laws directly from data.
+Whether a given dataset can reveal a law at all, rather than only fit its coefficient, is rarely tested. A rate
+constant estimated with a narrow confidence interval is often read as support for the assumed law. Here, the two questions were compared in a pre-registered computational benchmark
 with a known answer: simulated adsorption columns governed by the linear-driving-force law, observed with noise and
 with error in the separately measured isotherm. Sparse regression, symbolic regression and a neural-network pipeline
-were asked to recover the law, and profile likelihood tested whether its rate constant could be estimated from the
-same data. In every condition where both limits were found, discovery failed first, by 1.6 to 3.7 decades of the
+were asked to recover the law, and a standard statistical test (profile likelihood) asked whether its rate constant could be
+estimated from the same data. In every condition where both limits were found, discovery failed first, by 1.6 to 3.7 decades of the
 Damk\"ohler number. The gap was traced to two effects: near equilibrium the two terms of the law become almost
 collinear, and isotherm error biases the coefficient ratio that discovery must recover, while a one-parameter fit
 absorbs it. A well-determined rate constant is therefore not evidence that the data could have revealed the law.
@@ -87,28 +86,33 @@ absorbs it. A well-determined rate constant is therefore not evidence that the d
 \linenumbers
 
 \section{Introduction}
+Equation discovery, the use of sparse regression, symbolic regression or neural networks to learn a governing
+equation from data, is becoming a routine tool of data-driven chemistry. A discovered law is useful only if the data
+could have singled it out. This paper measures, on a problem with a known answer, how much more information discovery
+needs than estimating the coefficient of the same law, and why. Adsorption columns serve as the test case.
+
 Adsorption columns are the working units of gas separation, carbon dioxide capture, gas drying and atmospheric
 water harvesting. A column is designed and scaled with a model that needs two pieces of information about the
 adsorbent: the isotherm, which fixes how much is adsorbed at equilibrium, and the uptake rate law, which fixes how
 fast equilibrium is approached.\cite{ruthven1984} The rate law used in almost every process model is the linear
-driving force (LDF), $\partial q/\partial t = k\,(\qs(c,T) - q)$, where $q$ is the adsorbed loading, $\qs$ its
-equilibrium value from the isotherm at the local concentration $c$ and temperature $T$, and $k$ the rate constant.
+driving force (LDF) law, eqn~(\ref{eq:ldf}) below: the adsorbed loading $q$ approaches its equilibrium value $\qs$, given by
+the isotherm at the local concentration $c$ and temperature $T$, at a rate proportional to the distance from
+equilibrium, with rate constant $k$.
 Glueckauf and Coates introduced it for chromatographic fronts,\cite{glueckauf1947} and Glueckauf later related $k$ to
-diffusion inside spherical particles.\cite{glueckauf1955} The law is an approximation; it works because the shape of
-the intraparticle profile matters little to the column once the front is spread by finite rates, which is why it is
-used far beyond the conditions it was derived for.\cite{sircar2000} The LDF law relaxes the loading towards an
+diffusion inside spherical particles.\cite{glueckauf1955} The law is an approximation, and why it works as well as it does in column models has been examined in its own
+right.\cite{sircar2000} The LDF law relaxes the loading towards an
 equilibrium set by a separately measured function, as a reversible first-order reaction relaxes towards the
 composition fixed by its equilibrium constant.
 
 In practice $k$ is not measured directly. It is fitted to breakthrough curves, the outlet concentration against time,
 with the LDF law and the isotherm taken as given.\cite{miyabe2000,dejaco2025} A good fit with a narrow interval on
 $k$ is then read as support for the law itself. This reading has known weaknesses. Near local equilibrium the
-mass-transfer coefficient is poorly determined by column data:\cite{valocchi1985} finite rates then act only through
-an apparent dispersion,\cite{katsoulas2023,dejaco2024} the LDF coefficient can be extracted wrongly from outlet
+mass-transfer coefficient is poorly determined by column data:\cite{valocchi1985} the effect of a finite uptake rate
+then looks the same as extra mixing along the column,\cite{katsoulas2023,dejaco2024} the LDF coefficient can be extracted wrongly from outlet
 breakthrough,\cite{knox2016} and most of the variability of the outlet signal belongs to the isotherm, not to the
 kinetics.\cite{ward2022,taylor2026} In batch adsorption kinetics, empirical laws such as the pseudo-second-order law
-are routinely preferred because they fit better,\cite{ho1999} although a better fit can arise from the way the data
-were collected and need not reflect the mechanism.\cite{simonin2016,canzano2012} Whether a rate constant can be
+are often preferred because they fit better (e.g. ref.~\citenum{ho1999}), although a better fit can arise from how the
+data were collected and fitted and need not reflect the mechanism.\cite{simonin2016,canzano2012} Whether a rate constant can be
 estimated at all is a classical identifiability question of chemical kinetics:\cite{vajda1989,raue2009} kinetic
 models, in chemistry and systems biology, often leave some parameter combinations poorly
 determined.\cite{gutenkunst2007}
@@ -121,16 +125,17 @@ regression searches over expressions instead of a fixed library,\cite{cranmer202
 bi-level identification separates the choice of terms from their fitting,\cite{li2025bilevel} and neural networks
 can be embedded in the governing equations and read out afterwards.\cite{santana2023} In chemistry these tools have
 recovered reaction networks from concentration data,\cite{hoffmann2019} identified physico-chemical laws from
-experiments,\cite{neumann2020} proposed kinetic rate models,\cite{servia2024} and, together with automated platforms
-that enumerate and discriminate candidate models\cite{taylor2021,servia2026} and deep learning that classifies
-mechanisms from kinetic profiles,\cite{bures2023} they make data-driven kinetic modelling increasingly routine. For
+experiments\cite{neumann2020} and proposed kinetic rate models.\cite{servia2024} Automated platforms now enumerate and
+discriminate candidate models,\cite{taylor2021,servia2026} and deep learning classifies mechanisms from kinetic
+profiles.\cite{bures2023} Data-driven kinetic modelling is becoming routine. For
 adsorption, one study trained a neural uptake term on noisy outlet curves at one rate and one noise level, with the
 isotherm given exactly; its readout held an extra constant for a Langmuir isotherm and the exact LDF form for a Sips
-isotherm.\cite{santana2023} Where such a result holds, and where it stops, was not examined.
+isotherm.\cite{santana2023} That study did not test whether its result holds at other rates, at other noise levels or
+with an imperfect isotherm.
 
-Equation discovery has limits of its own, studied mostly away from chemical columns. On a single transient that
-settles onto a slow manifold, as a breakthrough run does, the candidate terms become nearly
-collinear.\cite{stanhope2014,gallo2026,delgado2025} Noise produces sharp transitions in what can be
+Equation discovery has limits of its own, studied mostly away from chemical columns. When a single transient
+approaches equilibrium, as a breakthrough run does, the loading closely tracks its equilibrium value and the candidate
+terms become nearly collinear (they rise and fall together).\cite{stanhope2014,gallo2026,delgado2025} Noise produces sharp transitions in what can be
 recovered,\cite{klishin2024,fajardo2023} some classes of dynamics cannot be discovered at all,\cite{shumaylov2025} a
 solution need not determine its differential equation uniquely,\cite{scholl2026} and data taken near stationarity
 leave parts of a discovered reaction network undetermined.\cite{deluca2027} Maps of success against sampling and
@@ -145,8 +150,7 @@ slows at the steep step of the isotherm, where the LDF approximation is least ac
 and a loading-dependent rate has been fitted by hand.\cite{abuelmaaty2024} A column experiment that fixes $k$ well
 might still be unable to tell the LDF law from a different one.
 
-The gap addressed here is therefore direct: for a rate law that relaxes towards a separately measured equilibrium,
-it is not known over which part of the operating range column data can reveal the law, and whether that part ends
+For a rate law that relaxes towards a separately measured equilibrium, it is not known over which part of the operating range column data can reveal the law, and whether that part ends
 where the rate constant stops being identifiable or much earlier. This was tested in a pre-registered computational
 study. The natural scale is the Damk\"ohler number, $\Da = k\,t_{\mathrm{stoich}}$, the number of kinetic time
 constants in one passage of the adsorption front: at low $\Da$ uptake lags far behind equilibrium, at high $\Da$ it

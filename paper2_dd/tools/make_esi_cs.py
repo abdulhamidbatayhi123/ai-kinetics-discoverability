@@ -18,8 +18,8 @@ BS = chr(92)
 
 
 # Digital Discovery numbering, in order of first citation in the article: Extended Data 9 (as-run results) -> Fig. S1,
-# 1-5 -> S2-S6, 7-8 -> S7-S8; 6 (the second system) is Fig. 9 of the main text and not in the ESI
-ED_TO_S = {"9": "1", "1": "2", "2": "3", "3": "4", "4": "5", "5": "6", "6": "9-MAIN", "7": "7", "8": "8"}
+# 1-5 -> S2-S6, 7-8 -> S7-S8, 6 (the second system) -> S9
+ED_TO_S = {"9": "1", "1": "2", "2": "3", "3": "4", "4": "5", "5": "6", "6": "9", "7": "7", "8": "8"}
 
 
 def relabel(t):
@@ -68,7 +68,6 @@ def main():
     out = ["% written by paper2_dd/tools/make_esi_cs.py from the Extended Data of paper2/article.tex; do not edit",
            BS + "renewcommand{" + BS + "thefigure}{S" + BS + "arabic{figure}}",
            BS + "setcounter{figure}{0}"]
-    figs = [f for f in figs if "fig_ed6_reaction" not in f]   # the second system is Fig. 9 of the main text here
     ed_no = lambda f: re.search(r"fig_ed(\d)", f).group(1)
     figs.sort(key=lambda f: int(ED_TO_S[ed_no(f)]))
     for f in figs:

@@ -2,15 +2,11 @@
 \begin{figure}[tbp]
 \centering
 {\includegraphics{figures/fig_p2_guide.pdf}}
-\caption{\textbf{What column data allow, by Damk\"ohler number.} Bars run from the bottom of the grid ($\Da = 0.1$)
-to the 50\,\% boundary, for probes with uptake and an exact isotherm unless stated; the darker end spans the boundary
-over the two isotherms and three P\'eclet numbers (numbers beside the bars: conditions with a boundary, of six).
-Blue, discovery of the law by the best method; vermilion, identifiability of the rate constant $k$; black
-dash-dotted, choice of the LDF law among three candidate laws (post hoc, $\Pe \approx 94$, tested at 0.5 and
-2\,\% noise). All with 200 observation times per run. Below: the $\Da$ ranges of published packed beds (Table~S1)
-and the two simulated columns of the closest prior study,\cite{santana2023} with the outcome of its readout under the
-success rule used here. Shaded, outside the tested range. Top band: the three regimes discussed in
-Section~\ref{sec:allow} at 2\,\% noise.}
+\caption{\textbf{What column data allow, by Damk\"ohler number.} Bars end at the 50\,\% boundary of discovery of
+the law (blue) and of identifiability of the rate constant (vermilion); the darker end spans the boundary over the
+isotherms and P\'eclet numbers (numbers: conditions with a boundary, of six); dash-dotted, choice among three candidate
+laws (post hoc). Below: published packed beds and the closest prior study\cite{santana2023} (filled: its Langmuir
+readout fails; open: its Sips readout succeeds). Top band: the three regimes of Section~\ref{sec:allow}.}
 \label{fig:guide}
 \end{figure}
 
@@ -31,8 +27,7 @@ in Table~1.
 sorbent and a MOF-303-like step isotherm (box 1), over the design grid (box 2), and observed through interior probes
 with uptake (O1), probes without uptake (O2) or the outlet alone (O3) (box 3). The same observations, with the same
 measured isotherm, go to the discovery methods (box 4) and to a profile-likelihood test of $k$ with the true law given
-(box 5). Box 6 lists the analyses and their evidence type: confirmatory, a pre-registered test; exploratory, declared
-before the verdicts; post hoc, declared or chosen after them; descriptive, reported without a decision rule.
+(box 5); box 6 lists the analyses and their evidence type (defined in Section~\ref{sec:prereg}).
 \textbf{b}, What the main test compares in each condition: the $\Da$ at which the best discovery method falls to
 50\,\% success ($\Da^{*}_{\mathrm{disc}}$) and the $\Da$ at which $k$ stops being identifiable in half of the
 replicates ($\Da^{*}_{\mathrm{ident}}$); illustrative curves.}
@@ -65,13 +60,23 @@ $C_{\mathrm{term}}$ & volumetric heat capacity of the bed & J\,m$^{-3}$\,K$^{-1}
 $k_z$, $h_w$, $D_{\mathrm{in}}$ & axial thermal conductivity; wall heat-transfer coefficient; column diameter & W\,m$^{-1}$\,K$^{-1}$, W\,m$^{-2}$\,K$^{-1}$, m \\
 $\Delta H$ & heat of adsorption & J\,mol$^{-1}$ \\
 $b_H$, $b_C$, $n$, $f_H$ & affinities of the primary and cluster sites; cooperativity exponent; primary-site fraction & m$^3$\,mol$^{-1}$, --, -- \\
-$\theta$ & fractional loading at the midpoint of the isotherm step & -- \\
+$\theta$ & fractional loading at the steepest point (midpoint) of the isotherm step & -- \\
+$\mathcal{S}$ & logistic function, $\mathcal{S}(x) = 1/(1+e^{-x})$ & -- \\
 $\sigma$ & standard deviation of the observation noise, as a fraction of each channel's range & -- \\
 $\varepsilon$ & size of the isotherm error, eqn~(\ref{eq:isoerr}) & -- \\
 $\Theta$, $\xi$ & library of candidate terms; their coefficients & -- \\
 $\ell(k)$ & log-likelihood of the known law at rate constant $k$ & -- \\
 $\Da^{*}_{\mathrm{disc}}$, $\Da^{*}_{\mathrm{ident}}$ & $\Da$ at which discovery and identifiability fall to 50\,\% success & -- \\
 $\Delta$ & gap, $\log_{10}\Da^{*}_{\mathrm{disc}} - \log_{10}\Da^{*}_{\mathrm{ident}}$ & decade \\
+$d_p$ & particle diameter & m \\
+$R_y$, $\eta$ & range of channel $y$ over the simulated field; standard normal random number & --, -- \\
+$g$, $a_j$, $\phi_j$ & shape of the isotherm error; its random amplitudes and phases & -- \\
+$\psi(t)$, $[a,b]$ & test function of the weak form; its time window & --, s \\
+$\hat\xi$ & coefficients returned by a discovery method & -- \\
+$s_q$ & noise scale in the likelihood & mol\,kg$^{-1}$ \\
+$\beta_0$, $\beta_1$ & intercept and slope of the logistic boundary fit & -- \\
+$h$ & interval between observations & s \\
+$R$, $\delta$, $\varepsilon_{\mathrm{eff}}$ & error ratio of test H2a: realised driving force $\delta$ over the combined observation and isotherm error $\varepsilon_{\mathrm{eff}}$ & -- \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -91,10 +96,11 @@ with a Danckwerts inlet and a zero-gradient outlet. Uptake followed one of two l
 and law L2, used only in an exploratory test, lets the rate fall across the isotherm step, as measured in MOF-303,
 \begin{equation}\label{eq:l2}
 \frac{\partial q}{\partial t} = k(q)\,\bigl(\qs(c,T) - q\bigr),\qquad
-k(q) = k_0\Bigl[1 - 0.8\,s\!\Bigl(\frac{q/q_{\max}-\theta}{0.05}\Bigr)\Bigr],
+k(q) = k_0\Bigl[1 - 0.8\,\mathcal{S}\!\Bigl(\frac{q/q_{\max}-\theta}{0.05}\Bigr)\Bigr],
 \end{equation}
-where $s$ is the logistic function and $\theta$ the fractional loading at the midpoint of the step, so that under L2
-the rate falls to 20\,\% of $k_0$ across the step. The energy balance is
+where $\mathcal{S}$ is the logistic function and $\theta$ the fractional loading at the steepest point of the step, so that under L2
+the rate falls to 20\,\% of $k_0$ across the step (the drop of 0.8 and the width of 0.05 were set in the
+pre-registration to mimic the measured slowing). The energy balance is
 \begin{equation}\label{eq:energy}
 C_{\mathrm{term}}\frac{\partial T}{\partial t} = k_z\frac{\partial^2 T}{\partial z^2} - v\rho_g C_{pg}\frac{\partial T}{\partial z}
 + (1-\varepsilon_t)\rho_p(-\Delta H)\frac{\partial q}{\partial t} - \frac{4h_w}{D_{\mathrm{in}}}(T - T_w),
@@ -111,10 +117,10 @@ b_i(T) = b_{i0}\exp\!\left(-\frac{\Delta H}{RT}\right),\qquad i \in \{H, C\}.
 Two adsorbents were simulated in the same column geometry and flow (Table~2). The first is the favourable Langmuir
 sorbent of the companion study ($n = f_H = 1$, which reduces eqn~(\ref{eq:iso}) to a Langmuir isotherm). The second is water on a
 MOF-303-like framework, a cooperative (Type V) isotherm with its step at $P/P_0 = 0.15$, fed at 30\,\% relative
-humidity and 30\,$^\circ$C. The bed and gas values are generic packing values from the companion study (assumed), as Table~2 states. Each solve used 400 spatial cells and 400 stored times and ran until the
-outlet reached 95\,\% breakthrough. Fig.~3 shows the solution for both adsorbents at $\Da = 10$: the concentration
-and loading fronts move through the bed, and the heat of adsorption raises the bed temperature by up to about 23\,K
-for the Langmuir sorbent and about 8\,K for the step isotherm.
+humidity and 30\,$^\circ$C. The bed and gas values are generic packing values from the companion study (assumed), as Table~2 states. Each solve used 400 spatial cells and 400 stored times over a horizon of four stoichiometric times, doubled
+where needed until the outlet exceeded 95\,\% of the feed concentration. Fig.~3 shows the solution for both adsorbents at $\Da = 10$: the concentration
+and loading fronts move through the bed, and the heat of adsorption raises the bed temperature by up to about 27\,K
+for the Langmuir sorbent and about 10\,K for the step isotherm (about 23 and 8\,K at the times shown).
 
 \begin{figure}[tbp]
 \centering
@@ -169,6 +175,8 @@ entered through the column P\'eclet number,
 \begin{equation}\label{eq:pe}
 \Pe = \frac{uL}{D_L},\qquad u = \frac{v}{\varepsilon_t},\qquad D_L = 0.7D_m + 0.5\,d_p u,
 \end{equation}
+where the last expression is a standard correlation for axial dispersion in packed beds\cite{ruthven1984} with an
+assumed molecular diffusivity $D_m = 2.5\times10^{-5}$\,m$^2$\,s$^{-1}$.
 with the default $D_L$ multiplied by 0.2, 1 and 5, which gives $\Pe$ of about 470, 94 and 19. Together with two
 isotherms, four noise levels and four isotherm-error levels this makes 96 conditions (Table~3). The grid has 81
 solves on 400 spatial cells with 400 stored times, plus 9 isothermal solves for a control described below.
@@ -176,8 +184,9 @@ solves on 400 spatial cells with 400 stored times, plus 9 isothermal solves for 
 \begin{table}[tbp]
 \centering
 \small
-\caption{\textbf{Design grid.} Every combination was run; a condition is one isotherm, P\'eclet number, noise level
-and isotherm-error level (96 in all), across the nine $\Da$ levels.}
+\caption{\textbf{Design grid.} Every combination was run for discovery and identifiability on O1; the other methods
+and observation models ran on the subsets in Table~4 and Section~2.4. A condition is one isotherm, P\'eclet number,
+noise level and isotherm-error level (96 in all), across the nine $\Da$ levels.}
 \label{tab:design}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -191,7 +200,8 @@ Observation & O1, 20 interior probes of $c$, $q$ and $T$; O2, the same probes wi
 200 times per run \\
 Noise $\sigma$ & 0, 0.5, 2 and 5\,\% of each channel's range \\
 Isotherm error $\varepsilon$ & 0, 0.5, 2 and 5\,\% (smooth relative error, eqn~(\ref{eq:isoerr})) \\
-Replicates & 60 per cell: 0 to 14 select the best method, 15 to 59 estimate the boundaries \\
+Replicates & 60 per cell (3 for the O2 and O3 profiles): 0 to 14 select the best method, 15 to 59 estimate the
+boundaries \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -223,13 +233,14 @@ frozen; a method that could not be run that way was reported as such rather than
 \frac{\mathrm{d}q}{\mathrm{d}t} \approx \Theta(c,q,T)\,\xi,\qquad
 \Theta = \bigl[\,1,\ c,\ q,\ T,\ cq,\ q^2,\ c^2,\ \qsm\,\bigr],
 \end{equation}
-so that under L1 the true law is $\xi_{\qsm} = k$, $\xi_q = -k$ and every other coefficient zero. In the strong form
-the left side is a smoothed numerical derivative of the observed $q$ (Savitzky--Golay filter). In the weak
-form\cite{messenger2021ode,messenger2021pde} each equation is multiplied by a test function $\phi(t)$ that vanishes at
+so that under L1 the true law is $\xi_{\qsm} = k$, $\xi_q = -k$ and every other coefficient zero: the method must keep
+only the $\qsm$ and $q$ terms, with equal and opposite coefficients. In the strong form the left side is a smoothed
+numerical derivative of the observed $q$ (Savitzky--Golay filter, window 21 samples, polynomial order 3). In the weak
+form\cite{messenger2021ode,messenger2021pde} each equation is multiplied by a test function $\psi(t)$ that vanishes at
 the ends of a window $[a,b]$ and integrated by parts,
 \begin{equation}\label{eq:weak}
--\int_a^b \dot\phi(t)\,q(t)\,\mathrm{d}t = \sum_m \xi_m \int_a^b \phi(t)\,\Theta_m(t)\,\mathrm{d}t,\qquad
-\phi(t) = \bigl[(t-a)(b-t)\bigr]^{8},
+-\int_a^b \dot\psi(t)\,q(t)\,\mathrm{d}t = \sum_m \xi_m \int_a^b \psi(t)\,\Theta_m(t)\,\mathrm{d}t,\qquad
+\psi(t) = \bigl[(t-a)(b-t)\bigr]^{8},
 \end{equation}
 so no derivative of the noisy data is needed. Three solvers chose the terms in both forms: sequentially thresholded
 least squares,\cite{brunton2016} a bagged ensemble,\cite{fasel2022} and exact best-subset selection by enumeration of
@@ -242,8 +253,8 @@ solvers were then run on it.
 \begin{table}[tbp]
 \centering
 \footnotesize
-\caption{\textbf{Methods compared.} All were checked on known-answer systems before the design was frozen; settings
-are in Note~S3 of the ESI.}
+\caption{\textbf{Methods compared.} All except the neural-network demonstration and the post hoc parallel symbolic
+enumeration were checked on known-answer systems before the design was frozen; settings are in Note~S3 of the ESI.}
 \label{tab:methods}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
 \toprule
@@ -276,17 +287,17 @@ Practical identifiability of $k$ was judged by profile likelihood\cite{raue2009}
 observations and with the same measured isotherm as the discovery methods. On O1 the log-likelihood summed the
 Gaussian misfit of the known law over all probes,
 \begin{equation}\label{eq:loglik}
-\ell(k) = -\frac{1}{2s^2}\sum_{\text{probes}}\sum_{i}\bigl[q_{\mathrm{obs}}(t_i) - q_k(t_i)\bigr]^2,
+\ell(k) = -\frac{1}{2s_q^2}\sum_{\text{probes}}\sum_{i}\bigl[q_{\mathrm{obs}}(t_i) - q_k(t_i)\bigr]^2,
 \end{equation}
-where $q_k$ is the LDF law integrated exactly along the observed $c$ and $T$, and $s$ is the noise level times the
-range of the observed $q$. On
+where $q_k$ is the LDF law integrated exactly along the observed $c$ and $T$, and $s_q = \max(\sigma, 10^{-4})$ times the
+range of the observed $q$ at the probes. On
 O2 and O3 every point of the profile was a full column solve. The rate constant was called practically identifiable
 when its 95\,\% profile interval lay within a factor of two of the true value,
 \begin{equation}\label{eq:interval}
 \bigl\{k : 2[\ell(\hat k) - \ell(k)] \le 3.84\bigr\} \subseteq [k_{\mathrm{true}}/2,\ 2k_{\mathrm{true}}].
 \end{equation}
-The O1 likelihood involves only the local uptake law along the observed $c$ and $T$, so errors in dispersion, heat
-transfer or geometry do not enter it; on O2 and O3 the column model is taken as exact, as it is in the simulations.
+On O1 the fit uses only the uptake law at each probe, so errors elsewhere in the column model (dispersion, heat
+transfer, geometry) cannot affect it; on O2 and O3 the column model is taken as exact, as it is in the simulations.
 
 \subsection{Boundaries, verdicts and the pre-registration}\label{sec:prereg}
 In each condition the boundary was the 50\,\% crossing of a logistic regression of replicate outcomes on
@@ -297,7 +308,8 @@ P(\text{success}) = \frac{1}{1 + \exp\bigl[-(\beta_0 + \beta_1\log_{10}\Da)\bigr
 \end{equation}
 with a percentile bootstrap interval (2000 resamples within each $\Da$ level). No boundary was reported when the
 fitted curve did not cross 50\,\% inside the tested range or rose with $\Da$. The 59 slices without a verdict lack a
-discovery boundary (post hoc). The boundary is the crossing of the fitted curve, so a condition whose observed success
+discovery boundary (post hoc): discovery success never crossed 50\,\% inside the tested range in a way the logistic
+curve could locate. The boundary is the crossing of the fitted curve, so a condition whose observed success
 stays just below 50\,\% can still have one: in one slice (Langmuir, $\Pe \approx 19$, 2\,\% noise and isotherm error)
 success was 0.49 at the two lowest levels and the curve crosses 50\,\% at $\Da = 0.16$. In all, 10 of the 37 discovery
 boundaries lie within 0.25 decade of the lowest level, $\Da = 0.1$; their slices have gaps of 2.4 to 3.7 decades, so
@@ -309,26 +321,27 @@ boundaries through the gap
 called \verdict{discovery fails before identifiability} at $\Delta \le -0.25$ decade,
 \verdict{discovery outlives identifiability} at $\Delta \ge +0.25$, and \verdict{discovery fails with identifiability}
 in between. The overall verdict was the word held by at least two thirds of the conditions with both boundaries.
-Conditions share ground-truth solves and isotherm-error draws, so they are not independent, and the two-thirds rule
-summarises them without a formal error rate. With 45 estimation replicates the rule returned a wrong directional
+Conditions share ground-truth solves and isotherm-error draws, so they are not independent; the two-thirds rule is
+therefore a summary, not a significance test. With 45 estimation replicates the rule returned a wrong directional
 verdict with probability 0.001 when there was no gap, and the correct one with probability 0.965 at a gap of 0.40
 decade, the smallest effect of interest. The best discovery method of each condition was chosen on replicates 0--14
-and its boundary estimated on replicates 15--59, which removes the inflation that choosing and estimating on the same
-replicates causes (0.07 decade in simulation). Only rate-law methods that ran on every cell competed; the
+and its boundary estimated on replicates 15--59. Using separate replicates avoids the optimistic bias that arises when
+the same data both pick the winner and score it (0.07 decade in simulation). Only rate-law methods that ran on every cell competed; the
 errors-in-variables oracle and slow-manifold regression were excluded. A positive control guarded every verdict: in
 each isotherm's easiest cells (lowest $\Da$, no noise and no isotherm error) the best method had to succeed and $k$
 had to be identifiable in at least 90\,\% of the estimation replicates, or that isotherm's verdicts were withheld.
 Two further confirmatory tests asked whether one error ratio places the discovery boundary (H2a) and whether
 errors-in-variables fitting moves it (H2c); observations O2 and O3 were reported descriptively, and the
 loading-dependent rate (H2d) was exploratory. Where every replicate is identifiable at one level of $\Da$ and none at
-the next, the identifiability boundary lies between the two levels and is interval-censored; this was so in 18 of the
+the next, the identifiability boundary is known only to lie between those two levels; this was so in 18 of the
 37 slices with a verdict, and placing each such boundary at the lower of its two levels leaves every gap at least
 1.35 decades.
 
 The design was frozen on 11 October 2026 (commit \texttt{7dcc2fe}) before any discovery method ran on any grid cell,
 and every confirmatory script refused to run unless the pre-registration matched its latest freeze commit. GitHub's
-server-side event log records the freeze commit reaching the public repository on 11 October 2026 at 08:36 UTC, 30
-hours before the grid started. Seven dated amendments are appended to the pre-registration: four before the grid ran,
+server-side event log records the freeze commit reaching the public repository 30 hours before the grid started.
+Every analysis is labelled by its evidence type: confirmatory (a pre-registered test), exploratory (declared before the
+verdicts), post hoc (declared or chosen after them) or descriptive (reported without a decision rule). Seven dated amendments are appended to the pre-registration: four before the grid ran,
 one while it ran (a cap on each column solve) and two after the first verdicts (a wider search range for the O1
 profile and a corrected exact update in the O1 likelihood). The last correction, found by an independent AI-assisted
 review, moved 36 of the 71 identifiability boundaries present in both runs to lower $\Da$ (none higher), brought 22 more onto
@@ -338,14 +351,13 @@ first run, before the last correction and as corrected are public (Fig.~S1 and N
 \subsection{Analyses added after the verdicts}
 Every further analysis was declared in writing before it ran, and none enters a confirmatory test. Twelve were
 declared after the verdicts, prompted by AI-assisted reviews of the draft, and are labelled post hoc wherever they
-are used. Those reported in the main text are: success rules matched between the two tasks (E4); the conditioning of
-the library against $\Da$ (E5); choice among three candidate laws by the same likelihood (E6), in which the LDF law,
-the quadratic driving force and the pseudo-second-order law were each fitted with one rate constant and the best
-likelihood chosen; finer sampling of noise-free data (E10); about 2,000 observation times per run, with the reading
-fixed in advance (E11); 200 observations with the noise divided by $\sqrt{10}$, which carry about the same information
-(E13); parallel symbolic enumeration (E14); a shift of the isotherm step (E7); and a second chemical system, a
-reversible reaction in a stirred tank (E12). Their full definitions and the results not shown here are in Note~S1 of
-the ESI.
+are used. Those reported in the main text are: success rules matched between the two tasks; the conditioning of the
+library against $\Da$; choice among three candidate laws by the same likelihood, in which the LDF law, the quadratic
+driving force and the pseudo-second-order law were each fitted with one rate constant and the best likelihood chosen;
+finer sampling of noise-free data; about 2,000 observation times per run, with the reading fixed in advance; 200
+observations with the noise divided by $\sqrt{10}$, which carry about the same information; parallel symbolic
+enumeration; a shift of the isotherm step; and a second chemical system, a reversible reaction in a stirred tank.
+Their full definitions and the results not shown here are in Note~S1 of the ESI.
 
 \subsection{Computation}
 The grid ran on a single computer without a graphics processor, one job at a time, from 12 October to 1 November
@@ -363,8 +375,7 @@ assistant passed part of a task to another under those instructions, the prompts
 are not archived verbatim; typical ones, paraphrased, were to implement a step of the frozen design in code with
 tests, to review a draft of the manuscript or the code as an independent critical referee, and to check every entry of
 the reference list against its bibliographic record. Such reviews prompted the analyses declared after the verdicts
-and found the error in the exact update of the O1 likelihood, which the first author confirmed and corrected
-(amendment A7). The solver, metrics, identifiability and analysis code are covered by unit and known-answer tests, and
+and found the error in the exact update of the O1 likelihood, which the first author confirmed and corrected. The solver, metrics, identifiability and analysis code are covered by unit and known-answer tests, and
 the manuscript build checks every number in the text against the results files; the code, the tests and the build are
 in the public repository. No generative image model was used: every figure was drawn by the plotting scripts in the
 repository. The first author designed the study, made every scientific decision, and reviewed and edited all content.

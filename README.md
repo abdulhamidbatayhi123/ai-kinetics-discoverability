@@ -32,6 +32,15 @@ in `paper2_cs/COMPLIANCE_chemsci.md`). In that version the examples figure (here
 contributions) is [doi:10.5281/zenodo.24700797](https://doi.org/10.5281/zenodo.24700797); the state for submission, with both
 affiliations of the corresponding author, is release v1.1.2-chemsci, [doi:10.5281/zenodo.24701256](https://doi.org/10.5281/zenodo.24701256).
 
+**Digital Discovery version (December 2026).** After Chemical Science declined on scope, the manuscript was rewritten
+for *Digital Discovery* (RSC) as "Machine-learning equation discovery fails before rate constants become unidentifiable
+in simulated adsorption columns": Methods before Results, 18 numbered equations, 9 figures (new: the simulated column,
+the law chosen among three candidates, 200 against about 2,000 observations, and the conditioning of the law's terms)
+and 5 tables. The study, results and SI text are unchanged. Sources and build: `paper2_dd/` (`part1_front.tex` to
+`part4_end.tex` assembled into `main_dd.tex`; `esi_dd.tex`; `python paper2_dd/build_dd.py` re-checks every number
+binding, the references, the figures and the RSC sections; rules and overrides in `paper2_dd/COMPLIANCE_dd.md`). In this
+version the examples figure is Fig. 4.
+
 ## The question and the answer in brief
 
 Equation-discovery methods offer to learn the uptake rate law of a fixed-bed adsorption column

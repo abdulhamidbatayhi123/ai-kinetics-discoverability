@@ -1028,19 +1028,19 @@ num;+lnum;mapping=tex-text;" at 10.0pt
 Requested font "[lmsans10-bold]:mapping=tex-text;" at 12.0pt
  -> lmsans10-bold
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 89.
+(Font)              scaled to size 12.0pt on input line 88.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 12.0pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 89.
+(Font)              scaled to size 6.0pt on input line 88.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 6.0pt
  -> TeXGyreTermesX-Regular.otf
 Requested font "[lmsans8-regular]:mapping=tex-text;" at 6.0pt
  -> lmsans8-regular
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 93.
+(Font)              scaled to size 10.95pt on input line 97.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;+sups;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Regular.otf
@@ -1106,9 +1106,21 @@ Requested font "ntxexa" at 6.1pt
  -> ntxexa
 [1
 
-]
+] [2]
 File: ../paper2_cs//figures/fig_p2_guide.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_guide.pdf>
+Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 9.99997pt
+ -> TeXGyreTermesX-Regular.otf
+Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at 
+10.00003pt
+ -> TeXGyreTermesX-Regular.otf
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
+(Font)              scaled to size 10.0pt on input line 173.
+Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
+;+tnum;+lnum;+sups;mapping=tex-text;" at 10.0pt
+ -> TeXGyreTermesX-Regular.otf
+File: ../paper2_cs//figures/fig_p2_overview.pdf Graphic file (type pdf)
+<use ../paper2_cs//figures/fig_p2_overview.pdf>
 Requested font "ntx-Regular-tlf-ot1" at 10.0pt
  -> ntx-Regular-tlf-ot1
 Requested font "ntx-Regular-tlf-ot1" at 7.3pt
@@ -1169,19 +1181,6 @@ Requested font "ntxexa" at 7.3pt
  -> ntxexa
 Requested font "ntxexa" at 5.5pt
  -> ntxexa
-Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 9.99997pt
- -> TeXGyreTermesX-Regular.otf
-Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at 
-10.00003pt
- -> TeXGyreTermesX-Regular.otf
-LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 173.
-Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
-;+tnum;+lnum;+sups;mapping=tex-text;" at 10.0pt
- -> TeXGyreTermesX-Regular.otf
- [2]
-File: ../paper2_cs//figures/fig_p2_overview.pdf Graphic file (type pdf)
-<use ../paper2_cs//figures/fig_p2_overview.pdf>
  [3] [4] [5]
 File: ../paper2_cs//figures/fig_p2_solution.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_solution.pdf>
@@ -1205,47 +1204,46 @@ Requested font "ntxsyc" at 9.0pt
  -> ntxsyc
 Requested font "ntxexa" at 9.0pt
  -> ntxexa
- [6] [7] [8]
+ [6] [7] [8] [9]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 439.
+(Font)              scaled to size 8.0pt on input line 454.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 8.0pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 6.1pt on input line 439.
+(Font)              scaled to size 6.1pt on input line 454.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 6.1pt
  -> TeXGyreTermesX-Regular.otf
- [9]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
-(Font)              scaled to size 10.95pt on input line 469.
+(Font)              scaled to size 10.95pt on input line 485.
 Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
 +tnum;+lnum;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Italic.otf
+ [10]
 Requested font "[lmmono10-regular]:" at 10.95pt
  -> lmmono10-regular
- [10]
+ [11]
 File: ../paper2_cs//figures/fig_p2_examples.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_examples.pdf>
- [11]
+ [12]
 File: ../paper2_cs//figures/fig_p2_map.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_map.pdf>
 Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
 +tnum;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Italic.otf
- [12] [13] [14]
+ [13] [14] [15]
 File: ../paper2_cs//figures/fig_p2_methods.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_methods.pdf>
- [15] [16]
 File: ../paper2_cs//figures/fig_p2_choice.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_choice.pdf>
 File: ../paper2_cs//figures/fig_p2_obs.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_obs.pdf>
- [17]
+ [16] [17]
 [18]
-File: ../paper2_cs//figures/fig_ed6_reaction.pdf Graphic file (type pdf)
-<use ../paper2_cs//figures/fig_ed6_reaction.pdf>
- [19] [20] (refs_dd.tex
+File: ../paper2_cs//figures/fig_p2_mechanism.pdf Graphic file (type pdf)
+<use ../paper2_cs//figures/fig_p2_mechanism.pdf>
+ [19] [20] [21] (refs_dd.tex
 Requested font "[lmsans10-regular]:mapping=tex-text;" at 10.0pt
  -> lmsans10-regular
 Requested font "[lmsans10-bold]:mapping=tex-text;" at 10.0pt
@@ -1267,23 +1265,23 @@ ermesX(0)/m/it/10 131\TU/TeXGyreTermesX(0)/m/n/10 , 107794, DOI:
  []
 
 
-Underfull \hbox (badness 5832) in paragraph at lines 20--21
+Underfull \hbox (badness 5832) in paragraph at lines 19--20
 []\TU/TeXGyreTermesX(0)/m/n/10 S. Vajda, H. Rabitz, E. Walter and Y. Lecourtier
 , \TU/TeXGyreTermesX(0)/m/it/10 Chem. Eng. Commun.\TU/TeXGyreTermesX(0)/m/n/10 
 , \TU/TeXGyreTermesX(0)/b/n/10 1989\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyreTe
 rmesX(0)/m/it/10 83\TU/TeXGyreTermesX(0)/m/n/10 , 191–219, DOI:
  []
 
-[21]
-Underfull \hbox (badness 2469) in paragraph at lines 27--28
+
+Underfull \hbox (badness 2469) in paragraph at lines 26--27
 []\TU/TeXGyreTermesX(0)/m/n/10 U. Fasel, J. N. Kutz, B. W. Brunton and S. L. Br
 unton, \TU/TeXGyreTermesX(0)/m/it/10 Proc. R. Soc. A\TU/TeXGyreTermesX(0)/m/n/1
 0 , \TU/TeXGyreTermesX(0)/b/n/10 2022\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyre
 TermesX(0)/m/it/10 478\TU/TeXGyreTermesX(0)/m/n/10 , 20210904, DOI:
  []
 
-[22]) [23] (main_dd.aux)
+[22] [23]) [24] (main_dd.aux)
 Package rerunfilecheck Info: File `main_dd.out' has not changed.
 (rerunfilecheck)             Checksum: 47D55F6718B680E8F37AC44815D3C453;4646.
  )
-Output written on main_dd.xdv (23 pages, 712940 bytes).
+Output written on main_dd.xdv (24 pages, 731572 bytes).

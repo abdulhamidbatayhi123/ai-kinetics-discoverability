@@ -78,13 +78,17 @@ def main():
         y -= 1.0
         first = False
     y -= 0.4
-    ax.text(X0 + 0.05, y + 0.55, "published columns (" + ("Table S1" if S.TARGET == "rsc" else "Supplementary Table 1") + ")",
+    ax.text(X0 + 0.05, y + 0.55, "published columns" if S.TARGET == "rsc" else "published columns (Supplementary Table 1)",
             fontsize=6.3, fontweight="bold")
     for src, v in sorted(PRAC.items(), key=lambda kv: kv[1]["Da_low"]):
         ax.plot([np.log10(v["Da_low"]), np.log10(v["Da_high"])], [y, y], color=S.C["dark"], lw=3.0,
                 solid_capstyle="butt")
         yt.append(y)
-        yl.append(f"{src}, {v['system'].split(' (')[0]}".replace("CO2", "CO$_2$"))
+        if S.TARGET == "rsc":   # short labels: first author, year and system (details in the caption and Table S1)
+            yl.append(f"{src.split(' et al.')[0]} {src.split()[-1]}, {v['system'].split(' (')[0].split(' on ')[0]}"
+                      .replace("CO2", "CO$_2$"))
+        else:
+            yl.append(f"{src}, {v['system'].split(' (')[0]}".replace("CO2", "CO$_2$"))
         y -= 0.62
     for da, lab, dy in ((S1["Da"], "Langmuir: fails", 0.13), (S1["sips_Da"], "Sips: succeeds", -0.13)):
         ax.plot(np.log10(da), y + dy, marker="D" if "Sips" in lab else "o", ms=4, color=S.C["dark"],
@@ -92,7 +96,8 @@ def main():
     ax.text(np.log10(S1["sips_Da"]) + 0.12, y, "one realisation each, under this study's rule", fontsize=5.8,
             va="center")
     yt.append(y)
-    yl.append("Santana et al. 2023 (simulated; filled: Langmuir fails, open: Sips succeeds)")
+    yl.append("Santana 2023 (simulated)" if S.TARGET == "rsc" else
+              "Santana et al. 2023 (simulated; filled: Langmuir fails, open: Sips succeeds)")
     # the Discussion's three steps at 2 % noise (exact isotherm), edges read from that row's plotted boundaries
     d2, c2, i2 = ranges("0.02", "0.0", "da_disc"), choice_range("0.02"), ranges("0.02", "0.0", "da_ident")
     edges = [LO, d2[1], c2[1], i2[1]]
