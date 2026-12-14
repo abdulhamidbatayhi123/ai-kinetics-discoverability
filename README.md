@@ -336,7 +336,6 @@ MIT (see `LICENSE`). Citation metadata is in `CITATION.cff`.
 ## Use of AI
 
 The author used a generative AI assistant (Claude, Anthropic; through the Claude Code and Claude desktop
-applications, September to December 2026) as a tool to assist with
-drafting and language editing, with writing and checking code, with critical review of drafts
-and code, and with checking bibliographic records. The author designed the study, made every scientific decision,
-reviewed and edited all content, and takes full responsibility for it.
+applications, September to December 2026) as a tool, to help search
+the literature, check bibliographic records, write and check code, and draft and edit the text. The AI tools were aids
+only: the author designed the study, made every decision, approves all text and takes full responsibility for it.
