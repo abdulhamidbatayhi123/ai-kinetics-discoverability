@@ -32,7 +32,8 @@ identifiability}, so H2b's pre-registered overall word is the same (Fig.~5, Tabl
 and~S3). The gap was 1.6 to 3.7 decades of $\Da$, with a median of 2.2
 decades for the Langmuir sorbent (23 slices) and 2.5 for the step isotherm (14 slices); allowing
 for boundaries known only to lie between two levels, every gap is at least 1.35 decades (Methods). The 37 slices come
-from six ground-truth families, so they are not independent. Discovery failed between $\Da = 0.11$ and 13, while $k$
+from six ground-truth families, so they are not independent, and most of them have an accurate isotherm: only three have
+a 2\,\% isotherm error and none has 5\,\%. Discovery failed between $\Da = 0.11$ and 13, while $k$
 stayed identifiable up to $\Da$
 between 43 and 994, and discovery was weak even below its boundary: in 14 of the 37 slices the best
 method never succeeded in more than 70\,\% of the replicates. Of the 59 conditions without a verdict, discovery never
@@ -174,8 +175,10 @@ $\Da = 316$. At the grid's sampling, a better-fitting alternative law therefore 
 true one, which echoes the warnings against reading batch kinetic fits as mechanism.\cite{simonin2016,canzano2012}
 This choice uses the same likelihood as the identifiability test and only three candidates, an easier task than open
 discovery, yet its boundary still lay 0.6 to 1.5 decades below the identifiability boundary (0.4 to 0.7
-with 2,000 observations), so the gap
-is not an artefact of comparing regression with likelihood.
+with 2,000 observations). The gap therefore does not come only from comparing regression with likelihood. Part of this
+second boundary is numerical, however: from $\Da = 100$ on, and for the step isotherm already at $\Da = 31.6$, a wrong
+law was still preferred when the forcing was free of noise, and at $\Da = 100$ finer sampling of noise-free data
+restored the LDF law (Note~S1). It should be read as a limit of the choice at this sampling, not as a fundamental one.
 
 \begin{figure}[tbp]
 \centering
@@ -304,6 +307,6 @@ noise, discovery reached the lower end of the physisorbent range.
 The closest prior work\cite{santana2023} is one point against this map. From its published
 equations (as pre-registered, after the verdicts), its columns ran at $\Da \approx 8.8$
 (Langmuir) and 9.2 (Sips) with 5\,\% outlet noise and an exact isotherm, above every discovery
-boundary found here with noise at 200 observations per run (it used 55). Under the rule used here its Langmuir readout
-(the LDF terms plus a constant) fails, but its Sips readout, $0.198\,\qs - 0.200\,q$, succeeds, in one unreplicated
-realisation of a different model.
+boundary found here with noise at 200 observations per run (it used 55). Under the rule used here its Langmuir readouts and its sparse
+Sips readout (the LDF terms plus a constant) fail, but its symbolic Sips readout, $0.198\,\qs - 0.200\,q$, succeeds, in
+one unreplicated realisation of a different model.

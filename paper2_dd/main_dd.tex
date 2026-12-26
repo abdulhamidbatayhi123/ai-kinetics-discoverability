@@ -72,15 +72,18 @@ methods detail (Notes S1--S4). See DOI: [assigned by the publisher].}
 
 \begin{abstract}
 Machine-learning methods for equation discovery are increasingly used to propose kinetic laws directly from data.
-Whether a given dataset can reveal a law at all, rather than only fit its coefficient, is rarely tested. A rate
-constant estimated with a narrow confidence interval is often read as support for the assumed law. Here, the two questions were compared in a pre-registered computational benchmark
+Recovering a law can be expected to need more information than fitting its coefficient; how much more, and what sets the
+difference, is rarely measured. Here, the two tasks were compared in a pre-registered computational benchmark
 with a known answer: simulated adsorption columns governed by the linear-driving-force law, observed with noise and
 with error in the separately measured isotherm. Sparse regression, symbolic regression and a neural-network pipeline
 were asked to recover the law, and a standard statistical test (profile likelihood) asked whether its rate constant could be
-estimated from the same data. In every condition where both limits were found, discovery failed first, by 1.6 to 3.7 decades of the
-Damk\"ohler number. The gap was traced to two effects: near equilibrium the two terms of the law become almost
-collinear, and isotherm error biases the coefficient ratio that discovery must recover, while a one-parameter fit
-absorbs it. A well-determined rate constant is therefore not evidence that the data could have revealed the law.
+estimated within a factor of two from the same data. Both limits could be located in 37 of 96 conditions. In all 37,
+discovery failed first, by 1.6 to 3.7 decades of the Damk\"ohler number, and still by 0.9 to 2.9 decades when the rate
+constant had to be known within 10\,\%. The isotherm was the critical input: an error of 0.5\,\% in it harmed discovery
+more than quadrupling the noise did, because it biases the coefficient ratio that discovery must recover, while a
+one-parameter fit absorbs it. Near equilibrium the two terms of the law also become almost collinear. The fitted rate
+constant was precise rather than exact: its 95\,\% intervals contained the true value in only about 10\,\% of the fits.
+A well-determined rate constant is therefore not evidence that the data could have revealed the law.
 \end{abstract}
 \noindent\rule{\linewidth}{0.4pt}\par
 \linenumbers
@@ -106,7 +109,7 @@ composition fixed by its equilibrium constant.
 
 In practice $k$ is not measured directly. It is fitted to breakthrough curves, the outlet concentration against time,
 with the LDF law and the isotherm taken as given.\cite{miyabe2000,dejaco2025} A good fit with a narrow interval on
-$k$ is then read as support for the law itself. This reading has known weaknesses. Near local equilibrium the
+$k$ can then be taken as support for the law itself. This reading would have known weaknesses. Near local equilibrium the
 mass-transfer coefficient is poorly determined by column data:\cite{valocchi1985} the effect of a finite uptake rate
 then looks the same as extra mixing along the column,\cite{katsoulas2023,dejaco2024} the LDF coefficient can be extracted wrongly from outlet
 breakthrough,\cite{knox2016} and most of the variability of the outlet signal belongs to the isotherm, not to the
@@ -127,11 +130,16 @@ can be embedded in the governing equations and read out afterwards.\cite{santana
 recovered reaction networks from concentration data,\cite{hoffmann2019} identified physico-chemical laws from
 experiments\cite{neumann2020} and proposed kinetic rate models.\cite{servia2024} Automated platforms now enumerate and
 discriminate candidate models,\cite{taylor2021,servia2026} and deep learning classifies mechanisms from kinetic
-profiles.\cite{bures2023} Data-driven kinetic modelling is becoming routine. For
-adsorption, one study trained a neural uptake term on noisy outlet curves at one rate and one noise level, with the
-isotherm given exactly; its readout held an extra constant for a Langmuir isotherm and the exact LDF form for a Sips
-isotherm.\cite{santana2023} That study did not test whether its result holds at other rates, at other noise levels or
-with an imperfect isotherm.
+profiles.\cite{bures2023} Data-driven kinetic modelling is becoming routine. For chemical reaction networks, it has been noted
+that sparse regression by thresholding tends to prune slow processes when rate constants differ by orders of
+magnitude.\cite{palmabanos2026} For adsorption, one study trained a neural uptake term on noisy
+outlet curves of columns governed by three kinetic laws, at one rate and one noise level, with the isotherm given
+exactly.\cite{santana2023} It reported that the polynomials read out by sparse and symbolic regression resembled the
+true kinetics, most closely for the LDF law. With a Sips isotherm, symbolic regression returned the exact LDF form; the
+sparse readout, and both readouts with a Langmuir isotherm, held an extra constant. For the Vermeulen law the uptake
+rate was underestimated although the breakthrough curves were fitted well, so a good fit did not certify the kinetics
+there either. That study did not test whether its result holds at other rates, at other noise levels or with an imperfect
+isotherm.
 
 Equation discovery has limits of its own, studied mostly away from chemical columns. When a single transient
 approaches equilibrium, as a breakthrough run does, the loading closely tracks its equilibrium value and the candidate
@@ -141,8 +149,19 @@ solution need not determine its differential equation uniquely,\cite{scholl2026}
 leave parts of a discovered reaction network undetermined.\cite{deluca2027} Maps of success against sampling and
 noise exist for benchmark systems and biological data.\cite{egan2024,nardini2020} Discovery has been tied to
 identifiability by keeping only identifiable models,\cite{massonis2023} and identifiability has been extended from
-parameters to unknown functions.\cite{loman2026} These studies show that discovery can fail; they do not measure how
-much more data discovery needs than estimation of the same law, or where in the operating range of a chemical
+parameters to unknown functions.\cite{loman2026}
+
+Four recent studies come closest to the present question. One changed only the dynamical regime of the data and showed
+that equations are poorly recovered from data at a fixed point even when the library holds only the true terms, and that
+equations without any true term can predict held-out data perfectly.\cite{gallo2026} Another found that as few as two or
+three correlated terms can make sparse regression ill-conditioned.\cite{feng2026} A Monte Carlo study showed that
+a single trajectory may not determine a unique equation, and that coefficients can be identifiable in principle but not
+in practice.\cite{kohan2026} In a benchmark of biological systems, accurate trajectories did not guarantee that the
+reaction mechanism had been recovered.\cite{rao2026}
+
+It is therefore to be expected that discovery fails before estimation of the same law does: choosing the terms and
+fitting them asks more of the data than fitting one coefficient. These studies do not measure how much more, what sets
+the difference when part of the law is a separately measured function, or where in the operating range of a chemical
 process the two part.
 
 The question matters most where the textbook law may be wrong. In the water-harvesting framework MOF-303, diffusion
@@ -159,7 +178,9 @@ model\cite{paper1} over four decades of $\Da$, three levels of axial dispersion,
 isotherm error, for a Langmuir sorbent and a MOF-303-like step isotherm, and observed through interior probes or at
 the outlet. Existing discovery methods from each family above were run in the strongest configuration that could be
 verified within declared cost limits, and profile likelihood\cite{raue2009} tested whether $k$ could be estimated
-from the same observations. The contribution is a measured map, by Damk\"ohler number and noise level, of where
+from the same observations. Throughout, \emph{identifiable} means that the 95\,\% interval of $k$ lies within a factor of
+two of the true value; it is a statement about precision and does not require the interval to contain that value. The
+contribution is a measured map, by Damk\"ohler number and noise level, of where
 column data allow discovering a rate law, choosing it among a few candidates and identifying its rate constant
 (Fig.~1), together with the mechanism that separates the three.
 
@@ -170,7 +191,7 @@ column data allow discovering a rate law, choosing it among a few candidates and
 the law (blue) and of identifiability of the rate constant (vermilion); the darker end spans the boundary over the
 isotherms and P\'eclet numbers (numbers: conditions with a boundary, of six); dash-dotted, choice among three candidate
 laws (post hoc). Below: published packed beds and the closest prior study\cite{santana2023} (filled: its Langmuir
-readout fails; open: its Sips readout succeeds). Top band: the three regimes of Section~\ref{sec:allow}.}
+readout fails; open: its symbolic Sips readout succeeds). Top band: the three regimes of Section~\ref{sec:allow}.}
 \label{fig:guide}
 \end{figure}
 
@@ -341,7 +362,7 @@ entered through the column P\'eclet number,
 \end{equation}
 where the last expression is a standard correlation for axial dispersion in packed beds\cite{ruthven1984} with an
 assumed molecular diffusivity $D_m = 2.5\times10^{-5}$\,m$^2$\,s$^{-1}$.
-with the default $D_L$ multiplied by 0.2, 1 and 5, which gives $\Pe$ of about 470, 94 and 19. Together with two
+The default $D_L$ was multiplied by 0.2, 1 and 5, which gives $\Pe$ of about 470, 94 and 19. Together with two
 isotherms, four noise levels and four isotherm-error levels this makes 96 conditions (Table~3). The grid has 81
 solves on 400 spatial cells with 400 stored times, plus 9 isothermal solves for a control described below.
 
@@ -531,7 +552,7 @@ repository, and the manuscript build checks every number in the text against the
 
 \subsection{Use of generative AI tools}
 The first author used a generative AI assistant from Anthropic as a tool: Claude, through the Claude Code and Claude
-desktop applications, from September to December 2026, most recently the Claude Opus 5.5 model. It was used to help
+desktop applications, from September to December 2026, most recently the Claude Opus 5.6 model. It was used to help
 search the literature and check bibliographic records, to help write, run and check the code of the analysis and the
 figures, to help draft, edit and check the text, and to give critical reviews of drafts and code. The prompts were
 task instructions written by the first author in plain language, with the files of the repository as context. The prompts
@@ -578,7 +599,8 @@ identifiability}, so H2b's pre-registered overall word is the same (Fig.~5, Tabl
 and~S3). The gap was 1.6 to 3.7 decades of $\Da$, with a median of 2.2
 decades for the Langmuir sorbent (23 slices) and 2.5 for the step isotherm (14 slices); allowing
 for boundaries known only to lie between two levels, every gap is at least 1.35 decades (Methods). The 37 slices come
-from six ground-truth families, so they are not independent. Discovery failed between $\Da = 0.11$ and 13, while $k$
+from six ground-truth families, so they are not independent, and most of them have an accurate isotherm: only three have
+a 2\,\% isotherm error and none has 5\,\%. Discovery failed between $\Da = 0.11$ and 13, while $k$
 stayed identifiable up to $\Da$
 between 43 and 994, and discovery was weak even below its boundary: in 14 of the 37 slices the best
 method never succeeded in more than 70\,\% of the replicates. Of the 59 conditions without a verdict, discovery never
@@ -720,8 +742,10 @@ $\Da = 316$. At the grid's sampling, a better-fitting alternative law therefore 
 true one, which echoes the warnings against reading batch kinetic fits as mechanism.\cite{simonin2016,canzano2012}
 This choice uses the same likelihood as the identifiability test and only three candidates, an easier task than open
 discovery, yet its boundary still lay 0.6 to 1.5 decades below the identifiability boundary (0.4 to 0.7
-with 2,000 observations), so the gap
-is not an artefact of comparing regression with likelihood.
+with 2,000 observations). The gap therefore does not come only from comparing regression with likelihood. Part of this
+second boundary is numerical, however: from $\Da = 100$ on, and for the step isotherm already at $\Da = 31.6$, a wrong
+law was still preferred when the forcing was free of noise, and at $\Da = 100$ finer sampling of noise-free data
+restored the LDF law (Note~S1). It should be read as a limit of the choice at this sampling, not as a fundamental one.
 
 \begin{figure}[tbp]
 \centering
@@ -850,9 +874,9 @@ noise, discovery reached the lower end of the physisorbent range.
 The closest prior work\cite{santana2023} is one point against this map. From its published
 equations (as pre-registered, after the verdicts), its columns ran at $\Da \approx 8.8$
 (Langmuir) and 9.2 (Sips) with 5\,\% outlet noise and an exact isotherm, above every discovery
-boundary found here with noise at 200 observations per run (it used 55). Under the rule used here its Langmuir readout
-(the LDF terms plus a constant) fails, but its Sips readout, $0.198\,\qs - 0.200\,q$, succeeds, in one unreplicated
-realisation of a different model.
+boundary found here with noise at 200 observations per run (it used 55). Under the rule used here its Langmuir readouts and its sparse
+Sips readout (the LDF terms plus a constant) fail, but its symbolic Sips readout, $0.198\,\qs - 0.200\,q$, succeeds, in
+one unreplicated realisation of a different model.
 
 \section{Conclusions}
 Equation-discovery methods and profile likelihood were applied to the same simulated breakthrough data, with the
@@ -860,8 +884,10 @@ linear-driving-force law as the known truth, across four decades of the Damk\"oh
 four noise levels and four levels of isotherm error, under a pre-registered design. The main findings are:
 \begin{itemize}
 \item Discovery of the law failed before the rate constant stopped being identifiable in every condition where both
-limits were found, by 1.6 to 3.7 decades of the Damk\"ohler number at 200 observations per run, and still by 0.7 to
-2.0 decades with about 2,000 in the three slices re-run with both boundaries.
+limits were found (37 of 96), by 1.6 to 3.7 decades of the Damk\"ohler number at 200 observations per run, and still by 0.7 to
+2.0 decades with about 2,000 in the three slices re-run with both boundaries. The direction was to be expected; the
+size of the gap was not known. It depends on the precision asked of the rate constant and falls to 0.9 to 2.9 decades when
+the interval must lie within 10\,\% of the true value.
 \item A well-determined rate constant shows that the data constrain the coefficient of the assumed law; it does not
 show that the data could have revealed the law. At coarse sampling even a better fit by another law, such as the
 pseudo-second-order law, need not be evidence against the true one.
@@ -874,8 +900,9 @@ discovered.
 \item Weak-form exact best-subset selection was the most reliable discovery method.
 \item At 200 observations per run and $\Pe \approx 94$, choosing among a few candidate laws by likelihood extended
 the useful range to $\Da \approx 10$; beyond about 10 to 30 the law had to be assumed.
-\item At this sampling the published physisorbent packed beds examined operate beyond every discovery boundary found;
-reports of equation discovery should therefore state where a law is discoverable beside where its coefficients are
+\item At 200 observations per run the published physisorbent packed beds examined operate beyond every discovery
+boundary found; with 2,000 observations and 0.5\,\% noise, discovery reached the lower end of their range. Reports of
+equation discovery should therefore state where a law is discoverable beside where its coefficients are
 identifiable.
 \end{itemize}
 The boundaries hold for one verified column model, two isotherms and the error models used; real columns add
@@ -907,7 +934,7 @@ reference list.
 
 \section*{Acknowledgements}
 This work received no specific funding. During the preparation of this work the first author used Claude
-(Anthropic; through the Claude Code and Claude desktop applications, most recently the Claude Opus 5.5 model) as
+(Anthropic; through the Claude Code and Claude desktop applications, most recently the Claude Opus 5.6 model) as
 a tool, to help search the literature, check bibliographic records, write and check code, and draft and edit the
 manuscript and the ESI, as described in Methods. The first author designed the study, made every decision and approves
 all text; both authors take full responsibility for the content of this publication.

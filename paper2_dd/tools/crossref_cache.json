@@ -26686,6 +26686,1031 @@
 "update-policy": "https://doi.org/10.1039/rsc_crossmark_policy",
 "volume": "3"
 },
+"10.1039/d5dd00470e": {
+"DOI": "10.1039/d5dd00470e",
+"ISSN": [
+"2635-098X"
+],
+"URL": "https://doi.org/10.1039/d5dd00470e",
+"abstract": "<jats:p>A data-driven computational method is introduced to extract chemical reaction mechanisms from time series chemical concentration data.</jats:p>",
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0001-8147-1821",
+"affiliation": [
+{
+"name": "Department of Chemistry, Johns Hopkins University, Baltimore, Maryland, USA"
+}
+],
+"authenticated-orcid": false,
+"family": "Palma Banos",
+"given": "Manuel",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "first"
+},
+{
+"affiliation": [
+{
+"name": "Theoretical Division, Los Alamos National Laboratory, Los Alamos, New Mexico, USA"
+}
+],
+"family": "Kress",
+"given": "Joel D.",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+},
+{
+"ORCID": "https://orcid.org/0000-0001-8526-7414",
+"affiliation": [
+{
+"name": "Department of Chemistry, Johns Hopkins University, Baltimore, Maryland, USA"
+}
+],
+"authenticated-orcid": false,
+"family": "Hernandez",
+"given": "Rigoberto",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+},
+{
+"ORCID": "https://orcid.org/0000-0001-5117-2345",
+"affiliation": [
+{
+"name": "Theoretical Division, Los Alamos National Laboratory, Los Alamos, New Mexico, USA"
+}
+],
+"authenticated-orcid": false,
+"family": "Craven",
+"given": "Galen T.",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+}
+],
+"container-title": [
+"Digital Discovery"
+],
+"content-domain": {
+"crossmark-restriction": true,
+"domain": [
+"rsc.org"
+]
+},
+"created": {
+"date-parts": [
+[
+2026,
+4,
+20
+]
+],
+"date-time": "2026-04-20T13:40:45Z",
+"timestamp": 1776692445000
+},
+"deposited": {
+"date-parts": [
+[
+2026,
+7,
+1
+]
+],
+"date-time": "2026-07-01T06:20:57Z",
+"timestamp": 1782886857000
+},
+"funder": [
+{
+"DOI": "10.13039/100000001",
+"award": [
+"2102455"
+],
+"award-info": [
+{
+"award-number": [
+"2102455"
+]
+}
+],
+"doi-asserted-by": "publisher",
+"id": [
+{
+"asserted-by": "publisher",
+"id": "10.13039/100000001",
+"id-type": "DOI"
+}
+],
+"name": "National Science Foundation"
+},
+{
+"DOI": "10.13039/100008902",
+"doi-asserted-by": "publisher",
+"id": [
+{
+"asserted-by": "publisher",
+"id": "10.13039/100008902",
+"id-type": "DOI"
+}
+],
+"name": "Los Alamos National Laboratory"
+},
+{
+"DOI": "10.13039/100007000",
+"doi-asserted-by": "publisher",
+"id": [
+{
+"asserted-by": "publisher",
+"id": "10.13039/100007000",
+"id-type": "DOI"
+}
+],
+"name": "Laboratory Directed Research and Development"
+}
+],
+"indexed": {
+"date-parts": [
+[
+2026,
+12,
+15
+]
+],
+"date-time": "2026-12-15T17:37:46Z",
+"timestamp": 1797356266143,
+"version": "4.11.3"
+},
+"is-referenced-by-count": 3,
+"issn-type": [
+{
+"type": "electronic",
+"value": "2635-098X"
+}
+],
+"issue": "5",
+"issued": {
+"date-parts": [
+[
+2026
+]
+]
+},
+"journal-issue": {
+"issue": "5",
+"published-print": {
+"date-parts": [
+[
+2026,
+5,
+20
+]
+]
+}
+},
+"language": "en",
+"license": [
+{
+"URL": "http://creativecommons.org/licenses/by/3.0/",
+"content-version": "vor",
+"delay-in-days": 109,
+"start": {
+"date-parts": [
+[
+2026,
+4,
+20
+]
+],
+"date-time": "2026-04-20T00:00:00Z",
+"timestamp": 1776643200000
+}
+}
+],
+"link": [
+{
+"URL": "http://pubs.rsc.org/en/content/articlepdf/2026/DD/D5DD00470E",
+"content-type": "application/pdf",
+"content-version": "vor",
+"intended-application": "syndication"
+},
+{
+"URL": "http://pubs.rsc.org/en/content/articlepdf/2026/DD/D5DD00470E",
+"content-type": "unspecified",
+"content-version": "vor",
+"intended-application": "similarity-checking"
+}
+],
+"member": "292",
+"original-title": [],
+"page": "2325-2341",
+"prefix": "10.1039",
+"published": {
+"date-parts": [
+[
+2026
+]
+]
+},
+"published-online": {
+"date-parts": [
+[
+2026
+]
+]
+},
+"publisher": "Royal Society of Chemistry (RSC)",
+"reference": [
+{
+"DOI": "10.1016/j.combustflame.2010.06.002",
+"author": "Harper",
+"doi-asserted-by": "crossref",
+"first-page": "16",
+"journal-title": "Combust. Flame",
+"key": "D5DD00470E/cit1/1",
+"volume": "158",
+"year": "2011"
+},
+{
+"DOI": "10.1149/1.2116607",
+"author": "Zhu",
+"doi-asserted-by": "crossref",
+"first-page": "A2427",
+"journal-title": "J. Electrochem. Soc.",
+"key": "D5DD00470E/cit2/1",
+"volume": "152",
+"year": "2005"
+},
+{
+"DOI": "10.3390/catal9030227",
+"author": "Gossler",
+"doi-asserted-by": "crossref",
+"first-page": "227",
+"journal-title": "Catalysts",
+"key": "D5DD00470E/cit3/1",
+"volume": "9",
+"year": "2019"
+},
+{
+"DOI": "10.1158/0008-5472.CAN-03-2089",
+"author": "Abramovitch",
+"doi-asserted-by": "crossref",
+"first-page": "1338",
+"journal-title": "Cancer Res.",
+"key": "D5DD00470E/cit4/1",
+"volume": "64",
+"year": "2004"
+},
+{
+"DOI": "10.1038/s41467-020-19267-x",
+"author": "Stocker",
+"doi-asserted-by": "crossref",
+"first-page": "5505",
+"journal-title": "Nat. Commun.",
+"key": "D5DD00470E/cit5/1",
+"volume": "11",
+"year": "2020"
+},
+{
+"DOI": "10.1038/s41586-022-05639-4",
+"author": "Bur\u00e9s",
+"doi-asserted-by": "crossref",
+"first-page": "689",
+"journal-title": "Nature",
+"key": "D5DD00470E/cit6/1",
+"volume": "613",
+"year": "2023"
+},
+{
+"DOI": "10.1038/s43588-021-00101-3",
+"author": "Zhao",
+"doi-asserted-by": "crossref",
+"first-page": "479",
+"journal-title": "Nat. Comput. Sci.",
+"key": "D5DD00470E/cit7/1",
+"volume": "1",
+"year": "2021"
+},
+{
+"DOI": "10.1073/pnas.2305884120",
+"author": "Zhao",
+"doi-asserted-by": "crossref",
+"first-page": "e2305884120",
+"journal-title": "Proc. Natl. Acad. Sci. U. S. A",
+"key": "D5DD00470E/cit8/1",
+"volume": "120",
+"year": "2023"
+},
+{
+"DOI": "10.1103/PhysRevResearch.6.013115",
+"author": "Mizuno",
+"doi-asserted-by": "crossref",
+"first-page": "013115",
+"journal-title": "Phys. Rev. Res.",
+"key": "D5DD00470E/cit9/1",
+"volume": "6",
+"year": "2024"
+},
+{
+"DOI": "10.1021/acs.jctc.4c01780",
+"author": "Matsumura",
+"doi-asserted-by": "crossref",
+"first-page": "3523",
+"journal-title": "J. Chem. Theory Comput.",
+"key": "D5DD00470E/cit10/1",
+"volume": "21",
+"year": "2025"
+},
+{
+"DOI": "10.1021/ja0378254",
+"author": "Liu",
+"doi-asserted-by": "crossref",
+"first-page": "2877",
+"journal-title": "J. Am. Chem. Soc.",
+"key": "D5DD00470E/cit11/1",
+"volume": "126",
+"year": "2004"
+},
+{
+"DOI": "10.1016/j.polymdegradstab.2023.110565",
+"author": "Yang",
+"doi-asserted-by": "crossref",
+"first-page": "110565",
+"journal-title": "Polym. Degrad. Stab.",
+"key": "D5DD00470E/cit12/1",
+"volume": "218",
+"year": "2023"
+},
+{
+"DOI": "10.1063/1.1858782",
+"author": "Pollak",
+"doi-asserted-by": "crossref",
+"first-page": "026116",
+"journal-title": "Chaos",
+"key": "D5DD00470E/cit13/1",
+"volume": "15",
+"year": "2005"
+},
+{
+"DOI": "10.1021/ar300145c",
+"author": "Bazant",
+"doi-asserted-by": "crossref",
+"first-page": "1144",
+"journal-title": "Acc. Chem. Res.",
+"key": "D5DD00470E/cit14/1",
+"volume": "46",
+"year": "2013"
+},
+{
+"DOI": "10.1103/PhysRevLett.115.148301",
+"author": "Craven",
+"doi-asserted-by": "crossref",
+"first-page": "148301",
+"journal-title": "Phys. Rev. Lett.",
+"key": "D5DD00470E/cit15/1",
+"volume": "115",
+"year": "2015"
+},
+{
+"DOI": "10.1073/pnas.1609141113",
+"author": "Craven",
+"doi-asserted-by": "crossref",
+"first-page": "9421",
+"journal-title": "Proc. Natl. Acad. Sci. U. S. A.",
+"key": "D5DD00470E/cit16/1",
+"volume": "113",
+"year": "2016"
+},
+{
+"DOI": "10.1073/pnas.1610542113",
+"author": "Matyushov",
+"doi-asserted-by": "crossref",
+"first-page": "9401",
+"journal-title": "Proc. Natl. Acad. Sci. U. S. A.",
+"key": "D5DD00470E/cit17/1",
+"volume": "113",
+"year": "2016"
+},
+{
+"DOI": "10.1021/acs.jcim.3c00422",
+"author": "Wilary",
+"doi-asserted-by": "crossref",
+"first-page": "6053",
+"journal-title": "J. Chem. Inf. Model.",
+"key": "D5DD00470E/cit18/1",
+"volume": "63",
+"year": "2023"
+},
+{
+"DOI": "10.1039/D3DD00212H",
+"author": "de Carvalho Servia",
+"doi-asserted-by": "crossref",
+"first-page": "954",
+"journal-title": "Digit Discov.",
+"key": "D5DD00470E/cit19/1",
+"volume": "3",
+"year": "2024"
+},
+{
+"DOI": "10.1016/j.jcp.2021.110743",
+"author": "Huang",
+"doi-asserted-by": "crossref",
+"first-page": "110743",
+"journal-title": "J. Comput. Phys.",
+"key": "D5DD00470E/cit20/1",
+"volume": "448",
+"year": "2022"
+},
+{
+"DOI": "10.1103/RevModPhys.91.045002",
+"author": "Carleo",
+"doi-asserted-by": "crossref",
+"first-page": "045002",
+"journal-title": "Rev. Mod. Phys.",
+"key": "D5DD00470E/cit21/1",
+"volume": "91",
+"year": "2019"
+},
+{
+"author": "Zhong",
+"first-page": "12741",
+"journal-title": "Environ. Sci. Technol.",
+"key": "D5DD00470E/cit22/1",
+"volume": "55",
+"year": "2021"
+},
+{
+"DOI": "10.1371/journal.pcbi.0030116",
+"author": "Tarca",
+"doi-asserted-by": "crossref",
+"first-page": "e116",
+"journal-title": "PLoS Comput. Biol.",
+"key": "D5DD00470E/cit23/1",
+"volume": "3",
+"year": "2007"
+},
+{
+"DOI": "10.1021/acscentsci.8b00913",
+"author": "Wang",
+"doi-asserted-by": "crossref",
+"first-page": "755",
+"journal-title": "ACS Cent. Sci.",
+"key": "D5DD00470E/cit24/1",
+"volume": "5",
+"year": "2019"
+},
+{
+"DOI": "10.1021/acs.jctc.8b00636",
+"author": "Welborn",
+"doi-asserted-by": "crossref",
+"first-page": "4772",
+"journal-title": "J. Chem. Theory Comput.",
+"key": "D5DD00470E/cit25/1",
+"volume": "14",
+"year": "2018"
+},
+{
+"DOI": "10.1021/acs.jpclett.1c01357",
+"author": "Kulichenko",
+"doi-asserted-by": "crossref",
+"first-page": "6227",
+"journal-title": "J. Phys. Chem. Lett.",
+"key": "D5DD00470E/cit26/1",
+"volume": "12",
+"year": "2021"
+},
+{
+"DOI": "10.1038/s41586-018-0337-2",
+"author": "Butler",
+"doi-asserted-by": "crossref",
+"first-page": "547",
+"journal-title": "Nature",
+"key": "D5DD00470E/cit27/1",
+"volume": "559",
+"year": "2018"
+},
+{
+"DOI": "10.1038/nphys4035",
+"author": "Carrasquilla",
+"doi-asserted-by": "crossref",
+"first-page": "431",
+"journal-title": "Nat. Phys.",
+"key": "D5DD00470E/cit28/1",
+"volume": "13",
+"year": "2017"
+},
+{
+"DOI": "10.1126/science.aag2302",
+"author": "Carleo",
+"doi-asserted-by": "crossref",
+"first-page": "602",
+"journal-title": "Science",
+"key": "D5DD00470E/cit29/1",
+"volume": "355",
+"year": "2017"
+},
+{
+"DOI": "10.1016/j.commatsci.2024.113079",
+"author": "Johnson",
+"doi-asserted-by": "crossref",
+"first-page": "113079",
+"journal-title": "Comput. Mater. Sci.",
+"key": "D5DD00470E/cit30/1",
+"volume": "242",
+"year": "2024"
+},
+{
+"DOI": "10.1038/nature23474",
+"author": "Biamonte",
+"doi-asserted-by": "crossref",
+"first-page": "195",
+"journal-title": "Nature",
+"key": "D5DD00470E/cit31/1",
+"volume": "549",
+"year": "2017"
+},
+{
+"author": "Deng",
+"first-page": "021021",
+"journal-title": "Phys. Rev. X",
+"key": "D5DD00470E/cit32/1",
+"volume": "7",
+"year": "2017"
+},
+{
+"DOI": "10.1016/j.energy.2019.116091",
+"author": "Liu",
+"doi-asserted-by": "crossref",
+"first-page": "116091",
+"journal-title": "Energy",
+"key": "D5DD00470E/cit33/1",
+"volume": "188",
+"year": "2019"
+},
+{
+"DOI": "10.1021/acs.jpclett.0c00627",
+"author": "Craven",
+"doi-asserted-by": "crossref",
+"first-page": "4372",
+"journal-title": "J. Phys. Chem. Lett.",
+"key": "D5DD00470E/cit34/1",
+"volume": "11",
+"year": "2020"
+},
+{
+"DOI": "10.1063/5.0017894",
+"author": "Craven",
+"doi-asserted-by": "crossref",
+"first-page": "104502",
+"journal-title": "J. Chem. Phys.",
+"key": "D5DD00470E/cit35/1",
+"volume": "153",
+"year": "2020"
+},
+{
+"DOI": "10.1371/journal.pcbi.1009830",
+"author": "Jiang",
+"doi-asserted-by": "crossref",
+"first-page": "e1009830",
+"journal-title": "PLoS Comput. Biol.",
+"key": "D5DD00470E/cit36/1",
+"volume": "18",
+"year": "2022"
+},
+{
+"DOI": "10.1126/sciadv.aay2631",
+"author": "Udrescu",
+"doi-asserted-by": "crossref",
+"first-page": "eaay2631",
+"journal-title": "Sci. Adv.",
+"key": "D5DD00470E/cit37/1",
+"volume": "6",
+"year": "2020"
+},
+{
+"DOI": "10.1007/s11831-023-09922-z",
+"author": "Angelis",
+"doi-asserted-by": "crossref",
+"first-page": "3845",
+"journal-title": "Arch. Comput. Methods Eng.",
+"key": "D5DD00470E/cit38/1",
+"volume": "30",
+"year": "2023"
+},
+{
+"DOI": "10.1557/mrc.2019.85",
+"author": "Wang",
+"doi-asserted-by": "crossref",
+"first-page": "793",
+"journal-title": "MRS Commun.",
+"key": "D5DD00470E/cit39/1",
+"volume": "9",
+"year": "2019"
+},
+{
+"DOI": "10.1073/pnas.1517384113",
+"author": "Brunton",
+"doi-asserted-by": "crossref",
+"first-page": "3932",
+"journal-title": "Proc. Natl. Acad. Sci. U. S. A.",
+"key": "D5DD00470E/cit40/1",
+"volume": "113",
+"year": "2016"
+},
+{
+"DOI": "10.1063/1.5066099",
+"author": "Hoffmann",
+"doi-asserted-by": "crossref",
+"first-page": "025101",
+"journal-title": "J. Chem. Phys.",
+"key": "D5DD00470E/cit41/1",
+"volume": "150",
+"year": "2019"
+},
+{
+"DOI": "10.1109/CDC49753.2023.10384032",
+"author": "Bhatt",
+"doi-asserted-by": "crossref",
+"first-page": "3512",
+"key": "D5DD00470E/cit42/1",
+"unstructured": "N.Bhatt ,  B.Jayawardhana  and  S. S.-E.Plaza ,  2023 62nd IEEE Conference on Decision and Control ,  CDC ,  2023 ,  pp. 3512\u20133518",
+"volume-title": "2023 62nd IEEE Conference on Decision and Control",
+"year": "2023"
+},
+{
+"DOI": "10.1098/rspa.2020.0279",
+"author": "Kaheman",
+"doi-asserted-by": "crossref",
+"first-page": "20200279",
+"journal-title": "Proc. R. Soc. A",
+"key": "D5DD00470E/cit43/1",
+"volume": "476",
+"year": "2020"
+},
+{
+"DOI": "10.21105/joss.02104",
+"author": "de Silva",
+"doi-asserted-by": "crossref",
+"first-page": "2104",
+"journal-title": "J. Open Source Softw.",
+"key": "D5DD00470E/cit44/1",
+"volume": "5",
+"year": "2020"
+},
+{
+"DOI": "10.1016/j.isci.2024.109316",
+"author": "Prokop",
+"doi-asserted-by": "crossref",
+"first-page": "109316",
+"journal-title": "Iscience",
+"key": "D5DD00470E/cit45/1",
+"volume": "27",
+"year": "2024"
+},
+{
+"DOI": "10.1098/rspa.2022.0556",
+"author": "Sandoz",
+"doi-asserted-by": "crossref",
+"first-page": "20220556",
+"journal-title": "Proc. R. Soc. A",
+"key": "D5DD00470E/cit46/1",
+"volume": "479",
+"year": "2023"
+},
+{
+"DOI": "10.1063/5.0199311",
+"author": "Prokop",
+"doi-asserted-by": "crossref",
+"first-page": "063135",
+"journal-title": "Chaos",
+"key": "D5DD00470E/cit47/1",
+"volume": "34",
+"year": "2024"
+},
+{
+"DOI": "10.1103/PhysRevE.100.022220",
+"author": "Li",
+"doi-asserted-by": "crossref",
+"first-page": "022220",
+"journal-title": "Phys. Rev. E",
+"key": "D5DD00470E/cit48/1",
+"volume": "100",
+"year": "2019"
+},
+{
+"DOI": "10.1063/1.4977057",
+"author": "Dam",
+"doi-asserted-by": "crossref",
+"first-page": "022310",
+"journal-title": "Phys. Plasmas",
+"key": "D5DD00470E/cit49/1",
+"volume": "24",
+"year": "2017"
+},
+{
+"author": "Sakamoto",
+"first-page": "720",
+"key": "D5DD00470E/cit50/1",
+"unstructured": "E.Sakamoto  and  H.Iba ,  Proceedings of the 2001 Congress on Evolutionary Computation ,  IEEE Cat. No.01TH8546 ,  2001 ,  pp. 720\u2013726",
+"volume-title": "Proceedings of the 2001 Congress on Evolutionary Computation",
+"year": "2001"
+},
+{
+"DOI": "10.1103/PhysRevE.94.012214",
+"author": "Quade",
+"doi-asserted-by": "crossref",
+"first-page": "012214",
+"journal-title": "Phys. Rev. E",
+"key": "D5DD00470E/cit51/1",
+"volume": "94",
+"year": "2016"
+},
+{
+"DOI": "10.1103/PhysRevMaterials.2.083802",
+"author": "Ouyang",
+"doi-asserted-by": "crossref",
+"first-page": "083802",
+"journal-title": "Phys. Rev. Mater.",
+"key": "D5DD00470E/cit52/1",
+"volume": "2",
+"year": "2018"
+},
+{
+"DOI": "10.1063/5.0156620",
+"author": "Purcell",
+"doi-asserted-by": "crossref",
+"first-page": "114110",
+"journal-title": "J. Chem. Phys.",
+"key": "D5DD00470E/cit53/1",
+"volume": "159",
+"year": "2023"
+},
+{
+"DOI": "10.1103/PhysRevE.102.022204",
+"author": "Bramburger",
+"doi-asserted-by": "crossref",
+"first-page": "022204",
+"journal-title": "Phys. Rev. E",
+"key": "D5DD00470E/cit54/1",
+"volume": "102",
+"year": "2020"
+},
+{
+"DOI": "10.1063/5.0249780",
+"author": "Ducci",
+"doi-asserted-by": "crossref",
+"first-page": "114118",
+"journal-title": "J. Chem. Phys.",
+"key": "D5DD00470E/cit55/1",
+"volume": "162",
+"year": "2025"
+},
+{
+"DOI": "10.1016/j.compchemeng.2019.05.020",
+"author": "Wilson",
+"doi-asserted-by": "crossref",
+"first-page": "88",
+"journal-title": "Comput. Chem. Eng.",
+"key": "D5DD00470E/cit56/1",
+"volume": "127",
+"year": "2019"
+},
+{
+"DOI": "10.1002/aic.16334",
+"author": "Chen",
+"doi-asserted-by": "crossref",
+"first-page": "3595",
+"journal-title": "AIChE J.",
+"key": "D5DD00470E/cit57/1",
+"volume": "64",
+"year": "2018"
+},
+{
+"DOI": "10.1016/B978-0-323-85159-6.50290-6",
+"author": "Bradley",
+"doi-asserted-by": "crossref",
+"first-page": "1741",
+"key": "D5DD00470E/cit58/1",
+"unstructured": "W.Bradley ,  G. S.Gusm\u00e3o ,  A. J.Medford  and  F.Boukouvala ,  14th International Symposium on Process Systems Engineering ,  Elsevier ,  2022 , vol.  49 ,  pp. 1741\u20131746",
+"volume": "49",
+"volume-title": "14th International Symposium on Process Systems Engineering",
+"year": "2022"
+},
+{
+"DOI": "10.1016/j.cattod.2022.04.002",
+"author": "Gusm\u00e3o",
+"doi-asserted-by": "crossref",
+"first-page": "113701",
+"journal-title": "Catal. Today",
+"key": "D5DD00470E/cit59/1",
+"volume": "417",
+"year": "2023"
+},
+{
+"DOI": "10.1021/acs.iecr.4c02981",
+"author": "Prabhu",
+"doi-asserted-by": "crossref",
+"first-page": "2601",
+"journal-title": "Ind. Eng. Chem. Res.",
+"key": "D5DD00470E/cit60/1",
+"volume": "64",
+"year": "2025"
+},
+{
+"DOI": "10.1063/5.0110313",
+"author": "Wu",
+"doi-asserted-by": "crossref",
+"first-page": "164801",
+"journal-title": "J. Chem. Phys.",
+"key": "D5DD00470E/cit61/1",
+"volume": "157",
+"year": "2022"
+},
+{
+"DOI": "10.1021/acs.iecr.4c03503",
+"author": "Muthyala",
+"doi-asserted-by": "crossref",
+"first-page": "3354",
+"journal-title": "Ind. Eng. Chem. Res.",
+"key": "D5DD00470E/cit62/1",
+"volume": "64",
+"year": "2025"
+},
+{
+"DOI": "10.1021/acs.jctc.4c01783",
+"author": "Lee",
+"doi-asserted-by": "crossref",
+"first-page": "5182",
+"journal-title": "J. Chem. Theory Comput.",
+"key": "D5DD00470E/cit63/1",
+"volume": "21",
+"year": "2025"
+},
+{
+"DOI": "10.48550/arXiv.2004.08424",
+"author": "de Silva",
+"doi-asserted-by": "publisher",
+"key": "D5DD00470E/cit64/1",
+"unstructured": "B. M.de Silva ,  K.Champion ,  M.Quade ,  J.-C.Loiseau ,  J. N.Kutz  and  S. L.Brunton ,  arXiv ,  2020  preprint, arXiv:2004.08424,  10.48550/arXiv.2004.08424",
+"volume-title": "arXiv",
+"year": "2020"
+},
+{
+"author": "Kommenda",
+"first-page": "409",
+"key": "D5DD00470E/cit66/1",
+"unstructured": "M.Kommenda ,  A.Beham ,  M.Affenzeller  and  G.Kronberger , in  Complexity Measures for Multi-objective Symbolic Regression ,  Springer International Publishing ,  2015 ,  p. 409\u2013416",
+"volume-title": "Complexity Measures for Multi-objective Symbolic Regression",
+"year": "2015"
+},
+{
+"DOI": "10.48550/arXiv.2501.17372",
+"author": "Haut",
+"doi-asserted-by": "publisher",
+"key": "D5DD00470E/cit67/1",
+"unstructured": "N.Haut ,  Z.Huang  and  A.Alessio ,  arXiv ,  2025 , preprint, arXiv:2501.17372,  10.48550/arXiv.2501.17372",
+"volume-title": "arXiv",
+"year": "2025"
+},
+{
+"DOI": "10.1007/0-387-23254-0_17",
+"author": "Smits",
+"doi-asserted-by": "crossref",
+"first-page": "283",
+"key": "D5DD00470E/cit68/1",
+"unstructured": "G. F.Smits  and  M.Kotanchek ,  Genetic programming theory and practice II ,  2005 ,  283\u2013299",
+"volume-title": "Genetic programming theory and practice II",
+"year": "2005"
+},
+{
+"DOI": "10.1016/B978-0-444-52076-0.50009-2",
+"author": "Bechtel",
+"doi-asserted-by": "crossref",
+"first-page": "257",
+"key": "D5DD00470E/cit69/1",
+"unstructured": "W.Bechtel  and  A.Abrahamsen ,  Philosophy of complex systems ,  Elsevier ,  2011 ,  pp. 257\u2013285",
+"volume-title": "Philosophy of complex systems",
+"year": "2011"
+},
+{
+"DOI": "10.1073/pnas.0909380107",
+"author": "Soloveichik",
+"doi-asserted-by": "crossref",
+"first-page": "5393",
+"journal-title": "Proc. Natl. Acad. Sci. U. S. A.",
+"key": "D5DD00470E/cit70/1",
+"volume": "107",
+"year": "2010"
+},
+{
+"DOI": "10.1109/ACCESS.2018.2886528",
+"author": "Zheng",
+"doi-asserted-by": "crossref",
+"first-page": "1404",
+"journal-title": "IEEE Access",
+"key": "D5DD00470E/cit71/1",
+"volume": "7",
+"year": "2019"
+},
+{
+"DOI": "10.1021/bi201284u",
+"author": "Johnson",
+"doi-asserted-by": "crossref",
+"first-page": "8264",
+"journal-title": "Biochemistry",
+"key": "D5DD00470E/cit72/1",
+"volume": "50",
+"year": "2011"
+},
+{
+"DOI": "10.1016/j.pisc.2014.12.002",
+"author": "Cornish-Bowden",
+"doi-asserted-by": "crossref",
+"first-page": "3",
+"journal-title": "Perspect. Sci.",
+"key": "D5DD00470E/cit73/1",
+"volume": "4",
+"year": "2015"
+},
+{
+"DOI": "10.1016/j.bpj.2008.11.071",
+"author": "Tao",
+"doi-asserted-by": "crossref",
+"first-page": "2977",
+"journal-title": "Biophys. J.",
+"key": "D5DD00470E/cit74/1",
+"volume": "96",
+"year": "2009"
+},
+{
+"DOI": "10.1137/18M1191944",
+"author": "Rudy",
+"doi-asserted-by": "crossref",
+"first-page": "643",
+"journal-title": "SIAM J. Appl. Dyn. Syst.",
+"key": "D5DD00470E/cit75/1",
+"volume": "18",
+"year": "2019"
+},
+{
+"DOI": "10.1039/C5CP06624G",
+"author": "Craven",
+"doi-asserted-by": "crossref",
+"first-page": "4008",
+"journal-title": "Phys. Chem. Chem. Phys.",
+"key": "D5DD00470E/cit76/1",
+"volume": "18",
+"year": "2016"
+},
+{
+"DOI": "10.1063/5.0059618",
+"author": "Nagahata",
+"doi-asserted-by": "crossref",
+"first-page": "210901",
+"journal-title": "J. Chem. Phys.",
+"key": "D5DD00470E/cit77/1",
+"volume": "155",
+"year": "2021"
+}
+],
+"reference-count": 76,
+"references-count": 76,
+"relation": {},
+"resource": {
+"primary": {
+"URL": "https://pubs.rsc.org/dd/article/5/5/2325-2341/1228985"
+}
+},
+"score": 1,
+"short-container-title": [
+"Digital Discovery"
+],
+"short-title": [],
+"source": "Crossref",
+"subject": [],
+"subtitle": [],
+"title": [
+"Stoichiometrically-informed symbolic regression for extracting chemical reaction mechanisms from data"
+],
+"type": "journal-article",
+"update-policy": "https://doi.org/10.1039/rsc_crossmark_policy",
+"volume": "5"
+},
 "10.1039/d5sc01473e": {
 "DOI": "10.1039/d5sc01473e",
 "ISSN": [

@@ -49,6 +49,15 @@ MANUAL = {
     "loman2026": "T. E. Loman, A. P. Browning and R. E. Baker, Structural functional identifiability and model discovery in "
                  "differential equation models, " + BS + "textit{arXiv}, 2026, preprint, arXiv:2606.30289, "
                  "DOI: 10.48550/arXiv.2606.30289.",
+    "feng2026": "Y. Feng, N. M. Mangan and M. Jayadharan, Ill-conditioning in dictionary-based dynamic-equation learning: "
+                "a systems biology case study, " + BS + "textit{arXiv}, 2026, preprint, arXiv:2603.11330, "
+                "DOI: 10.48550/arXiv.2603.11330.",
+    "kohan2026": "L. M. Kohan, M. Martcheva and N. Tuncer, Can dynamical systems be uniquely identified from time-series "
+                 "data? A study of identifiability and uncertainty quantification in data-driven dynamical system "
+                 "identification, " + BS + "textit{arXiv}, 2026, preprint, arXiv:2612.22495, DOI: 10.48550/arXiv.2612.22495.",
+    "rao2026": "H. Rao, D. Gao, B. J. Hoffman, Y. Gu, Z. Liu, G. Yu, Y. Cao and M. Chen, SysBio-SR: benchmarking symbolic "
+               "regression for trajectory fidelity and mechanism recovery in systems biology, " + BS + "textit{arXiv}, 2026, "
+               "preprint, arXiv:2611.34106, DOI: 10.48550/arXiv.2611.34106.",
     "liu2024": "Z. Liu, Y. Wang, S. Vaidya, F. Ruehle, J. Halverson, M. Solja" + BS + "v{c}i" + BS + "'{c}, T. Y. Hou and "
                "M. Tegmark, KAN: Kolmogorov--Arnold networks, in " + BS + "textit{Proceedings of the 13th International "
                "Conference on Learning Representations (ICLR 2025)}, 2025, arXiv:2404.19756.",
