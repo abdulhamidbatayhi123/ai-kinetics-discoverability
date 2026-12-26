@@ -114,7 +114,7 @@ mass-transfer coefficient is poorly determined by column data:\cite{valocchi1985
 then looks the same as extra mixing along the column,\cite{katsoulas2023,dejaco2024} the LDF coefficient can be extracted wrongly from outlet
 breakthrough,\cite{knox2016} and most of the variability of the outlet signal belongs to the isotherm, not to the
 kinetics.\cite{ward2022,taylor2026} In batch adsorption kinetics, empirical laws such as the pseudo-second-order law
-are often preferred because they fit better (e.g. ref.~\citenum{ho1999}), although a better fit can arise from how the
+are often preferred because they fit better,\cite{ho1999} although a better fit can arise from how the
 data were collected and fitted and need not reflect the mechanism.\cite{simonin2016,canzano2012} Whether a rate constant can be
 estimated at all is a classical identifiability question of chemical kinetics:\cite{vajda1989,raue2009} kinetic
 models, in chemistry and systems biology, often leave some parameter combinations poorly
@@ -644,7 +644,7 @@ the two.}
 \caption{\textbf{Pre-registered hypotheses, two checks of the main test and their verdicts.} Quoted words are the
 pre-registered verdict words (``no verdict'': where no rule applies); the gap is negative when discovery fails first.}
 \label{tab:verdicts}
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\hsize=0.9\hsize\raggedright\arraybackslash}X>{\hsize=1.3\hsize\raggedright\arraybackslash}X>{\hsize=0.8\hsize\raggedright\arraybackslash}X@{}}
 \toprule
 & Question & Result & Verdict \\
 \midrule
@@ -924,7 +924,7 @@ The code, the ground-truth manifest, every results file, the run logs, the froze
 amendments, the as-run and corrected verdicts, and the source of this manuscript and its ESI are public at
 \url{https://github.com/abdulhamidbatayhi123/ai-kinetics-discoverability} (MIT licence) and archived on Zenodo at
 \url{https://doi.org/10.5281/zenodo.23325994};\cite{zenodo_p2} the version used for this article is release
-v1.2.0-dd of that archive. The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
+v1.3.0-dd of that archive (\url{https://doi.org/10.5281/zenodo.25667259}). The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
 and the README gives a reviewer path that rebuilds every verdict and every figure except Figs.~3 and~4 from the
 shipped results without solving any column (those two need the fields, regenerated in about half an hour). The column
 solver is imported unchanged from the companion study's archive,
