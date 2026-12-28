@@ -433,3 +433,44 @@ L2 in the same step-isotherm slice; success without that is reported as an easy 
 as much as "eq" (within 0.25 decade, in slices with both), the gain is credited to library size, not to the structure.
 (e) A positive control below 90 % (lowest Da, no noise or isotherm error) withdraws the reading for that isotherm.
 Whatever the outcome, it is reported. Only synthetic known-answer data were used to write and time the code.
+
+### E15 outcome (2026-12-29, 81 cells, no errors; results/p2_e15_summary.json)
+Read by the rules above. (a) MIXED: both libraries have a boundary in 35 slices and it rises by at least 0.25 decade in 22 of
+them (63 %, the rule asked for two thirds); median +0.37 decade, range -1.33 to +1.30. Slices with a boundary: 37 with the
+grid's library, 65 with "eq" (2 lost, 30 gained). (b) The gap is NOT closed: 0 of 62 slices; median remaining gap 2.10
+decades. (c) All 98 step-isotherm levels with success of at least 50 % have a false-LDF rate of at most 10 %, so they are
+informative. (d) Compared with "lin5" in the 16 slices (Pe ~94) where both have a boundary, "eq" is at least 0.25 decade better
+in 4, within 0.25 in 4 and worse in 8 (median -0.22): the gain is NOT credited to the equilibrium structure. (e) Positive
+controls 100 %.
+**What was not expected.** "lin5", which is the grid's library without c*q, q^2 and c^2, moved the boundary far more than "eq"
+at 0.5 % noise: Langmuir from Da 7 to 413 with the exact isotherm and from none to 101 with 0.5 % isotherm error, with
+the fitted k within a few per cent up to Da ~32. At 2 and 5 % noise it did not (about 1 to 4). The gap the paper reports
+therefore depends on the library, and the explanation by collinearity of q and q* alone cannot be complete, because "lin5"
+holds the same pair. E16 follows this up.
+**A limit of the selection rule.** Without noise and isotherm error a method that never fails has no 50 % crossing, and the
+pre-registered rule then prefers a method that does fail; "eq" in the weak form succeeded at every level there. Those noise-free
+boundaries are lower limits.
+
+## E16. How much of the gap is the library? (declared 2026-12-29, after E15, BEFORE running)
+**Already seen when this was written.** E15's "lin5" rows on law L1 at Pe ~94. New here: the other two Pe, all of law L2, the
+arms "pair" and "add-one", and the adequacy check. Post hoc; no confirmatory verdict changes; never pooled with H2b.
+**What.** p2_e16_library.py. The observations, solvers, forms, settings, replicates and success rule are the grid's. Libraries:
+"pair" {q, q*}; "lin5" {1, c, q, T, q*}; the grid's eight-term library (stored rows, not rerun); and, on L1 at Pe ~94,
+"lin5" plus one of c*q, q^2, c^2. "pair" and "lin5" run on all 81 cells (L1 for both isotherms, L2 for the step isotherm).
+**Boundary.** The grid's rule. A method whose success is at least 50 % at every level of the selection replicates is counted as
+the best (its boundary lies above the range, "> 1,000"); this corrects the limit noted in E15 and is applied to all arms here,
+including the stored rows. Results by the uncorrected rule are kept beside it.
+**Reading fixed in advance.** Slices are those with noise above zero.
+(a) "The library sets a large part of the gap" if lin5's boundary is at least 0.25 decade above the grid library's in at
+least two thirds of the slices with both, counted on the two new Pe only; "does not" if in at most one third; else "mixed".
+(b) The gap is split as identifiability - pair (the ratio criterion fails although only the true terms are offered), pair -
+lin5 and lin5 - grid library (selection of terms), as medians per noise and isotherm-error level.
+(c) Specificity: under L2 the LDF law is wrong. A level counts as informative only if success on L1 is at least 50 % and the
+same method returns the LDF law on at most 10 % of the L2 replicates. If fewer than two thirds of lin5's successful step levels
+are informative, the paper says that a small library mostly assumes the answer.
+(d) Adequacy check for the weak methods: a law from "lin5" is accepted if its residual on the held-out probes is at most 1.10
+times that of the dense least-squares fit of the grid's eight-term library on the same probes. Reported: the share of true
+laws accepted (L1) and of wrong LDF laws rejected (L2). It is called useful if both are at least 80 % at the levels where
+lin5 succeeds. The ratio is stored for every fit, so other thresholds can be shown, labelled as such.
+(e) A repeat of lin5 on L1 at Pe ~94 with the fast code must return the same successes as E15's original code; if not, E16 stops.
+Whatever the outcome, it is reported.
