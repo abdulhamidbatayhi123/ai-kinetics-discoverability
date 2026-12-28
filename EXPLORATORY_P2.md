@@ -405,3 +405,31 @@ feature (zero coefficients included) plus any monomial outside the library, so o
 at Da 0.1 and 0.316, 953 of 960 M7 fits added a constant term (the M7 library leaves out the constant feature), against
 at most 17 % of fits at any higher level (80 of 480 at Da 1). PSE failed differently: 159 of its 240 fits at those
 levels returned no term in qstar, while M7 on the same replicates (15-29) added a constant in 238 of 240. Reported in the Results (M7) and Supplementary E14 (both); no verdict is affected.
+
+## E15. An equilibrium-consistent library (declared 2026-12-28, after every verdict and after E1-E14, BEFORE running)
+**Why.** The study shows where open discovery fails, not what would help. Any rate law that relaxes to a measured
+equilibrium has zero rate at that equilibrium. The grid's libraries do not know this: they must find the terms q*_meas and q
+separately, with coefficients in the ratio -1, and the paper attributes the gap to exactly that (near collinearity of the
+two terms, and isotherm error in one of them). E15 puts the fact into the library and measures how much of the gap goes.
+An earlier note (PREREG section 9, M4) left the constraint out because it would impose the ratio the metric tests; E15 is
+therefore an easier, separate question, is never pooled with H2b and changes no confirmatory result.
+**What.** p2_e15_equilibrium.py. O1 observations of the grid, unchanged (p2_observe.observe): both isotherms, three Pe, all
+nine Da, all sixteen noise and isotherm-error pairs, replicates 0..59, law L1, and law L2 for the step isotherm.
+Every candidate term carries the driving force d = q*_meas(c,T) - q: d, d c/c_in, d q/q_max, d (T - T_in)/T_in,
+d d/q_max. (d q*_meas is left out: it is the sum of two others.) The three sparse solvers, the strong and weak forms, the
+hold-out choice of the weak support and all settings are the grid's. The matrix form used for speed returns the same terms as
+the grid's code (selftest, 72 noisy known-answer fits, coefficients within 1e-9). Cells: 81 for the library "eq".
+**Success.** Support exactly {d}, coefficient positive. The value of k is not required, as in the grid.
+**Two controls.** (1) Size: "lin5", a free library of five terms {1, c, q, T, q*_meas} scored by the grid's success rule, on
+L1 at Pe ~94 (cost), to separate knowing the equilibrium from having fewer terms. (2) Specificity: on L2 data, where the
+rate falls to 20 % across the step, returning {d} alone is WRONG; the share of replicates doing so is the false-LDF rate.
+**Analysis.** As H2b: best of the six method variants chosen on replicates 0..14, 50 % crossing on 15..59 (p2.analysis).
+**Reading fixed in advance.** (a) "The structure moves the boundary" if the boundary rises by at least 0.25 decade in at
+least two thirds of the slices where both libraries have one; "does not" if in at most one third; otherwise "mixed". Slices
+that gain or lose a boundary are counted beside it, and success fractions are given for all 96. (b) "The structure closes the
+gap" if Da*_eq is above Da*_ident - 0.25 decade in at least two thirds of the slices with both; otherwise the remaining gap is
+reported. (c) A level counts as informative only if success is at least 50 % on L1 AND the false-LDF rate is at most 10 % on
+L2 in the same step-isotherm slice; success without that is reported as an easy guess, not as discovery. (d) If "lin5" gains
+as much as "eq" (within 0.25 decade, in slices with both), the gain is credited to library size, not to the structure.
+(e) A positive control below 90 % (lowest Da, no noise or isotherm error) withdraws the reading for that isotherm.
+Whatever the outcome, it is reported. Only synthetic known-answer data were used to write and time the code.
