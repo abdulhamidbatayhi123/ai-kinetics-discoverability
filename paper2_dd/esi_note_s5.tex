@@ -1,0 +1,42 @@
+% Note S5 of the ESI: the library tests E15 and E16. Hand-written; numbers bound by build_dd.py (dd_bindings);
+% the table is written by build_dd.py (esi_tab_library.tex). Sources: results/p2_e15_summary.json,
+% results/p2_e16_summary.json, results/p2_e16_failures.json; EXPLORATORY_P2 E15, E16.
+\section*{Note S5: the two tests of the candidate library (E15 and E16)}
+Both tests are post hoc: they were declared, with their readings, after the verdicts and after E2 to E14, and before they ran
+(\texttt{EXPLORATORY\_P2.md}). They use the O1 observations of the grid unchanged, for both isotherms, the three P\'eclet numbers, the
+nine levels of $\Da$ and all sixteen pairs of noise and isotherm error, with 60 replicates; the three sparse solvers in both forms; and the
+boundary of the main test, with the method chosen on replicates 0--14 and the boundary estimated on 15--59. Data from the
+loading-dependent law L2 were used for specificity (step isotherm). A matrix form of the grid's code was used for speed; it returned the
+same successes in 1,152 test fits.
+
+\subsection*{E15: a library that knows the equilibrium}
+With $d = \qsm - q$, the candidate terms were $d$, $d\,c/c_{\mathrm{in}}$, $d\,q/q_{\max}$, $d\,(T-T_{\mathrm{in}})/T_{\mathrm{in}}$ and $d^2/q_{\max}$, and success
+meant returning $d$ alone with a positive coefficient. The declared reading was \emph{mixed}. Of the 35 slices with a boundary for both this library
+and the grid's, 22 gained at least 0.25 decade (63\,\%, where two thirds were asked); the median gain was 0.37 decade. The gap to identifiability closed in none of
+62 slices (median 2.10 decades left). Against the plain five-term library, in the 16 slices at $\Pe \approx 94$ where both had a
+boundary, it was at least 0.25 decade better in four, equal in four and worse in eight, so the gain was not credited to the equilibrium
+structure. All 98 step-isotherm levels with at least 50\,\% success were informative.
+
+\subsection*{E16: how many terms are offered}
+The libraries were $\{q, \qsm\}$ (two terms), $\{1, c, q, T, \qsm\}$ (five terms) and, at $\Pe \approx 94$, the five terms
+plus one of $cq$, $q^2$ and $c^2$. The declared reading was \emph{the library sets a large part of the gap}: on the two
+P\'eclet numbers not seen in E15, the five-term boundary was at least 0.25 decade above the eight-term one in 25 of 25
+slices, and over all three in 34 of 34. Adding one product back lowered the five-term
+boundary by a median of 0.38 decade for $cq$ (15 slices), 0.29 for $q^2$ (15) and 0.09 for $c^2$ (16). In these tests a library that
+succeeds at every level counts as having its boundary above $\Da = 1{,}000$; with the grid's original rule, which gives such a library no boundary, the reading is the same (34 of 34).
+
+\begin{center}
+\small
+\input{esi_tab_library.tex}
+\end{center}
+\noindent Discovery boundary ($\Da$) with each library and identifiability boundary, by noise $\sigma$ and isotherm error $\varepsilon$: lowest to highest value over
+the six slices (two isotherms, three P\'eclet numbers), and in brackets the number of slices with a boundary. ``None'': no slice had a boundary.
+
+\paragraph{How the fits failed.} Counted after the outcome was read, on the estimation replicates of the 72 slices with noise (29,160 fits per
+library, with the method chosen in each slice). Eight terms: 15.4\,\% recovered the law, 57.8\,\% missed a true term, 26.4\,\% added terms to the
+true pair, 0.4\,\% returned the pair alone with a wrong ratio or sign. Five terms: 35.8, 23.4, 39.0 and 1.9\,\%. Two terms:
+87.2, 0.8, 0 and 12.0\,\%. The 123 boundaries inside the tested range were refitted with a second minimiser and agreed within 0.001 decade.
+
+\paragraph{An adequacy check that did not work.} A practitioner cannot know whether a five-term law is right. As a possible warning, the
+held-out weak-form residual of the law was compared with that of a least-squares fit of all eight terms. By the
+declared rule the check is \emph{not useful}: it accepted 55\,\% of 8,092 true laws and rejected 98\,\% of 422 wrong ones (80\,\% of both was asked). It rejects too many right laws to be recommended.

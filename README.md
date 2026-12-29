@@ -35,14 +35,16 @@ affiliations of the corresponding author, is release v1.1.2-chemsci, [doi:10.528
 **Digital Discovery version (December 2026).** After Chemical Science declined on scope, the manuscript was rewritten
 for *Digital Discovery* (RSC) as "Machine-learning equation discovery fails before rate constants become unidentifiable
 in simulated adsorption columns": Methods before Results, 18 numbered equations, 9 figures (new: the simulated column,
-the law chosen among three candidates, 200 against about 2,000 observations, and the conditioning of the law's terms)
+the law chosen among three candidates, 200 against about 2,000 observations, and the tests of the candidate library)
 and 5 tables. The study, results and SI text are unchanged. Sources and build: `paper2_dd/` (`part1_front.tex` to
 `part4_end.tex` assembled into `main_dd.tex`; `esi_dd.tex`; `python paper2_dd/build_dd.py` re-checks every number
 binding, the references, the figures and the RSC sections; rules and overrides in `paper2_dd/COMPLIANCE_dd.md`). In this
 version the examples figure is Fig. 4. Release v1.2.0-dd is
-[doi:10.5281/zenodo.25160971](https://doi.org/10.5281/zenodo.25160971); the state for submission is release v1.3.0-dd,
+[doi:10.5281/zenodo.25160971](https://doi.org/10.5281/zenodo.25160971); the state for submission is release v1.4.0-dd,
 [doi:10.5281/zenodo.25667259](https://doi.org/10.5281/zenodo.25667259), whose text describes the closest recent studies and
-states the limits of the comparison more fully (no result changed).
+states the limits of the comparison more fully, and adds two post hoc tests of the candidate library (E15, E16; Fig. 9 and ESI
+Note S5). They change the explanation of the gap, not the pre-registered verdicts: the sparse methods fail at choosing the terms, not at
+the coefficient ratio of the true pair, and a library of five terms instead of eight raises the discovery boundary in all 34 comparable slices.
 
 ## The question and the answer in brief
 
@@ -94,6 +96,12 @@ first in three of four slices, and in the fourth (step isotherm, 0.16 % noise) t
 bounds. Parallel symbolic enumeration (E14, `results/p2_e14_summary.json`; 30 s per fit, not the declared
 60 s, with settings fixed in pilots, all disclosed) closes the gap in no slice: its last level with at least
 50 % success lies 1.25 to 2.08 decades below the identifiability boundary, never closer than PySR's.
+
+**Why discovery fails first** (E15 and E16, `results/p2_e15_summary.json`, `results/p2_e16_summary.json`,
+`results/p2_e16_failures.json`). The step that fails is the choice of terms: with the eight-term library, 0.4 % of the fits returned the true pair
+with a wrong ratio, 58 % missed a true term and 26 % added terms. Offered only the true pair, the sparse methods meet the ratio
+criterion beyond the identifiability boundary. Five terms instead of eight raise the discovery boundary in 34 of 34 comparable slices (median 0.64
+decade), but discovery still fails first in 54 of 56 and with identifiability in 2.
 
 ## Quick check for reviewers
 
@@ -265,6 +273,8 @@ written before the move record the original freeze commit (`fafed1b` for A4, her
 | `kaggle_e6/`, `p2_e6_merge.py`, `kaggle_e8/`, `p2_e8_merge.py`, `kaggle_e11/` | E6, E8 and E11 on Kaggle: kits, kernels, queues and merges (E6 and E8 with local spot checks) |
 | `p2_e13_infomatched.py`, `kaggle_e13/` | E13: information-matched sampling, declared in `EXPLORATORY_P2.md` before it ran (Kaggle; `results/p2_e13_summary.json`) |
 | `p2_e14_pse.py`, `kaggle_e14/` | E14: parallel symbolic enumeration on the symbolic-regression subgrid, declared before it ran (Kaggle GPUs; `results/p2_e14_summary.json`) |
+| `p2_e15_equilibrium.py`, `p2_e16_library.py`, `p2_e16_summary.py` | E15 and E16: the candidate library (equilibrium-consistent terms; eight, five or two terms), declared before they ran. The row files are in `results/e15_rows.tar.xz` and `results/e16_rows.tar.xz` (unpack in `results/`) |
+| `p2_e16_failures.py`, `fig_p2_library.py` | how the fits failed and an independent refit of E16's boundaries (post hoc, descriptive); Fig. 9 of the Digital Discovery version |
 | `p2_lowda_diag.py` | How symbolic regression and PSE fail at Da 0.1 and 0.316, tallied from the stored supports (post hoc, descriptive) |
 | `p2_practical_da.py`, `data/practical_da_sources.csv` | Da of published laboratory columns (Supplementary Table 1), from inputs printed in four studies, each with its location in the paper |
 | `p2_s1_anchor.py` | the closest prior study on the Da map (PREREG_P2 s.5) |
@@ -327,7 +337,7 @@ record. `p2_e6_merge.py`,
 - `results/p2_verdicts.json` `positive_control.<isotherm>.n_success` and `.n_ident` are the NUMBERS OF ROWS
   evaluated (estimation replicates at the lowest Da, sigma = eps = 0), not the numbers that succeeded; the
   fractions are `success_fraction` and `identifiable_fraction`.
-- The exploratory and post-verdict analyses E1 to E14 are declared in `EXPLORATORY_P2.md`. E2 to E14
+- The exploratory and post-verdict analyses E1 to E16 are declared in `EXPLORATORY_P2.md`. E2 to E16
   ran after their declarations and their results are in `results/`; E1 needs a graphics processor and
   has not run.
 

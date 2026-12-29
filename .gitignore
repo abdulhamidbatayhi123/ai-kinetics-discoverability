@@ -17,6 +17,11 @@ paper2/*.out
 p2_grid_chain.log
 paper2/stage1.log
 
+# Row files of E15 and E16 (committed as results/e1*_rows.tar.xz)
+results/e15_rows/
+results/e16_rows/
+results/.b90_cleared
+
 # Personal, never public
 outreach/
 USER_ACTIONS.md

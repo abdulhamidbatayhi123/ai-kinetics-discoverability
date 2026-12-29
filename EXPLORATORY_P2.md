@@ -474,3 +474,27 @@ laws accepted (L1) and of wrong LDF laws rejected (L2). It is called useful if b
 lin5 succeeds. The ratio is stored for every fit, so other thresholds can be shown, labelled as such.
 (e) A repeat of lin5 on L1 at Pe ~94 with the fast code must return the same successes as E15's original code; if not, E16 stops.
 Whatever the outcome, it is reported.
+
+### E16 outcome (2026-12-29, 81 cells, no errors; results/p2_e16_summary.json)
+Read by the rules above. (a) THE LIBRARY SETS A LARGE PART OF THE GAP: on the two new Pe, lin5's boundary is at least 0.25
+decade above the grid library's in 25 of 25 slices with both (median +0.65 decade); over all three Pe in 34 of 34 (median
++0.64, range 0.37 to 3.30). Slices with a boundary, of 72 with noise: 34 (grid), 56 (lin5), 66 (pair, 28 of them above the
+range). (b) The part "pair - lin5" is the large one (medians 2.3 to 3.2 decades where both lie in the range), "lin5 - grid" 0.4 to
+2.7, and "identifiability - pair" is NEGATIVE at every noise and isotherm-error level with a value (-0.4 to -1.2): with only
+the two true terms offered, their ratio is recovered beyond the point where k stops being identifiable. (c) Informative levels:
+grid 45 of 45, lin5 107 of 123 (87 %), pair 99 of 306 (32 %). lin5 passes the two-thirds rule; "pair" mostly assumes the
+answer, as expected, and is used only to isolate the ratio criterion. (d) The adequacy check is NOT useful: it accepts 55 % of
+the true laws and rejects 98 % of the wrong ones (rule: 80 % both). (e) Passed before the run (1,152 fits).
+Adding one term back to lin5 (Pe ~94) moved its boundary by a median of -0.38 (c*q), -0.29 (q^2) and -0.09 decade (c^2).
+
+**How the fits fail (post hoc, written after the outcome was read; p2_e16_failures.py -> results/p2_e16_failures.json).** On the
+estimation replicates of the 72 slices with noise and with E16's chosen method, the grid's library returned both true terms and
+nothing else with a wrong ratio or sign in 0.4 % of 29,160 fits; 58 % missed a true term and 26 % added terms to both. lin5: 1.9, 23
+and 39 %. The boundaries refitted with another minimiser agree within 0.001 decade (123 boundaries). Against identifiability
+(+-0.25 decade): grid 34 of 34 before; lin5 54 before, 2 with; pair 0 before, 61 after, 5 above the range (with or after).
+**Consequence for the paper.** The draft explained the gap by the collinearity of q and q* and by an isotherm error biasing their
+ratio. That is wrong as an explanation of the gap: the ratio is almost never what fails. What fails is the choice of terms. The
+text and the figure are changed accordingly; the pre-registered verdict (37 of 37) is unchanged. The draft's statement that a 0.5 %
+isotherm error harms discovery more than quadrupling the noise holds for the eight-term library only; with lin5 it is the reverse.
+**Raw rows.** results/e15_rows.tar.xz and results/e16_rows.tar.xz hold one file per cell; unpack them in results/ to rerun the
+summaries.

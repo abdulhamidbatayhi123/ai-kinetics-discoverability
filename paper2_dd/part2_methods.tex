@@ -3,7 +3,7 @@
 \centering
 {\includegraphics{figures/fig_p2_guide.pdf}}
 \caption{\textbf{What column data allow, by Damk\"ohler number.} Bars end at the 50\,\% boundary of discovery of
-the law (blue) and of identifiability of the rate constant (vermilion); the darker end spans the boundary over the
+the law from the eight-term library (blue) and of identifiability of the rate constant (vermilion); the darker end spans the boundary over the
 isotherms and P\'eclet numbers (numbers: conditions with a boundary, of six); dash-dotted, choice among three candidate
 laws (post hoc). Below: published packed beds and the closest prior study\cite{santana2023} (filled: its Langmuir
 readout fails; open: its symbolic Sips readout succeeds). Top band: the three regimes of Section~\ref{sec:allow}.}
@@ -349,15 +349,26 @@ the grid and raised the number of slices with a verdict from 30 to 37; no correc
 first run, before the last correction and as corrected are public (Fig.~S1 and Note~S2 of the ESI).
 
 \subsection{Analyses added after the verdicts}
-Every further analysis was declared in writing before it ran, and none enters a confirmatory test. Twelve were
+Every further analysis was declared in writing before it ran, and none enters a confirmatory test. Fourteen were
 declared after the verdicts, prompted by AI-assisted reviews of the draft, and are labelled post hoc wherever they
 are used. Those reported in the main text are: success rules matched between the two tasks; the conditioning of the
 library against $\Da$; choice among three candidate laws by the same likelihood, in which the LDF law, the quadratic
 driving force and the pseudo-second-order law were each fitted with one rate constant and the best likelihood chosen;
 finer sampling of noise-free data; about 2,000 observation times per run, with the reading fixed in advance; 200
 observations with the noise divided by $\sqrt{10}$, which carry about the same information; parallel symbolic
-enumeration; a shift of the isotherm step; and a second chemical system, a reversible reaction in a stirred tank.
-Their full definitions and the results not shown here are in Note~S1 of the ESI.
+enumeration; a shift of the isotherm step; a second chemical system, a reversible reaction in a stirred tank; and two
+tests of the candidate library.
+
+The library tests repeated the sparse fits on the same O1 observations, with the same solvers, settings, success rule and
+boundary, and changed only the terms offered. The first gave the methods the equilibrium: every candidate term was multiplied by the driving
+force $\qsm - q$, so that any law it could return has zero rate at equilibrium. The second offered five terms,
+$\{1, c, q, T, \qsm\}$, which is the library of eqn~(\ref{eq:library}) without its three products, or only the two true terms, $\{q, \qsm\}$. It splits the gap into
+three parts: the cost of three more candidate terms, the cost of choosing among the five, and the cost of fitting the ratio of
+the true pair. A small library can succeed because it leaves little else to return. Each success at a step-isotherm level was
+therefore called informative only if the same method returned the LDF law in at most 10\,\% of the replicates simulated with
+the other law, L2. In these two tests, a condition in which a library succeeded in at least half of the replicates at every level was counted as having its
+boundary above $\Da = 1{,}000$. A count of how the fits failed was made after the results were read. The full
+definitions and the results not shown here are in Notes~S1 and~S5 of the ESI.
 
 \subsection{Computation}
 The grid ran on a single computer without a graphics processor, one job at a time, from 12 October to 1 November
@@ -366,17 +377,9 @@ and a random sample of rows recomputed locally agreed to a relative $10^{-6}$. P
 repository, and the manuscript build checks every number in the text against the results files.
 
 \subsection{Use of generative AI tools}
-The first author used a generative AI assistant from Anthropic as a tool: Claude, through the Claude Code and Claude
-desktop applications, from September to December 2026, most recently the Claude Opus 5.6 model. It was used to help
-search the literature and check bibliographic records, to help write, run and check the code of the analysis and the
-figures, to help draft, edit and check the text, and to give critical reviews of drafts and code. The prompts were
-task instructions written by the first author in plain language, with the files of the repository as context. The prompts
-are not archived verbatim; typical ones, paraphrased, were to implement a step of the frozen design in code with
-tests, to review a draft of the manuscript or the code as an independent critical referee, and to check every entry of
-the reference list against its bibliographic record. The first author read every review and decided which
-points to act on, including every analysis declared after the verdicts; one review pointed to the error in the exact
-update of the O1 likelihood, which the first author checked and corrected. The solver, metrics, identifiability and analysis code are covered by unit and known-answer tests, and
-the manuscript build checks every number in the text against the results files; the code, the tests and the build are
-in the public repository. No generative image model was used: every figure was drawn by the plotting scripts in the
-repository. The AI tools were aids only: the first author designed the study, made every decision, approves all text and takes
-full responsibility for it.
+Claude (Anthropic; Claude Code and Claude desktop applications, September to December 2026, most recently the Claude Opus 5.6
+model) was used as a tool: to help write and check code, search the literature and check references, and draft, edit and
+review the text. The prompts were plain-language task instructions with the repository files as context, for example to
+implement a step of the frozen design with tests, to review a draft as a critical referee, or to check the reference list against bibliographic records.
+No generative image model was used. The first author designed the study, made every decision and takes full
+responsibility for the work.

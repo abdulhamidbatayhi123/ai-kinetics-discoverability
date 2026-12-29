@@ -1,0 +1,135 @@
+{
+ "_what": "How discovery fails with each library, and an independent recomputation of E16's boundaries (post hoc, descriptive;",
+ "tally": {
+  "full": {
+   "all": {
+    "n": 29160,
+    "percent": {
+     "ok": 15.425240054869684,
+     "misses": 57.750342935528124,
+     "adds": 26.412894375857338,
+     "only the pair": 0.411522633744856
+    }
+   },
+   "exact isotherm": {
+    "n": 7290,
+    "percent": {
+     "ok": 29.45130315500686,
+     "misses": 52.167352537722905,
+     "adds": 18.079561042524006,
+     "only the pair": 0.3017832647462277
+    }
+   },
+   "isotherm error": {
+    "n": 21870,
+    "percent": {
+     "ok": 10.749885688157294,
+     "misses": 59.61133973479652,
+     "adds": 29.190672153635116,
+     "only the pair": 0.4481024234110654
+    }
+   }
+  },
+  "lin5": {
+   "all": {
+    "n": 29160,
+    "percent": {
+     "misses": 23.353909465020575,
+     "ok": 35.79218106995885,
+     "adds": 38.97462277091907,
+     "only the pair": 1.879286694101509
+    }
+   },
+   "exact isotherm": {
+    "n": 7290,
+    "percent": {
+     "misses": 27.352537722908092,
+     "ok": 45.56927297668038,
+     "adds": 26.44718792866941,
+     "only the pair": 0.6310013717421125
+    }
+   },
+   "isotherm error": {
+    "n": 21870,
+    "percent": {
+     "adds": 43.150434385002285,
+     "misses": 22.02103337905807,
+     "ok": 32.533150434385,
+     "only the pair": 2.295381801554641
+    }
+   }
+  },
+  "pair": {
+   "all": {
+    "n": 29160,
+    "percent": {
+     "ok": 87.2153635116598,
+     "only the pair": 11.951303155006858,
+     "misses": 0.8333333333333334
+    }
+   },
+   "exact isotherm": {
+    "n": 7290,
+    "percent": {
+     "ok": 94.86968449931413,
+     "only the pair": 5.061728395061729,
+     "misses": 0.06858710562414266
+    }
+   },
+   "isotherm error": {
+    "n": 21870,
+    "percent": {
+     "ok": 84.6639231824417,
+     "misses": 1.0882487425697303,
+     "only the pair": 14.247828074988568
+    }
+   }
+  }
+ },
+ "against_identifiability": {
+  "full": {
+   "before": 34,
+   "no boundary": 38
+  },
+  "lin5": {
+   "with": 2,
+   "before": 54,
+   "no boundary": 16
+  },
+  "pair": {
+   "after": 61,
+   "no boundary": 6,
+   "with or after": 5
+  }
+ },
+ "gap_decades": {
+  "full": {
+   "n": 34,
+   "min_med_max": [
+    -3.7198910924633246,
+    -2.346189528420095,
+    -1.6047305823908282
+   ]
+  },
+  "lin5": {
+   "n": 56,
+   "min_med_max": [
+    -3.088224663892253,
+    -1.8623036526077597,
+    0.06434142389397392
+   ]
+  },
+  "pair": {
+   "n": 33,
+   "min_med_max": [
+    0.2615052064911483,
+    0.6958904569331503,
+    1.3605621678816529
+   ]
+  }
+ },
+ "independent_refit": {
+  "n": 123,
+  "max_abs_diff_decade": 0.0005933853920137011
+ }
+}

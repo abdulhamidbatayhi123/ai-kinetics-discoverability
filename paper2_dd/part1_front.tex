@@ -66,24 +66,24 @@ Sciences, Biruni University, 34214 Istanbul, T\"urkiye.}
 \footnotetext{\hspace*{-1.8em}\textdagger\,Electronic supplementary information (ESI) available: published columns on
 the Damk\"ohler-number map (Table S1), every condition of the main test and further results (Figs.~S1--S9), and
 technical notes on the added analyses, the corrections made during the study, the method settings and the
-methods detail (Notes S1--S4). See DOI: [assigned by the publisher].}
+methods detail, and the library tests (Notes S1--S5). See DOI: [assigned by the publisher].}
 \endgroup
 \noindent\rule{\linewidth}{0.4pt}
 
 \begin{abstract}
-Machine-learning methods for equation discovery are increasingly used to propose kinetic laws directly from data.
-Recovering a law can be expected to need more information than fitting its coefficient; how much more, and what sets the
-difference, is rarely measured. Here, the two tasks were compared in a pre-registered computational benchmark
-with a known answer: simulated adsorption columns governed by the linear-driving-force law, observed with noise and
-with error in the separately measured isotherm. Sparse regression, symbolic regression and a neural-network pipeline
-were asked to recover the law, and a standard statistical test (profile likelihood) asked whether its rate constant could be
+Machine-learning methods for equation discovery are increasingly used to propose kinetic laws from data.
+Recovering a law should need more information than fitting its coefficient; how much more, and why, is rarely measured. Here, the two tasks were compared in a pre-registered computational benchmark
+with a known answer: simulated adsorption columns obeying the linear-driving-force law, observed with noise and
+an imperfect isotherm. Sparse regression, symbolic regression and a neural-network pipeline
+were asked to recover the law, and profile likelihood asked whether its rate constant could be
 estimated within a factor of two from the same data. Both limits could be located in 37 of 96 conditions. In all 37,
-discovery failed first, by 1.6 to 3.7 decades of the Damk\"ohler number, and still by 0.9 to 2.9 decades when the rate
-constant had to be known within 10\,\%. The isotherm was the critical input: an error of 0.5\,\% in it harmed discovery
-more than quadrupling the noise did, because it biases the coefficient ratio that discovery must recover, while a
-one-parameter fit absorbs it. Near equilibrium the two terms of the law also become almost collinear. The fitted rate
-constant was precise rather than exact: its 95\,\% intervals contained the true value in only about 10\,\% of the fits.
-A well-determined rate constant is therefore not evidence that the data could have revealed the law.
+discovery failed first, by 1.6 to 3.7 decades of the Damk\"ohler number. Later tests traced the gap to the
+choice of terms. Failed fits had almost always missed or added a term; the right terms with a wrong
+ratio made up 0.4\,\% of the fits. Offered only the two true terms, the same sparse methods recovered the law beyond the limit of
+identifiability. Cutting the library from eight candidate terms to five moved the discovery limit up in every
+comparable condition, by a median of 0.64 decade, and narrowed the gap to about half a decade when noise and isotherm error
+were both at most 0.5\,\%, but not at higher noise. A well-determined rate constant is therefore not evidence that the data could have revealed the
+law, and a discovered law should be reported with its library.
 \end{abstract}
 \noindent\rule{\linewidth}{0.4pt}\par
 \linenumbers
@@ -146,7 +146,9 @@ approaches equilibrium, as a breakthrough run does, the loading closely tracks i
 terms become nearly collinear (they rise and fall together).\cite{stanhope2014,gallo2026,delgado2025} Noise produces sharp transitions in what can be
 recovered,\cite{klishin2024,fajardo2023} some classes of dynamics cannot be discovered at all,\cite{shumaylov2025} a
 solution need not determine its differential equation uniquely,\cite{scholl2026} and data taken near stationarity
-leave parts of a discovered reaction network undetermined.\cite{deluca2027} Maps of success against sampling and
+leave parts of a discovered reaction network undetermined.\cite{deluca2027} The library is itself a choice: physical constraints can be
+imposed on the regression,\cite{loiseau2018} domain knowledge can guide the search for kinetic models,\cite{prabhu2025} and candidate terms
+can be derived from microkinetic simulations instead of being listed by hand.\cite{kouyate2026} Maps of success against sampling and
 noise exist for benchmark systems and biological data.\cite{egan2024,nardini2020} Discovery has been tied to
 identifiability by keeping only identifiable models,\cite{massonis2023} and identifiability has been extended from
 parameters to unknown functions.\cite{loman2026}
@@ -182,4 +184,5 @@ from the same observations. Throughout, \emph{identifiable} means that the 95\,\
 two of the true value; it is a statement about precision and does not require the interval to contain that value. The
 contribution is a measured map, by Damk\"ohler number and noise level, of where
 column data allow discovering a rate law, choosing it among a few candidates and identifying its rate constant
-(Fig.~1), together with the mechanism that separates the three.
+(Fig.~1), together with a test of what separates discovery from identification: the terms offered, the terms chosen, or the
+coefficients fitted to them.

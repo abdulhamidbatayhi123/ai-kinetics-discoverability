@@ -12,21 +12,23 @@ the interval must lie within 10\,\% of the true value.
 \item A well-determined rate constant shows that the data constrain the coefficient of the assumed law; it does not
 show that the data could have revealed the law. At coarse sampling even a better fit by another law, such as the
 pseudo-second-order law, need not be evidence against the true one.
-\item The gap has two sources: near equilibrium the two terms of the law become almost collinear, and an error in the
-separately measured isotherm biases the coefficient ratio that discovery must recover, while a one-parameter fit
-absorbs it into the rate constant.
-\item A 0.5\,\% isotherm error harmed discovery more than quadrupling the noise did, and a 1\,\% shift of the step
-kept discovery at or below 31\,\% at every rate: the accuracy of the isotherm limits whether a rate law can be
-discovered.
-\item Weak-form exact best-subset selection was the most reliable discovery method.
+\item For the sparse methods, the gap comes from choosing the terms, not from fitting them. Failed fits missed a true term or added a false one; with only
+the two true terms offered, the law was recovered beyond the point where its rate constant stopped being identifiable (post hoc).
+\item The candidate library sets a large part of the gap. Five terms instead of eight raised the discovery boundary in all 34 comparable conditions (median 0.64
+decade) and narrowed the gap to a median of about half a decade at 0.5\,\% noise with the isotherm known within 0.5\,\%, but left about 1.6 decades or more at higher noise. A discovered
+law should be reported with its library, and with a check that the library could also have returned a different law.
+\item The isotherm must be accurate. With eight terms a 0.5\,\% error harmed discovery more than quadrupling the noise did; with
+five terms a 2\,\% error still cost one to three decades at 0.5\,\% noise. A 1\,\% shift of the step kept discovery from the eight-term library at or below
+31\,\% at every rate.
+\item Weak-form exact best-subset selection was the most reliable discovery method with the eight-term library.
 \item At 200 observations per run and $\Pe \approx 94$, choosing among a few candidate laws by likelihood extended
 the useful range to $\Da \approx 10$; beyond about 10 to 30 the law had to be assumed.
 \item At 200 observations per run the published physisorbent packed beds examined operate beyond every discovery
-boundary found; with 2,000 observations and 0.5\,\% noise, discovery reached the lower end of their range. Reports of
+boundary found with the eight-term library; 2,000 observations, or five terms with an accurate isotherm, reached the lower end of their range at 0.5\,\% noise. Reports of
 equation discovery should therefore state where a law is discoverable beside where its coefficients are
 identifiable.
 \end{itemize}
-The boundaries hold for one verified column model, two isotherms and the error models used; real columns add
+The boundaries hold for one verified column model, two isotherms, the error models and the libraries used; real columns add
 errors in geometry, dispersion and heat transfer, and interior probes of uptake are a best case, so real discovery
 boundaries are expected to lie lower. Whether the same asymmetry holds for other rates that relax towards a separately
 measured equilibrium, such as dissolution or reversible reactions, remains to be tested with a design whose positive
@@ -45,7 +47,7 @@ The code, the ground-truth manifest, every results file, the run logs, the froze
 amendments, the as-run and corrected verdicts, and the source of this manuscript and its ESI are public at
 \url{https://github.com/abdulhamidbatayhi123/ai-kinetics-discoverability} (MIT licence) and archived on Zenodo at
 \url{https://doi.org/10.5281/zenodo.23325994};\cite{zenodo_p2} the version used for this article is release
-v1.3.0-dd of that archive (\url{https://doi.org/10.5281/zenodo.25667259}). The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
+v1.4.0-dd of that archive (\url{https://doi.org/10.5281/zenodo.25667259}). The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
 and the README gives a reviewer path that rebuilds every verdict and every figure except Figs.~3 and~4 from the
 shipped results without solving any column (those two need the fields, regenerated in about half an hour). The column
 solver is imported unchanged from the companion study's archive,
@@ -54,11 +56,9 @@ named in the source comments of the manuscript source. References cited only in 
 reference list.
 
 \section*{Acknowledgements}
-This work received no specific funding. During the preparation of this work the first author used Claude
-(Anthropic; through the Claude Code and Claude desktop applications, most recently the Claude Opus 5.6 model) as
-a tool, to help search the literature, check bibliographic records, write and check code, and draft and edit the
-manuscript and the ESI, as described in Methods. The first author designed the study, made every decision and approves
-all text; both authors take full responsibility for the content of this publication.
+This work received no specific funding. Claude (Anthropic; Claude Code and Claude desktop applications, most recently
+the Claude Opus 5.6 model) was used as a tool to help write code, search the literature and draft and edit the text, as described in Methods. The first
+author designed the study and made every decision; both authors take full responsibility for the content of this publication.
 
 \begingroup
 \setstretch{1.0}\small

@@ -17368,6 +17368,671 @@
 "type": "journal-article",
 "volume": "890"
 },
+"10.1017/jfm.2017.823": {
+"DOI": "10.1017/jfm.2017.823",
+"ISSN": [
+"0022-1120",
+"1469-7645"
+],
+"URL": "https://doi.org/10.1017/jfm.2017.823",
+"abstract": "<jats:p>The sparse identification of nonlinear dynamics (SINDy) is a recently proposed data-driven modelling framework that uses sparse regression techniques to identify nonlinear low-order models. With the goal of low-order models of a fluid flow, we combine this approach with dimensionality reduction techniques (e.g. proper orthogonal decomposition) and extend it to enforce physical constraints in the regression, e.g. energy-preserving quadratic nonlinearities. The resulting models, hereafter referred to as Galerkin regression models, incorporate many beneficial aspects of Galerkin projection, but without the need for a high-fidelity solver to project the Navier\u2013Stokes equations. Instead, the most parsimonious nonlinear model is determined that is consistent with observed measurement data and satisfies necessary constraints. Galerkin regression models also readily generalize to include higher-order nonlinear terms that model the effect of truncated modes. The effectiveness of such an approach is demonstrated on two canonical flow configurations: the two-dimensional flow past a circular cylinder and the shear-driven cavity flow. For both cases, the accuracy of the identified models compare favourably against reduced-order models obtained from a standard Galerkin projection procedure. Finally, the entire code base for our constrained sparse Galerkin regression algorithm is freely available online.</jats:p>",
+"alternative-id": [
+"S0022112017008230"
+],
+"assertion": [
+{
+"group": {
+"label": "Copyright and Licensing",
+"name": "copyright_and_licensing"
+},
+"label": "License",
+"name": "license",
+"value": "\u00a9 2018 Cambridge University Press\u00a0"
+}
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0002-7244-8416",
+"affiliation": [],
+"authenticated-orcid": false,
+"family": "Loiseau",
+"given": "Jean-Christophe",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "first"
+},
+{
+"affiliation": [],
+"family": "Brunton",
+"given": "Steven L.",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+}
+],
+"container-title": [
+"Journal of Fluid Mechanics"
+],
+"content-domain": {
+"crossmark-restriction": true,
+"domain": [
+"www.cambridge.org"
+]
+},
+"created": {
+"date-parts": [
+[
+2018,
+1,
+10
+]
+],
+"date-time": "2018-01-10T13:37:02Z",
+"timestamp": 1515591422000
+},
+"deposited": {
+"date-parts": [
+[
+2024,
+6,
+30
+]
+],
+"date-time": "2024-06-30T11:54:26Z",
+"timestamp": 1719748466000
+},
+"indexed": {
+"date-parts": [
+[
+2026,
+12,
+21
+]
+],
+"date-time": "2026-12-21T16:22:40Z",
+"timestamp": 1797870160643,
+"version": "4.11.3"
+},
+"is-referenced-by-count": 332,
+"issn-type": [
+{
+"type": "print",
+"value": "0022-1120"
+},
+{
+"type": "electronic",
+"value": "1469-7645"
+}
+],
+"issued": {
+"date-parts": [
+[
+2018,
+1,
+10
+]
+]
+},
+"language": "en",
+"license": [
+{
+"URL": "https://www.cambridge.org/core/terms",
+"content-version": "unspecified",
+"delay-in-days": 0,
+"start": {
+"date-parts": [
+[
+2018,
+1,
+10
+]
+],
+"date-time": "2018-01-10T00:00:00Z",
+"timestamp": 1515542400000
+}
+}
+],
+"link": [
+{
+"URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022112017008230",
+"content-type": "unspecified",
+"content-version": "vor",
+"intended-application": "similarity-checking"
+}
+],
+"member": "56",
+"original-title": [],
+"page": "42-67",
+"prefix": "10.1017",
+"published": {
+"date-parts": [
+[
+2018,
+1,
+10
+]
+]
+},
+"published-online": {
+"date-parts": [
+[
+2018,
+1,
+10
+]
+]
+},
+"published-print": {
+"date-parts": [
+[
+2018,
+3,
+10
+]
+]
+},
+"publisher": "Cambridge University Press (CUP)",
+"reference": [
+{
+"DOI": "10.1007/s00332-015-9258-5",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r81"
+},
+{
+"DOI": "10.1017/jfm.2013.249",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r4"
+},
+{
+"key": "S0022112017008230_r31",
+"unstructured": "Johnson, S. G. 2014 The NLopt nonlinear-optimization package. http://ab-initio.mit.edu/nlopt."
+},
+{
+"DOI": "10.1017/CBO9780511919701",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r28"
+},
+{
+"DOI": "10.1017/jfm.2014.736",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r63"
+},
+{
+"author": "Cand\u00e8s",
+"first-page": "1433",
+"key": "S0022112017008230_r16",
+"volume-title": "Proceedings of the International Congress of Mathematicians, vol. 3",
+"year": "2006"
+},
+{
+"DOI": "10.1090/qam/910462",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r74"
+},
+{
+"DOI": "10.1088/0951-7715/26/1/201",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r43"
+},
+{
+"DOI": "10.1017/S0022112001007534",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r58"
+},
+{
+"DOI": "10.1017/jfm.2015.97",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r52"
+},
+{
+"DOI": "10.1109/TIT.2006.871582",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r21"
+},
+{
+"DOI": "10.1017/S0022112094001679",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r66"
+},
+{
+"key": "S0022112017008230_r23",
+"unstructured": "Fischer, P. F. , Lottes, J. W. \u00a0& Kerkemeir, S. G. 2008 NEK5000: a fast and scalable high-order solver for computational fluid dynamics. http://nek5000.mcs.anl.gov."
+},
+{
+"DOI": "10.1115/1.4027483",
+"article-title": "Adaptive and model-based control theory applied to convectively unstable flows",
+"author": "Fabbiane",
+"doi-asserted-by": "crossref",
+"journal-title": "Appl. Mech. Rev.",
+"key": "S0022112017008230_r22",
+"volume": "66",
+"year": "2014"
+},
+{
+"DOI": "10.1017/S0022112009992059",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r60"
+},
+{
+"DOI": "10.1002/9781118535561",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r11"
+},
+{
+"DOI": "10.1016/j.jsv.2010.10.030",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r30"
+},
+{
+"DOI": "10.1142/S0218127405012429",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r57"
+},
+{
+"DOI": "10.1146/annurev.fl.25.010193.002543",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r10"
+},
+{
+"DOI": "10.1209/epl/i2006-10168-7",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r8"
+},
+{
+"DOI": "10.1214/aos/1176344136",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r67"
+},
+{
+"DOI": "10.1017/jfm.2013.278",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r6"
+},
+{
+"DOI": "10.5402/2011/164564",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r20"
+},
+{
+"key": "S0022112017008230_r56",
+"unstructured": "Rossiter, J. E. 1964 Wind tunnel experiments on the flow over rectangular cavities at subsonic and transonic speeds. Tech. Rep. Ministry of Aviation; Royal Aircraft Establishment; RAE Farnborough."
+},
+{
+"DOI": "10.1017/S0022112008004394",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r5"
+},
+{
+"DOI": "10.1007/978-3-7091-0758-4",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r54"
+},
+{
+"key": "S0022112017008230_r3",
+"unstructured": "Andersen, M. S. , Dahl, J. \u00a0& Vandenberghe, L. 2013 CVXOPT: a Python package for convex optimization, version 1.1.6."
+},
+{
+"key": "S0022112017008230_r32",
+"unstructured": "Jones, E. , Oliphant, T. , Peterson, P. 2001 SciPy: open source scientific tools for Python. http://www.scipy.org/."
+},
+{
+"DOI": "10.1063/1.2211705",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r2"
+},
+{
+"DOI": "10.1109/TAC.1974.1100705",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r1"
+},
+{
+"DOI": "10.1017/jfm.2015.3",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r17"
+},
+{
+"key": "S0022112017008230_r42",
+"unstructured": "Linscott, R. \u00a0& Wiklund, T. 2014 Parsimonious dynamical systems using the LASSO and the bootstrap. http://uu.diva-portal.org/smash/get/diva2:750443/FULLTEXT01.pdf."
+},
+{
+"DOI": "10.1137/140959602",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r19"
+},
+{
+"DOI": "10.1063/1.869290",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r40"
+},
+{
+"DOI": "10.1016/j.jcp.2016.10.033",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r18"
+},
+{
+"DOI": "10.2514/1.J050471",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r24"
+},
+{
+"DOI": "10.1017/S0022112096002777",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r9"
+},
+{
+"DOI": "10.3182/20060329-3-AU-2901.00128",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r37"
+},
+{
+"DOI": "10.1006/jcph.2002.7146",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r51"
+},
+{
+"DOI": "10.1017/jfm.2016.803",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r38"
+},
+{
+"DOI": "10.1017/jfm.2016.678",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r55"
+},
+{
+"author": "Haken",
+"first-page": "269",
+"key": "S0022112017008230_r27",
+"volume-title": "Springer\u00a0Series\u00a0in\u00a0Synergetics",
+"year": "1983"
+},
+{
+"DOI": "10.1115/1.4031175",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r13"
+},
+{
+"DOI": "10.1115/1.4033345",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r73"
+},
+{
+"DOI": "10.2514/1.J050581",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r86"
+},
+{
+"DOI": "10.1115/1.4001478",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r72"
+},
+{
+"DOI": "10.1098/rspa.2017.0009",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r45"
+},
+{
+"DOI": "10.1017/jfm.2016.615",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r41"
+},
+{
+"DOI": "10.1017/S0022112003006694",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r53"
+},
+{
+"DOI": "10.2514/2.1570",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r80"
+},
+{
+"DOI": "10.1103/PhysRevLett.106.154101",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r78"
+},
+{
+"DOI": "10.1137/1.9781611974508",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r39"
+},
+{
+"DOI": "10.2514/3.20031",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r33"
+},
+{
+"DOI": "10.1073/pnas.1517384113",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r14"
+},
+{
+"DOI": "10.1098/rspa.2016.0446",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r62"
+},
+{
+"DOI": "10.1109/TMBMC.2016.2633265",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r44"
+},
+{
+"DOI": "10.1017/jfm.2012.563",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r82"
+},
+{
+"article-title": "Enstrophy-based proper orthogonal decomposition for reduced-order modeling of flow past a cylinder",
+"author": "Sengupta",
+"journal-title": "Phys. Rev.\u00a0E",
+"key": "S0022112017008230_r70",
+"volume": "91",
+"year": "2015"
+},
+{
+"DOI": "10.1007/978-1-4614-1770-5_13",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r47"
+},
+{
+"DOI": "10.1017/jfm.2016.380",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r68"
+},
+{
+"DOI": "10.1007/978-1-84628-899-9_5",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r36"
+},
+{
+"DOI": "10.3934/jcd.2014.1.391",
+"article-title": "On dynamic mode decomposition: theory and applications",
+"author": "Tu",
+"doi-asserted-by": "crossref",
+"first-page": "391",
+"journal-title": "J. Comput. Dyn.",
+"key": "S0022112017008230_r77",
+"volume": "1",
+"year": "2014"
+},
+{
+"DOI": "10.1017/S0022112010001217",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r64"
+},
+{
+"DOI": "10.1017/S0022112007008907",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r71"
+},
+{
+"DOI": "10.1063/1.868601",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r85"
+},
+{
+"DOI": "10.1063/1.3298960",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r75"
+},
+{
+"article-title": "Sparse identification of nonlinear dynamics with control (SINDYc)",
+"author": "Brunton",
+"first-page": "710",
+"journal-title": "IFAC NOLCOS",
+"key": "S0022112017008230_r15",
+"volume": "49",
+"year": "2016b"
+},
+{
+"DOI": "10.1007/BF00127673",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r84"
+},
+{
+"DOI": "10.1111/j.2517-6161.1996.tb02080.x",
+"article-title": "Regression shrinkage and selection via the lasso",
+"author": "Tibshirani",
+"doi-asserted-by": "crossref",
+"first-page": "267",
+"journal-title": "J. R. Stat. Soc. B",
+"key": "S0022112017008230_r76",
+"volume": "58",
+"year": "1996"
+},
+{
+"DOI": "10.1017/S0022112009991418",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r7"
+},
+{
+"author": "Zhang",
+"first-page": "2460",
+"key": "S0022112017008230_r87",
+"volume-title": "22nd AIAA Computational Fluid Dynamics Conference",
+"year": "2015"
+},
+{
+"DOI": "10.1017/jfm.2017.439",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r48"
+},
+{
+"article-title": "Modeling and nonlinear parameter estimation with Kronecker product representation for coupled oscillators and spatiotemporal systems",
+"author": "Yao",
+"first-page": "78",
+"journal-title": "Phys.\u00a0D",
+"key": "S0022112017008230_r83",
+"volume": "227",
+"year": "2007"
+},
+{
+"DOI": "10.1103/PhysRevLett.113.084501",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r46"
+},
+{
+"author": "Krizhevsky",
+"first-page": "1097",
+"key": "S0022112017008230_r35",
+"volume-title": "Advances in Neural Information Processing Systems 25",
+"year": "2012"
+},
+{
+"DOI": "10.1146/annurev-fluid-011212-140652",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r50"
+},
+{
+"DOI": "10.1073/pnas.0609476104",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r12"
+},
+{
+"DOI": "10.1103/PhysRevFluids.2.094605",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r69"
+},
+{
+"DOI": "10.1017/jfm.2014.355",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r34"
+},
+{
+"DOI": "10.1126/science.1165893",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r65"
+},
+{
+"DOI": "10.1063/1.2840197",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r29"
+},
+{
+"author": "Golub",
+"key": "S0022112017008230_r26",
+"volume": "3",
+"volume-title": "Matrix Computations",
+"year": "2012"
+},
+{
+"DOI": "10.1007/s11071-005-2824-x",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r49"
+},
+{
+"DOI": "10.1063/1.2998448",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r25"
+},
+{
+"DOI": "10.1126/sciadv.1602614",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r61"
+},
+{
+"author": "Wiggins",
+"key": "S0022112017008230_r79",
+"volume-title": "Introduction to Applied Nonlinear Dynamical Systems and Chaos",
+"year": "2003"
+},
+{
+"DOI": "10.1146/annurev-fluid-010816-060042",
+"doi-asserted-by": "publisher",
+"key": "S0022112017008230_r59"
+}
+],
+"reference-count": 87,
+"references-count": 87,
+"relation": {},
+"resource": {
+"primary": {
+"URL": "https://www.cambridge.org/core/product/identifier/S0022112017008230/type/journal_article"
+}
+},
+"score": 1,
+"short-container-title": [
+"J. Fluid Mech."
+],
+"short-title": [],
+"source": "Crossref",
+"subject": [],
+"subtitle": [],
+"title": [
+"Constrained sparse Galerkin regression"
+],
+"type": "journal-article",
+"update-policy": "https://doi.org/10.1017/policypage",
+"volume": "838"
+},
 "10.1021/acs.iecr.4c01392": {
 "DOI": "10.1021/acs.iecr.4c01392",
 "ISSN": [
@@ -17940,6 +18605,579 @@
 ],
 "type": "journal-article",
 "volume": "63"
+},
+"10.1021/acs.iecr.4c02981": {
+"DOI": "10.1021/acs.iecr.4c02981",
+"ISSN": [
+"0888-5885",
+"1520-5045"
+],
+"URL": "https://doi.org/10.1021/acs.iecr.4c02981",
+"alternative-id": [
+"10.1021/acs.iecr.4c02981"
+],
+"author": [
+{
+"affiliation": [
+{
+"name": "Department of Chemical and Biomolecular Engineering",
+"place": [
+"Bethlehem, United States"
+]
+},
+{
+"name": "Lehigh University",
+"place": [
+"Bethlehem, United States"
+]
+}
+],
+"family": "Prabhu",
+"given": "Siddharth",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "first"
+},
+{
+"affiliation": [
+{
+"name": "Department of Chemical and Biomolecular Engineering",
+"place": [
+"Bethlehem, United States"
+]
+},
+{
+"name": "Lehigh University",
+"place": [
+"Bethlehem, United States"
+]
+}
+],
+"family": "Kosir",
+"given": "Nick",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+},
+{
+"affiliation": [
+{
+"name": "Department of Chemical and Biomolecular Engineering",
+"place": [
+"Bethlehem, United States"
+]
+},
+{
+"name": "Lehigh University",
+"place": [
+"Bethlehem, United States"
+]
+}
+],
+"family": "Kothare",
+"given": "Mayuresh V.",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+},
+{
+"ORCID": "https://orcid.org/0000-0002-6777-9421",
+"affiliation": [
+{
+"name": "Department of Chemical and Biomolecular Engineering",
+"place": [
+"Bethlehem, United States"
+]
+},
+{
+"name": "Lehigh University",
+"place": [
+"Bethlehem, United States"
+]
+}
+],
+"authenticated-orcid": true,
+"family": "Rangarajan",
+"given": "Srinivas",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+}
+],
+"container-title": [
+"Industrial &amp; Engineering Chemistry Research"
+],
+"content-domain": {
+"crossmark-restriction": false,
+"domain": []
+},
+"created": {
+"date-parts": [
+[
+2025,
+1,
+27
+]
+],
+"date-time": "2025-01-27T14:57:17Z",
+"timestamp": 1737989837000
+},
+"deposited": {
+"date-parts": [
+[
+2025,
+2,
+5
+]
+],
+"date-time": "2025-02-05T09:15:10Z",
+"timestamp": 1738746910000
+},
+"funder": [
+{
+"DOI": "10.13039/100000146",
+"award": [
+"2045550"
+],
+"award-info": [
+{
+"award-number": [
+"2045550"
+]
+}
+],
+"doi-asserted-by": "publisher",
+"id": [
+{
+"asserted-by": "publisher",
+"id": "10.13039/100000146",
+"id-type": "DOI"
+}
+],
+"name": "Division of Chemical, Bioengineering, Environmental, and Transport Systems"
+}
+],
+"indexed": {
+"date-parts": [
+[
+2026,
+12,
+15
+]
+],
+"date-time": "2026-12-15T17:37:46Z",
+"timestamp": 1797356266802,
+"version": "4.11.3"
+},
+"is-referenced-by-count": 18,
+"issn-type": [
+{
+"type": "print",
+"value": "0888-5885"
+},
+{
+"type": "electronic",
+"value": "1520-5045"
+}
+],
+"issue": "5",
+"issued": {
+"date-parts": [
+[
+2025,
+1,
+27
+]
+]
+},
+"journal-issue": {
+"issue": "5",
+"published-print": {
+"date-parts": [
+[
+2025,
+2,
+5
+]
+]
+}
+},
+"language": "en",
+"license": [
+{
+"URL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"content-version": "vor",
+"delay-in-days": 0,
+"start": {
+"date-parts": [
+[
+2025,
+1,
+27
+]
+],
+"date-time": "2025-01-27T00:00:00Z",
+"timestamp": 1737936000000
+}
+}
+],
+"link": [
+{
+"URL": "https://pubs.acs.org/doi/pdf/10.1021/acs.iecr.4c02981",
+"content-type": "application/pdf",
+"content-version": "vor",
+"intended-application": "unspecified"
+},
+{
+"URL": "https://pubs.acs.org/doi/pdf/10.1021/acs.iecr.4c02981",
+"content-type": "unspecified",
+"content-version": "vor",
+"intended-application": "similarity-checking"
+}
+],
+"member": "316",
+"original-title": [],
+"page": "2601-2615",
+"prefix": "10.1021",
+"published": {
+"date-parts": [
+[
+2025,
+1,
+27
+]
+]
+},
+"published-online": {
+"date-parts": [
+[
+2025,
+1,
+27
+]
+]
+},
+"published-print": {
+"date-parts": [
+[
+2025,
+2,
+5
+]
+]
+},
+"publisher": "American Chemical Society (ACS)",
+"reference": [
+{
+"DOI": "10.1073/pnas.1517384113",
+"doi-asserted-by": "publisher",
+"key": "ref1/cit1"
+},
+{
+"DOI": "10.1021/acs.chemrev.0c00394",
+"doi-asserted-by": "publisher",
+"key": "ref2/cit2"
+},
+{
+"DOI": "10.1021/acs.accounts.0c00340",
+"doi-asserted-by": "publisher",
+"key": "ref3/cit3"
+},
+{
+"DOI": "10.1021/acscatal.9b01234",
+"doi-asserted-by": "publisher",
+"key": "ref4/cit4"
+},
+{
+"DOI": "10.1021/acs.accounts.2c00058",
+"doi-asserted-by": "publisher",
+"key": "ref5/cit5"
+},
+{
+"DOI": "10.1021/acscatal.8b01708",
+"doi-asserted-by": "publisher",
+"key": "ref6/cit6"
+},
+{
+"DOI": "10.1038/s43588-022-00369-z",
+"doi-asserted-by": "publisher",
+"key": "ref7/cit7"
+},
+{
+"DOI": "10.1038/s41929-022-00896-y",
+"doi-asserted-by": "publisher",
+"key": "ref8/cit8"
+},
+{
+"DOI": "10.1038/s41929-023-00911-w",
+"doi-asserted-by": "publisher",
+"key": "ref9/cit9"
+},
+{
+"DOI": "10.1038/ncomms14621",
+"doi-asserted-by": "publisher",
+"key": "ref10/cit10"
+},
+{
+"DOI": "10.1038/s41929-018-0056-y",
+"doi-asserted-by": "publisher",
+"key": "ref11/cit11"
+},
+{
+"DOI": "10.1002/wcms.1540",
+"doi-asserted-by": "publisher",
+"key": "ref12/cit12"
+},
+{
+"DOI": "10.1016/j.coche.2022.100843",
+"doi-asserted-by": "publisher",
+"key": "ref13/cit13"
+},
+{
+"DOI": "10.1016/j.compchemeng.2017.04.012",
+"doi-asserted-by": "publisher",
+"key": "ref14/cit14"
+},
+{
+"DOI": "10.1021/acs.jpca.1c05102",
+"doi-asserted-by": "publisher",
+"key": "ref15/cit15"
+},
+{
+"DOI": "10.1016/j.cattod.2022.04.002",
+"doi-asserted-by": "publisher",
+"key": "ref16/cit16"
+},
+{
+"DOI": "10.1021/acscatal.0c00679",
+"doi-asserted-by": "publisher",
+"key": "ref17/cit17"
+},
+{
+"DOI": "10.1016/j.cej.2021.129610",
+"doi-asserted-by": "publisher",
+"key": "ref18/cit18"
+},
+{
+"DOI": "10.1021/acs.jpcc.7b08089",
+"doi-asserted-by": "publisher",
+"key": "ref19/cit19"
+},
+{
+"DOI": "10.1016/j.cattod.2022.04.002",
+"doi-asserted-by": "publisher",
+"key": "ref20/cit20"
+},
+{
+"DOI": "10.1021/acscatal.9b01234",
+"doi-asserted-by": "publisher",
+"key": "ref21/cit21"
+},
+{
+"DOI": "10.1021/acscatal.8b01708",
+"doi-asserted-by": "publisher",
+"key": "ref22/cit22"
+},
+{
+"DOI": "10.1021/acscatal.9b04186",
+"doi-asserted-by": "publisher",
+"key": "ref23/cit23"
+},
+{
+"DOI": "10.1063/5.0110313",
+"doi-asserted-by": "publisher",
+"key": "ref24/cit24"
+},
+{
+"DOI": "10.1016/j.jcp.2022.111203",
+"doi-asserted-by": "publisher",
+"key": "ref25/cit25"
+},
+{
+"DOI": "10.1016/j.coche.2022.100858",
+"doi-asserted-by": "publisher",
+"key": "ref26/cit26"
+},
+{
+"DOI": "10.1021/acs.jpca.0c09316",
+"doi-asserted-by": "publisher",
+"key": "ref27/cit27"
+},
+{
+"DOI": "10.1126/science.1165893",
+"doi-asserted-by": "publisher",
+"key": "ref28/cit28"
+},
+{
+"DOI": "10.1063/1.5066099",
+"doi-asserted-by": "publisher",
+"key": "ref29/cit29"
+},
+{
+"DOI": "10.1109/TMBMC.2016.2633265",
+"doi-asserted-by": "publisher",
+"key": "ref30/cit30"
+},
+{
+"DOI": "10.1126/sciadv.1602614",
+"doi-asserted-by": "publisher",
+"key": "ref31/cit31"
+},
+{
+"DOI": "10.1137/18M1188227",
+"doi-asserted-by": "publisher",
+"key": "ref32/cit32"
+},
+{
+"DOI": "10.1371/journal.pcbi.1009830",
+"doi-asserted-by": "publisher",
+"key": "ref33/cit33"
+},
+{
+"DOI": "10.1109/CDC49753.2023.10384032",
+"doi-asserted-by": "publisher",
+"key": "ref34/cit34"
+},
+{
+"DOI": "10.1016/j.cma.2023.116096",
+"doi-asserted-by": "publisher",
+"key": "ref35/cit35"
+},
+{
+"DOI": "10.1109/ACCESS.2020.3034077",
+"doi-asserted-by": "publisher",
+"key": "ref36/cit36"
+},
+{
+"DOI": "10.5402/2011/164564",
+"doi-asserted-by": "publisher",
+"key": "ref37/cit37"
+},
+{
+"DOI": "10.1088/2632-2153/ac567a",
+"doi-asserted-by": "publisher",
+"key": "ref38/cit38"
+},
+{
+"DOI": "10.1016/j.cej.2023.142089",
+"doi-asserted-by": "publisher",
+"key": "ref39/cit39"
+},
+{
+"DOI": "10.1038/s41598-022-13644-w",
+"doi-asserted-by": "publisher",
+"key": "ref40/cit40"
+},
+{
+"DOI": "10.1098/rsos.211823",
+"doi-asserted-by": "publisher",
+"key": "ref41/cit41"
+},
+{
+"DOI": "10.1098/rspa.2021.0904",
+"doi-asserted-by": "publisher",
+"key": "ref42/cit42"
+},
+{
+"DOI": "10.1016/j.ymben.2006.04.003",
+"doi-asserted-by": "publisher",
+"key": "ref43/cit43"
+},
+{
+"DOI": "10.1103/PhysRevE.96.023302",
+"doi-asserted-by": "publisher",
+"key": "ref44/cit44"
+},
+{
+"DOI": "10.1016/j.ifacol.2018.09.044",
+"doi-asserted-by": "publisher",
+"key": "ref45/cit45"
+},
+{
+"key": "ref46/cit46",
+"unstructured": "Calver, J. Parameter Estimation for Systems of Ordinary Differential Equations. Ph.D. thesis, University of Toronto, 2019."
+},
+{
+"author": "de Boor C.",
+"key": "ref47/cit47",
+"volume-title": "A Practical Guide to Splines",
+"year": "2001"
+},
+{
+"key": "ref48/cit48",
+"unstructured": "W\u00e4chter, A.; Biegler, L.; Lang, Y.d.; Raghunathan, A. IPOPT: An interior point algorithm for large-scale nonlinear optimization, 2002. https://github.com/coin-or/Ipopt."
+},
+{
+"DOI": "10.1007/s12532-018-0139-4",
+"doi-asserted-by": "publisher",
+"key": "ref49/cit49"
+},
+{
+"DOI": "10.1016/j.compchemeng.2016.09.011",
+"doi-asserted-by": "publisher",
+"key": "ref50/cit50"
+},
+{
+"DOI": "10.1002/aic.690471016",
+"doi-asserted-by": "publisher",
+"key": "ref51/cit51"
+},
+{
+"DOI": "10.1038/s41467-023-36657-z",
+"doi-asserted-by": "publisher",
+"key": "ref52/cit52"
+},
+{
+"DOI": "10.1016/j.compchemeng.2012.06.008",
+"doi-asserted-by": "publisher",
+"key": "ref53/cit53"
+}
+],
+"reference-count": 53,
+"references-count": 53,
+"relation": {
+"has-part": [
+{
+"asserted-by": "subject",
+"id": "https://doi.org/10.1021/acs.iecr.4c02981.s001",
+"id-type": "doi"
+}
+]
+},
+"resource": {
+"primary": {
+"URL": "https://pubs.acs.org/doi/10.1021/acs.iecr.4c02981"
+}
+},
+"score": 1,
+"short-container-title": [
+"Ind. Eng. Chem. Res."
+],
+"short-title": [],
+"source": "Crossref",
+"subject": [],
+"subtitle": [],
+"title": [
+"Derivative-Free Domain-Informed Data-Driven Discovery of Sparse Kinetic Models"
+],
+"type": "journal-article",
+"volume": "64"
 },
 "10.1021/acs.iecr.5c00734": {
 "DOI": "10.1021/acs.iecr.5c00734",
@@ -29733,6 +30971,940 @@
 "type": "journal-article",
 "update-policy": "https://doi.org/10.1063/aip-crossmark-policy-page",
 "volume": "150"
+},
+"10.1063/5.0355371": {
+"DOI": "10.1063/5.0355371",
+"ISSN": [
+"0021-9606",
+"1089-7690"
+],
+"URL": "https://doi.org/10.1063/5.0355371",
+"abstract": "<jats:p>A profound methodological divide separates top-down macroscopic rate law identification from bottom-up, first-principles microkinetic modeling. While top-down macroscopic models often oversimplify underlying chemistry and fail to capture localized kinetic variations, bottom-up microkinetic simulations provide an exceptionally detailed look at elementary reaction pathways. However, these complex microscopic networks are frequently bottlenecked by uncertainties in both their kinetic parameters and topologies and remain too computationally demanding for full-scale reactor engineering. To bridge this gap, we present a methodology that leverages first-principles simulations for automated library generation, circumventing the bottleneck of scarce experimental data. Central to this pipeline is the novel Linearized Ensemble Motif Operator Network framework, which extracts the underlying effective kinetic information by filtering key kinetic motifs from symbolic expressions, effectively distilling intricate microkinetic networks down to simple, chemically interpretable macroscopic rate laws. This pre-compiled motif library is integrated into a sparse model identification architecture with derivative ensembles (SMIDE). To robustly handle experimental noise, SMIDE generates an ensemble of splines from heteroscedastic noise realizations to capture derivative uncertainty. Through multi-objective optimization, the framework maps out a comprehensive Pareto front of candidate models. This approach transforms rate law discovery from a simple curve-fitting exercise into a rigorous statistical analysis of the kinetic mechanisms supported by the physical system, eliminating the need for manually predefined structural libraries.</jats:p>",
+"article-number": "194118",
+"author": [
+{
+"ORCID": "https://orcid.org/0009-0008-8008-5193",
+"affiliation": [
+{
+"name": "Fritz Haber Institute of the Max\u00a0Planck Society 1 , Berlin,",
+"place": [
+"Germany"
+]
+}
+],
+"authenticated-orcid": false,
+"family": "Kouyate",
+"given": "Maryke",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "first"
+},
+{
+"ORCID": "https://orcid.org/0000-0002-4601-2467",
+"affiliation": [
+{
+"name": "School of Engineering, Brown University 2 , Providence, Rhode Island 02912,",
+"place": [
+"USA"
+]
+}
+],
+"authenticated-orcid": false,
+"family": "Badger",
+"given": "Kirk",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+},
+{
+"ORCID": "https://orcid.org/0000-0003-0681-0074",
+"affiliation": [
+{
+"name": "Fritz Haber Institute of the Max\u00a0Planck Society 1 , Berlin,",
+"place": [
+"Germany"
+]
+}
+],
+"authenticated-orcid": false,
+"family": "Ducci",
+"given": "Gianmarco",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+},
+{
+"ORCID": "https://orcid.org/0000-0002-2212-0172",
+"affiliation": [
+{
+"name": "School of Engineering, Brown University 2 , Providence, Rhode Island 02912,",
+"place": [
+"USA"
+]
+}
+],
+"authenticated-orcid": false,
+"family": "Goldsmith",
+"given": "C. Franklin",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+},
+{
+"ORCID": "https://orcid.org/0000-0001-8473-8659",
+"affiliation": [
+{
+"name": "Fritz Haber Institute of the Max\u00a0Planck Society 1 , Berlin,",
+"place": [
+"Germany"
+]
+}
+],
+"authenticated-orcid": false,
+"family": "Reuter",
+"given": "Karsten",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+},
+{
+"ORCID": "https://orcid.org/0000-0002-7227-8672",
+"affiliation": [
+{
+"name": "Fritz Haber Institute of the Max\u00a0Planck Society 1 , Berlin,",
+"place": [
+"Germany"
+]
+}
+],
+"authenticated-orcid": false,
+"family": "Scheurer",
+"given": "Christoph",
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+],
+"sequence": "additional"
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"content-domain": {
+"crossmark-restriction": true,
+"domain": [
+"pubs.aip.org"
+]
+},
+"created": {
+"date-parts": [
+[
+2026,
+11,
+20
+]
+],
+"date-time": "2026-11-20T12:52:45Z",
+"timestamp": 1795179165000
+},
+"deposited": {
+"date-parts": [
+[
+2026,
+11,
+20
+]
+],
+"date-time": "2026-11-20T12:52:50Z",
+"timestamp": 1795179170000
+},
+"funder": [
+{
+"DOI": "10.13039/501100001659",
+"award": [
+"EXC 2089/1 - 390776260"
+],
+"award-info": [
+{
+"award-number": [
+"EXC 2089/1 - 390776260"
+]
+}
+],
+"doi-asserted-by": "publisher",
+"id": [
+{
+"asserted-by": "publisher",
+"id": "10.13039/501100001659",
+"id-type": "DOI"
+}
+],
+"name": "Deutsche Forschungsgemeinschaft"
+},
+{
+"DOI": "10.13039/501100002347",
+"award": [
+"03XP0612E"
+],
+"award-info": [
+{
+"award-number": [
+"03XP0612E"
+]
+}
+],
+"doi-asserted-by": "publisher",
+"id": [
+{
+"asserted-by": "publisher",
+"id": "10.13039/501100002347",
+"id-type": "DOI"
+}
+],
+"name": "Bundesministerium f\u00fcr Forschung, Technologie und Raumfahrt"
+},
+{
+"DOI": "10.13039/501100001655",
+"doi-asserted-by": "publisher",
+"id": [
+{
+"asserted-by": "publisher",
+"id": "10.13039/501100001655",
+"id-type": "DOI"
+}
+],
+"name": "Deutscher Akademischer Austauschdienst"
+},
+{
+"award": [
+"0000232253"
+],
+"award-info": [
+{
+"award-number": [
+"0000232253"
+]
+}
+],
+"id": [
+{
+"asserted-by": "crossref",
+"id": "https://ror.org/05mg91w61",
+"id-type": "ROR"
+}
+],
+"name": "U.S. Department of Energy, Office of Basic Energy Science"
+}
+],
+"indexed": {
+"date-parts": [
+[
+2026,
+11,
+20
+]
+],
+"date-time": "2026-11-20T13:22:48Z",
+"timestamp": 1795180968866,
+"version": "4.10.3"
+},
+"is-referenced-by-count": 0,
+"issn-type": [
+{
+"type": "print",
+"value": "0021-9606"
+},
+{
+"type": "electronic",
+"value": "1089-7690"
+}
+],
+"issue": "19",
+"issued": {
+"date-parts": [
+[
+2026,
+11,
+20
+]
+]
+},
+"journal-issue": {
+"issue": "19",
+"published-print": {
+"date-parts": [
+[
+2026,
+11,
+21
+]
+]
+}
+},
+"language": "en",
+"license": [
+{
+"URL": "https://creativecommons.org/licenses/by/4.0/",
+"content-version": "vor",
+"delay-in-days": 0,
+"start": {
+"date-parts": [
+[
+2026,
+11,
+20
+]
+],
+"date-time": "2026-11-20T00:00:00Z",
+"timestamp": 1795132800000
+}
+}
+],
+"link": [
+{
+"URL": "https://pubs.aip.org/aip/jcp/article-pdf/doi/10.1063/5.0355371/21207562/194118_1_5.0355371.pdf",
+"content-type": "application/pdf",
+"content-version": "vor",
+"intended-application": "syndication"
+},
+{
+"URL": "https://pubs.aip.org/aip/jcp/article-pdf/doi/10.1063/5.0355371/21207562/194118_1_5.0355371.pdf",
+"content-type": "unspecified",
+"content-version": "vor",
+"intended-application": "similarity-checking"
+}
+],
+"member": "317",
+"original-title": [],
+"prefix": "10.1063",
+"published": {
+"date-parts": [
+[
+2026,
+11,
+20
+]
+]
+},
+"published-online": {
+"date-parts": [
+[
+2026,
+11,
+20
+]
+]
+},
+"published-other": {
+"date-parts": [
+[
+2026,
+11,
+21
+]
+]
+},
+"published-print": {
+"date-parts": [
+[
+2026,
+11,
+21
+]
+]
+},
+"publisher": "AIP Publishing",
+"reference": [
+{
+"key": "2026112007524009800_c1",
+"volume-title": "The Microkinetics of Heterogeneous Catalysis",
+"year": "1993"
+},
+{
+"DOI": "10.1007/978-1-4020-5295-8",
+"article-title": "Introduction to the kinetic Monte Carlo method",
+"author": "Sickafus",
+"doi-asserted-by": "crossref",
+"first-page": "1",
+"key": "2026112007524009800_c2",
+"volume-title": "Radiation Effects in Solids",
+"year": "2007"
+},
+{
+"article-title": "Ab initio atomistic thermodynamics for surfaces: A primer",
+"first-page": "2-1",
+"key": "2026112007524009800_c3",
+"volume-title": "Experiment, Modeling and Simulation of Gas-Surface Interactions for Reactive Flows in Hypersonic Flights, Educational Notes RTO-EN-AVT-142",
+"year": "2007"
+},
+{
+"DOI": "10.1021/cs3005709",
+"article-title": "Unraveling the complexity of catalytic reactions via kinetic Monte Carlo simulation: Current status and frontiers",
+"doi-asserted-by": "publisher",
+"first-page": "2648",
+"journal-title": "ACS Catal.",
+"key": "2026112007524009800_c4",
+"volume": "2",
+"year": "2012"
+},
+{
+"DOI": "10.1039/c2cy20261a",
+"article-title": "First-principles kinetic modeling in heterogeneous catalysis: An industrial perspective on best-practice, gaps and needs",
+"doi-asserted-by": "publisher",
+"first-page": "2010",
+"journal-title": "Catal. Sci. Technol.",
+"key": "2026112007524009800_c5",
+"volume": "2",
+"year": "2012"
+},
+{
+"DOI": "10.1021/cr500453t",
+"article-title": "Kinetic Monte Carlo simulation of statistical mechanical models and coarse-grained mesoscale descriptions of catalytic reaction\u2013diffusion processes: 1D nanoporous and 2D surface systems",
+"doi-asserted-by": "publisher",
+"first-page": "5979",
+"journal-title": "Chem. Rev.",
+"key": "2026112007524009800_c6",
+"volume": "115",
+"year": "2015"
+},
+{
+"DOI": "10.1007/s10562-015-1684-3",
+"article-title": "Ab initio thermodynamics and first-principles microkinetics for surface catalysis",
+"doi-asserted-by": "publisher",
+"first-page": "541",
+"journal-title": "Catal. Lett.",
+"key": "2026112007524009800_c7",
+"volume": "146",
+"year": "2016"
+},
+{
+"DOI": "10.1021/acs.jpcc.7b02133",
+"article-title": "Automatic generation of microkinetic mechanisms for heterogeneous catalysis",
+"doi-asserted-by": "publisher",
+"first-page": "9970",
+"journal-title": "J.\u00a0Phys. Chem. C",
+"key": "2026112007524009800_c8",
+"volume": "121",
+"year": "2017"
+},
+{
+"DOI": "10.1016/j.cpc.2016.02.013",
+"article-title": "Reaction mechanism generator: Automatic construction of chemical kinetic mechanisms",
+"doi-asserted-by": "publisher",
+"first-page": "212",
+"journal-title": "Comput. Phys. Commun.",
+"key": "2026112007524009800_c9",
+"volume": "203",
+"year": "2016"
+},
+{
+"DOI": "10.1038/s41929-019-0298-3",
+"article-title": "First-principles-based multiscale modelling of heterogeneous catalysis",
+"doi-asserted-by": "publisher",
+"first-page": "659",
+"journal-title": "Nat. Catal.",
+"key": "2026112007524009800_c10",
+"volume": "2",
+"year": "2019"
+},
+{
+"DOI": "10.1038/nchem.2454",
+"article-title": "Effects of correlated parameters and uncertainty in electronic-structure-based chemical kinetic modelling",
+"doi-asserted-by": "publisher",
+"first-page": "331",
+"journal-title": "Nat. Chem.",
+"key": "2026112007524009800_c11",
+"volume": "8",
+"year": "2016"
+},
+{
+"DOI": "10.1002/cctc.202200570",
+"article-title": "Microkinetic modeling of the transient CO2 methanation with DFT-based uncertainties in a Berty reactor",
+"doi-asserted-by": "publisher",
+"first-page": "e202200570",
+"journal-title": "ChemCatChem",
+"key": "2026112007524009800_c12",
+"volume": "14",
+"year": "2022"
+},
+{
+"DOI": "10.1021/acs.jpcc.4c02020",
+"article-title": "Microkinetic model fitted with a genetic algorithm to experimental XPS coverages at high pressure\u2013CO hydrogenation on Rh(111)",
+"doi-asserted-by": "publisher",
+"first-page": "11598",
+"journal-title": "J.\u00a0Phys. Chem. C",
+"key": "2026112007524009800_c13",
+"volume": "128",
+"year": "2024"
+},
+{
+"DOI": "10.1002/aic.14401",
+"article-title": "Formic acid decomposition on au catalysts: DFT, microkinetic modeling, and reaction kinetics experiments",
+"doi-asserted-by": "publisher",
+"first-page": "1303",
+"journal-title": "AIChE J.",
+"key": "2026112007524009800_c14",
+"volume": "60",
+"year": "2014"
+},
+{
+"DOI": "10.1002/anie.202306514",
+"article-title": "Automated generation of microkinetics for heterogeneously catalyzed reactions considering correlated uncertainties",
+"doi-asserted-by": "publisher",
+"first-page": "e202306514",
+"journal-title": "Angew. Chem., Int. Ed.",
+"key": "2026112007524009800_c15",
+"volume": "62",
+"year": "2023"
+},
+{
+"DOI": "10.26434/chemrxiv.15005579/v1",
+"doi-asserted-by": "crossref",
+"key": "2026112007524009800_c16",
+"unstructured": "K.\n            Badger\n          , B.Kreitz, P.Lott, C.Xu, R. H.West, C. F.Goldsmith, and C. F.Goldsmith, \u201cDetailed microkinetics for NOx-containing exhaust gas conversion through automated mechanism generation within correlated uncertainty on Pt(111),\u201d ChemRxiv:10.26434/chemrxiv.15005579/v1 (2026)."
+},
+{
+"DOI": "10.1021/acscatal.3c04298",
+"article-title": "XPK: Toward accurate and efficient microkinetic modeling in heterogeneous catalysis",
+"doi-asserted-by": "publisher",
+"first-page": "15219",
+"journal-title": "ACS Catal.",
+"key": "2026112007524009800_c17",
+"volume": "13",
+"year": "2023"
+},
+{
+"DOI": "10.1021/acscatal.6c01630",
+"article-title": "First-principles modeling in heterogenous catalysis: Where are we?",
+"doi-asserted-by": "publisher",
+"first-page": "9618",
+"journal-title": "ACS Catal.",
+"key": "2026112007524009800_c18",
+"volume": "16",
+"year": "2026"
+},
+{
+"key": "2026112007524009800_c19",
+"volume-title": "Chemical Reactor Analysis and Design",
+"year": "1990"
+},
+{
+"key": "2026112007524009800_c20",
+"volume-title": "Elements of Chemical Reaction Engineering",
+"year": "1999"
+},
+{
+"DOI": "10.1016/j.compchemeng.2013.08.008",
+"article-title": "Hybrid semi-parametric modeling in process systems engineering: Past, present and future",
+"doi-asserted-by": "publisher",
+"first-page": "86",
+"journal-title": "Comput. Chem. Eng.",
+"key": "2026112007524009800_c21",
+"volume": "60",
+"year": "2014"
+},
+{
+"DOI": "10.1021/acs.iecr.2c01036",
+"article-title": "Review of machine learning for hydrodynamics, transport, and reactions in multiphase flows and reactors",
+"doi-asserted-by": "publisher",
+"first-page": "9901",
+"journal-title": "Ind. Eng. Chem. Res.",
+"key": "2026112007524009800_c22",
+"volume": "61",
+"year": "2022"
+},
+{
+"DOI": "10.1073/pnas.1517384113",
+"article-title": "Discovering governing equations from data by sparse identification of nonlinear dynamical systems",
+"doi-asserted-by": "publisher",
+"first-page": "3932",
+"journal-title": "Proc. Natl. Acad. Sci. U. S. A.",
+"key": "2026112007524009800_c23",
+"volume": "113",
+"year": "2016"
+},
+{
+"article-title": "Discovering symbolic models from deep learning with inductive biases",
+"first-page": "17429",
+"journal-title": "Adv. Neural Inf. Process. Syst.",
+"key": "2026112007524009800_c24",
+"volume": "33",
+"year": "2020"
+},
+{
+"DOI": "10.21203/rs.3.rs-55125/v1",
+"doi-asserted-by": "crossref",
+"key": "2026112007524009800_c25",
+"unstructured": "C.\n            Rackauckas\n          , Y.Ma, J.Martensen, C.Warner, K.Zubov, R.Supekar, D.Skinner, A.Ramadhan, and A.Edelman, \u201cUniversal differential equations for scientific machine learning,\u201d arXiv:2001.04385 (2020)."
+},
+{
+"key": "2026112007524009800_c26",
+"unstructured": "M.\n            Cranmer\n          , \u201cInterpretable machine learning for physics with symbolic regression,\u201d arXiv:2305.01582 (2023)."
+},
+{
+"DOI": "10.1039/d3dd00212h",
+"article-title": "The automated discovery of kinetic rate models \u2013 methodological frameworks",
+"doi-asserted-by": "publisher",
+"first-page": "954",
+"issue": "5",
+"journal-title": "Digital Discovery",
+"key": "2026112007524009800_c27",
+"volume": "3",
+"year": "2024"
+},
+{
+"DOI": "10.1016/B978-0-443-28824-1.50492-0",
+"article-title": "Data-driven discovery of reaction kinetic models in dynamic plug flow reactors using symbolic regression",
+"doi-asserted-by": "publisher",
+"first-page": "2947",
+"journal-title": "Comput. Aided Chem.",
+"key": "2026112007524009800_c28",
+"volume": "53",
+"year": "2024"
+},
+{
+"DOI": "10.1016/j.compchemeng.2021.107470",
+"article-title": "AI-DARWIN: A first principles-based model discovery engine using machine learning",
+"doi-asserted-by": "publisher",
+"first-page": "107470",
+"journal-title": "Comput. Chem. Eng.",
+"key": "2026112007524009800_c29",
+"volume": "154",
+"year": "2021"
+},
+{
+"DOI": "10.1016/j.ces.2024.120580",
+"article-title": "Integrating knowledge-guided symbolic regression and model-based design of experiments to automate process flow diagram development",
+"doi-asserted-by": "publisher",
+"first-page": "120580",
+"journal-title": "Chem. Eng. Sci.",
+"key": "2026112007524009800_c30",
+"volume": "300",
+"year": "2024"
+},
+{
+"DOI": "10.1016/j.compchemeng.2026.109634",
+"article-title": "HyMech: AI-driven framework for physics-informed discovery of interpretable hybrid models",
+"doi-asserted-by": "publisher",
+"first-page": "109634",
+"journal-title": "Comput. Chem. Eng.",
+"key": "2026112007524009800_c31",
+"volume": "210",
+"year": "2026"
+},
+{
+"DOI": "10.1016/j.compchemeng.2025.109036",
+"article-title": "Integrating feature attribution and symbolic regression for automatic model structure identification and strategic sampling",
+"doi-asserted-by": "publisher",
+"first-page": "109036",
+"journal-title": "Comput. Chem. Eng.",
+"key": "2026112007524009800_c32",
+"volume": "197",
+"year": "2025"
+},
+{
+"DOI": "10.1063/5.0249780",
+"article-title": "Pareto-based optimization of sparse dynamical systems",
+"doi-asserted-by": "publisher",
+"first-page": "114118",
+"journal-title": "J.\u00a0Chem. Phys.",
+"key": "2026112007524009800_c33",
+"volume": "162",
+"year": "2025"
+},
+{
+"DOI": "10.1063/5.0289751",
+"article-title": "Model driven adaptive design with concentration profiles",
+"doi-asserted-by": "publisher",
+"first-page": "224113",
+"journal-title": "J.\u00a0Chem. Phys.",
+"key": "2026112007524009800_c34",
+"volume": "163",
+"year": "2025"
+},
+{
+"key": "2026112007524009800_c35",
+"unstructured": "M. A.\n            Basiri\n           and C.Nicholson, \u201cDiscovery of nonlinear dynamics with automated basis function generation,\u201d arXiv:2605.09696 [cs.LG] (2026)."
+},
+{
+"DOI": "10.1093/bib/bbaf722",
+"article-title": "Data-driven discovery of digital twins in biomedical research",
+"doi-asserted-by": "publisher",
+"first-page": "bbaf722",
+"journal-title": "Brief. Bioinform.",
+"key": "2026112007524009800_c36",
+"volume": "27",
+"year": "2026"
+},
+{
+"DOI": "10.1063/1.3428727",
+"article-title": "Reactor for in situ measurements of spatially resolved kinetic data in heterogeneous catalysis",
+"doi-asserted-by": "publisher",
+"first-page": "064102",
+"journal-title": "Rev. Sci. Instrum.",
+"key": "2026112007524009800_c37",
+"volume": "81",
+"year": "2010"
+},
+{
+"key": "2026112007524009800_c38",
+"unstructured": "D. G.\n            Goodwin\n          , H. K.Moffat, I.Schoegl, R. L.Speth, and B. W.Weber, Cantera: An object-oriented software toolkit for chemical kinetics, thermodynamics, and transport processes, 2025, https://www.cantera.org, version 3.2.0."
+},
+{
+"DOI": "10.1057/jors.2014.103",
+"article-title": "A better measure of relative prediction accuracy for model selection and fitting",
+"doi-asserted-by": "publisher",
+"first-page": "1342",
+"journal-title": "J.\u00a0Oper. Res. Soc.",
+"key": "2026112007524009800_c39",
+"volume": "66",
+"year": "2015"
+},
+{
+"article-title": "Delving into deep imbalanced regression",
+"first-page": "11842",
+"key": "2026112007524009800_c40",
+"volume-title": "Proceedings of the 38th International Conference on Machine Learning",
+"year": "2021"
+},
+{
+"DOI": "10.1016/s0378-3758(00)00115-4",
+"article-title": "Improving predictive inference under covariate shift by weighting the log-likelihood function",
+"doi-asserted-by": "publisher",
+"first-page": "227",
+"journal-title": "J.\u00a0Stat. Plan. Inference",
+"key": "2026112007524009800_c41",
+"volume": "90",
+"year": "2000"
+},
+{
+"DOI": "10.7551/mitpress/1090.003.0007",
+"doi-asserted-by": "crossref",
+"first-page": "66",
+"key": "2026112007524009800_c42",
+"volume-title": "Adaptation in Natural and Artificial Systems: An Introductory Analysis with Applications to Biology, Control, and Artificial Intelligence",
+"year": "1992"
+},
+{
+"first-page": "41",
+"key": "2026112007524009800_c43",
+"volume-title": "Genetic Algorithms in Search, Optimization, and Machine Learning",
+"year": "1989"
+},
+{
+"article-title": "Scikit-learn: Machine learning in python",
+"first-page": "2825",
+"journal-title": "J.\u00a0Mach. Learn. Res.",
+"key": "2026112007524009800_c44",
+"volume": "12",
+"year": "2011"
+},
+{
+"DOI": "10.1007/978-3-642-04898-2",
+"article-title": "Robust statistics",
+"author": "Lovric",
+"doi-asserted-by": "crossref",
+"first-page": "1248",
+"key": "2026112007524009800_c45",
+"volume-title": "International Encyclopedia of Statistical Science",
+"year": "2011"
+},
+{
+"DOI": "10.3354/cr030079",
+"article-title": "Advantages of the mean absolute error (MAE) over the root mean square error (RMSE) in assessing average model performance",
+"doi-asserted-by": "publisher",
+"first-page": "79",
+"journal-title": "Clim. Res.",
+"key": "2026112007524009800_c46",
+"volume": "30",
+"year": "2005"
+},
+{
+"key": "2026112007524009800_c47",
+"volume-title": "Convex Optimization",
+"year": "2004"
+},
+{
+"DOI": "10.1080/00401706.1975.10489279",
+"article-title": "The probability plot correlation coefficient test for normality",
+"doi-asserted-by": "publisher",
+"first-page": "111",
+"journal-title": "Technometrics",
+"key": "2026112007524009800_c48",
+"volume": "17",
+"year": "1975"
+},
+{
+"DOI": "10.1080/00031305.1985.10479395",
+"article-title": "Use of the correlation coefficient with normal probability plots",
+"doi-asserted-by": "publisher",
+"first-page": "75",
+"journal-title": "Am. Stat.",
+"key": "2026112007524009800_c49",
+"volume": "39",
+"year": "1985"
+},
+{
+"key": "2026112007524009800_c50",
+"volume-title": "Computational Statistics Handbook with MATLAB",
+"year": "2001"
+},
+{
+"DOI": "10.1214/aoms/1177731909",
+"article-title": "On a test whether two samples are from the same population",
+"doi-asserted-by": "publisher",
+"first-page": "147",
+"journal-title": "Ann. Math. Statist.",
+"key": "2026112007524009800_c51",
+"volume": "11",
+"year": "1940"
+},
+{
+"DOI": "10.1214/aoms/1177731494",
+"article-title": "Tables for testing randomness of grouping in a sequence of alternatives",
+"doi-asserted-by": "publisher",
+"first-page": "66",
+"journal-title": "Ann. Math. Statist.",
+"key": "2026112007524009800_c52",
+"volume": "14",
+"year": "1943"
+},
+{
+"key": "2026112007524009800_c53",
+"volume-title": "Statistical Theory and Methodology in Science and Engineering",
+"year": "1965"
+},
+{
+"key": "2026112007524009800_c54",
+"volume-title": "The Methods of Statistics. An Introduction Mainly for Workers in the Biological Sciences",
+"year": "1931"
+},
+{
+"DOI": "10.1109/tac.1974.1100705",
+"article-title": "A new look at the statistical model identification",
+"doi-asserted-by": "publisher",
+"first-page": "716",
+"journal-title": "IEEE Trans. Autom. Control",
+"key": "2026112007524009800_c55",
+"volume": "19",
+"year": "1974"
+},
+{
+"DOI": "10.1007/978-1-4612-1694-0_15",
+"article-title": "Information theory and an extension of the maximum likelihood principle",
+"doi-asserted-by": "crossref",
+"first-page": "199",
+"key": "2026112007524009800_c56",
+"volume-title": "Selected Papers of Hirotugu Akaike",
+"year": "1998"
+},
+{
+"DOI": "10.1109/tevc.2013.2281535",
+"article-title": "An evolutionary many-objective optimization algorithm using reference-point-based nondominated sorting approach, part I: Solving problems with box constraints",
+"doi-asserted-by": "publisher",
+"first-page": "577",
+"journal-title": "IEEE Trans. Evol. Comput.",
+"key": "2026112007524009800_c57",
+"volume": "18",
+"year": "2014"
+},
+{
+"DOI": "10.1109/access.2020.2990567",
+"article-title": "Pymoo: Multi-objective optimization in python",
+"doi-asserted-by": "publisher",
+"first-page": "89497",
+"journal-title": "IEEE Access",
+"key": "2026112007524009800_c58",
+"volume": "8",
+"year": "2020"
+},
+{
+"key": "2026112007524009800_c59",
+"volume-title": "Concepts of Modern Catalysis and Kinetics",
+"year": "2003"
+},
+{
+"DOI": "10.1063/1.440029",
+"article-title": "A molecular beam study of the catalytic oxidation of Co on a Pt(111) surface",
+"doi-asserted-by": "publisher",
+"first-page": "5862",
+"journal-title": "J.\u00a0Chem. Phys.",
+"key": "2026112007524009800_c60",
+"volume": "73",
+"year": "1980"
+},
+{
+"DOI": "10.1016/j.jcp.2021.110525",
+"article-title": "Weak SINDy for partial differential equations",
+"doi-asserted-by": "publisher",
+"first-page": "110525",
+"journal-title": "J.\u00a0Comput. Phys.",
+"key": "2026112007524009800_c61",
+"volume": "443",
+"year": "2021"
+},
+{
+"key": "2026112007524009800_c62",
+"volume-title": "Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach",
+"year": "2002"
+},
+{
+"DOI": "10.26434/chemrxiv.15006598/v1",
+"doi-asserted-by": "crossref",
+"key": "2026112007524009800_c63",
+"unstructured": "M. A.\n            Kouyate\n          , Microkinetically Informed Library Generation for Modeling Effective Rate Laws from Kinetic Data, https://edmond.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.EZQE5X, 2026."
+}
+],
+"reference-count": 63,
+"references-count": 63,
+"relation": {
+"has-preprint": [
+{
+"asserted-by": "object",
+"id": "10.26434/chemrxiv.15006598/v1",
+"id-type": "doi"
+}
+]
+},
+"resource": {
+"primary": {
+"URL": "https://pubs.aip.org/jcp/article/165/19/194118/3409097/Microkinetically-informed-library-generation-for"
+}
+},
+"score": 1,
+"short-container-title": [],
+"short-title": [],
+"source": "Crossref",
+"subject": [],
+"subtitle": [],
+"title": [
+"Microkinetically informed library generation for modeling effective rate laws from kinetic data"
+],
+"type": "journal-article",
+"update-policy": "https://doi.org/10.1063/aip-crossmark-policy-page",
+"volume": "165"
 },
 "10.1073/pnas.1517384113": {
 "DOI": "10.1073/pnas.1517384113",

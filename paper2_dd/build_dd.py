@@ -49,6 +49,102 @@ def run(args):
     return subprocess.run(args, capture_output=True, text=True, cwd=ROOT)
 
 
+def library_numbers():
+    """E15/E16 (post hoc library tests): writes the ESI table and returns the bindings of every number quoted."""
+    import json
+    import math
+    import statistics as st
+    load = lambda n: json.load(open(os.path.join(ROOT, "results", n), encoding="utf-8"))
+    s16, f16, s15 = load("p2_e16_summary.json"), load("p2_e16_failures.json"), load("p2_e15_summary.json")
+    S, H, T, A = s16["slices"], s16["headline"], f16["tally"], f16["against_identifiability"]
+    pc = BS + "," + BS + "%"
+    g = lambda x: "$>$1,000" if x == ">1000" else f"{x:.0f}" if x >= 10 else f"{x:.1f}" if x >= 1 else f"{x:.2f}"
+    num = lambda x: 1e9 if x == ">1000" else x
+    cond, lines = {}, []
+    for sg in ("0.005", "0.02", "0.05"):
+        for e in ("0.0", "0.005", "0.02", "0.05"):
+            vs = [v for k, v in S.items() if k.startswith(f"sigma={sg}|eps={e}|")]
+            assert len(vs) == 6, (sg, e, len(vs))
+            row = [f"{100 * float(sg):g}", f"{100 * float(e):g}"]
+            for lib in ("full", "lin5", "pair", "ident"):
+                b = sorted((x for x in (v["da_ident"] if lib == "ident" else v[lib]["da"] for v in vs) if x), key=num)
+                cond[sg, e, lib] = b
+                lo, hi = (g(b[0]), g(b[-1])) if b else (None, None)
+                row.append("none" if not b else f"{lo if lo == hi else lo + ' to ' + hi} ({len(b)})")
+            lines.append(" & ".join(row) + " " + BS + BS)
+    head = " & ".join(["$" + BS + "sigma$ (" + BS + "%)", "$" + BS + "varepsilon$ (" + BS + "%)", "eight terms", "five terms",
+                       "two terms", "$k$ identifiable"]) + " " + BS + BS
+    open(os.path.join(HERE, "esi_tab_library.tex"), "w", encoding="utf-8", newline="\n").write(
+        "% written by build_dd.py from results/p2_e16_summary.json; do not edit" + "\n" + BS + "begin{tabular}{@{}rrllll@{}}\n"
+        + BS + "toprule\n" + head + "\n" + BS + "midrule\n" + "\n".join(lines) + "\n" + BS + "bottomrule\n"
+        + BS + "end{tabular}\n")
+    a, sp = H["a_all_pe"], {n: H[f"c_specificity_{n}"] for n in ("full", "lin5", "pair")}
+    rng = lambda keys, lib: [num(x) for k in keys for x in cond[k + (lib,)]]
+    low, q2, n5 = [("0.005", "0.0"), ("0.005", "0.005")], [("0.02", "0.0"), ("0.02", "0.005")], [k[:2] for k in cond if k[0] == "0.05"]
+    two = {i: [v["lin5"]["da"] for k, v in S.items() if k.startswith(f"sigma=0.005|eps=0.02|{i}")] for i in ("langmuir", "step")}
+    P = lambda lib, k, d=0: f"{T[lib]['all']['percent'].get(k, 0):.{d}f}"
+    b = H["b_split"]
+    med = lambda c: f"{b[c]['ident-lin5']['median']:.2f}"
+    main = [
+        ("E16 wrong-ratio share (abstract)", f"ratio made up {P('full', 'only the pair', 1)}{pc} of the fits"),
+        ("E16 median rise (abstract)", f"by a median of {a['min_med_max'][1]:.2f} decade"),
+        ("E16 tally", f"law in {P('full', 'ok')}{pc} of its fits; {P('full', 'misses')}{pc} of the fits missed a true term and "
+                      f"{P('full', 'adds')}{pc} added terms to the true pair"),
+        ("E16 wrong ratio", f"Only {P('full', 'only the pair', 1)}{pc} returned the true pair"),
+        ("E16 pair beyond", f"in {A['pair']['after']} of the {H['n_boundary_noisy']['pair']} conditions with a boundary, and at every level tested in the other five"),
+        ("E16 rise", f"by at least {a['min_med_max'][0]:.2f} decade in all {a['n_both']} conditions where both libraries had one, with a "
+                     f"median rise of {a['min_med_max'][1]:.2f} decade, and {H['n_boundary_noisy']['lin5']} of the 72 conditions had a boundary "
+                     f"instead of {H['n_boundary_noisy']['full']}"),
+        ("E16 accurate data", f"up to $" + BS + f"Da " + BS + f"approx {min(rng(low, 'lin5')):.0f}$ to {max(rng(low, 'lin5')):.0f}, against at most {max(rng(low, 'full')):.0f} with eight terms"),
+        ("E16 median gaps", f"shrank to {med('sigma=0.005|eps=0.0')} and {med('sigma=0.005|eps=0.005')} decade"),
+        ("E16 2 % noise", f"still only {min(rng(q2, 'lin5')):.1f} to {max(rng(q2, 'lin5')):.1f}, and at 5{pc} noise it stayed below 1"),
+        ("E16 against identifiability", f"in {A['lin5']['before']} of the {H['n_boundary_noisy']['lin5']} conditions, and together with it in two"),
+        ("E16 informative", f"informative in {sp['lin5']['informative']} of {sp['lin5']['successful']} with five terms and in "
+                            f"{sp['full']['informative']} of {sp['full']['successful']} with eight, but in only {sp['pair']['informative']} of {sp['pair']['successful']} with two"),
+        ("E15 counts", f"{s15['headline']['n_eq_boundary']} of the 96 conditions had a boundary instead of {s15['headline']['n_free_boundary']}"),
+        ("E15 gap", f"in all {s15['headline']['n_gap']} that could be compared"),
+        ("E16 adequacy", f"rejected {100 * H['d_adequacy']['false_rejected']:.0f}{pc} of the wrong laws but also "
+                         f"{100 - 100 * H['d_adequacy']['true_accepted']:.0f}{pc} of the right ones"),
+        ("E16 isotherm error, five terms", f"approx {min(rng(low[1:], 'lin5')):.0f}$ to {max(rng(low[1:], 'lin5')):.0f}, while quadrupling the "
+                                           f"noise lowered it to {min(rng(q2[:1], 'lin5')):.1f} to {max(rng(q2[:1], 'lin5')):.1f}"),
+        ("E16 2 % isotherm error", f"about {min(two['langmuir']):.1f} to {max(two['langmuir']):.1f} for the Langmuir sorbent and "
+                                   f"{min(two['step']):.0f} to {max(two['step']):.0f} for the step isotherm"),
+        ("E16 same data, Section 3.9", f"up to $" + BS + "Da " + BS + f"approx {min(rng(low[1:], 'lin5')):.0f}$ to {max(rng(low[1:], 'lin5')):.0f}"),
+        ("E16 conclusions", f"in all {a['n_both']} comparable conditions (median {a['min_med_max'][1]:.2f} decade)"),
+    ]
+    checks = [("5 % noise below 1", max(rng(n5, "lin5")) < 1), ("two conditions together", A["lin5"]["with"] == 2),
+              ("five above the range", A["pair"]["with or after"] == 5 and "before" not in A["pair"]),
+              ("smallest E15 gap >= 0.5", s15["headline"]["gap_min_med_max"][2] <= -0.5),
+              ("higher noise leaves >= 1.58 decades", min(b[c]["ident-lin5"]["median"] for c in b if "0.005|" not in c.split("eps")[0]
+                                                         and b[c]["ident-lin5"]["n"]) > 1.55),
+              ("adequacy not useful", not H["d_adequacy"]["useful"]), ("fits per library", T["full"]["all"]["n"] == 29160)]
+    cost = [math.log10(st.median(x) / st.median(y)) for x, y in
+            [([v["lin5"]["da"] for k, v in S.items() if k.startswith(f"sigma=0.005|eps=0.0|{i}")], two[i]) for i in two]]
+    checks.append(("2 % isotherm error costs one to three decades", all(0.95 <= x <= 3.05 for x in cost)))
+    tl = lambda lib: [P(lib, k, 1) for k in ("ok", "misses", "adds", "only the pair")]
+    x = tl("full")
+    y, z = tl("lin5"), tl("pair")
+    n16 = H["a_new_pe"]["n_both"]
+    esi = [
+        ("E15 gain", f"was {s15['headline']['gain_min_med_max'][1]:.2f} decade"),
+        ("E15 gap", f"{s15['headline']['n_gap']} slices (median {-s15['headline']['gap_min_med_max'][1]:.2f} decades left)"),
+        ("E15 both", f"Of the {s15['headline']['n_gain']} slices with a boundary for both"),
+        ("E15 share", f"decade ({100 * s15['headline']['share_gain_ge_tol']:.0f}{pc}, where"),
+        ("E16 new Pe", f"in {n16} of {n16} slices, and over all three in {a['n_both']} of {a['n_both']}"),
+        ("E16 tally 8", f"{x[0]}{pc} recovered the law, {x[1]}{pc} missed a true term, {x[2]}{pc} added terms to the true pair, {x[3]}{pc} returned"),
+        ("E16 tally 5", f"Five terms: {y[0]}, {y[1]}, {y[2]} and {y[3]}{pc}"),
+        ("E16 tally 2", f"{z[0]}, {z[1]}, 0 and {z[3]}{pc}"),
+        ("E16 refit", f"The {f16['independent_refit']['n']} boundaries inside the tested range"),
+        ("E16 adequacy", f"accepted {100 * H['d_adequacy']['true_accepted']:.0f}{pc} of {H['d_adequacy']['n_true_laws']:,} true laws and rejected "
+                         f"{100 * H['d_adequacy']['false_rejected']:.0f}{pc} of {H['d_adequacy']['n_false_ldf']} wrong ones"),
+    ]
+    for arm, lab in (("c*q", "cq"), ("q^2", "q^2"), ("c^2", "c^2")):
+        d = [math.log10(v["lin5+" + arm]["da"] / v["lin5"]["da"]) for k, v in S.items() if not k.startswith("sigma=0.0|")
+             and "lin5+" + arm in v and v["lin5"]["da"] and v["lin5+" + arm]["da"] and ">1000" not in (v["lin5"]["da"], v["lin5+" + arm]["da"])]
+        esi.append((f"E16 plus {arm}", f"{-st.median(d):.2f}" + (" decade" if arm == "c*q" else "") + f" for ${lab}$ ({len(d)}"))
+    return main, esi, checks
+
+
 def main():
     parts = [open(os.path.join(HERE, p), encoding="utf-8").read() for p in
              ("part1_front.tex", "part2_methods.tex", "part3_results.tex", "part4_end.tex")]
@@ -58,6 +154,10 @@ def main():
         print(r.stdout.strip())
         if r.returncode:
             fail("G1", f"{tool}: {r.stdout[-800:]} {r.stderr[-800:]}")
+    lib_main, lib_esi, lib_checks = library_numbers()   # also writes esi_tab_library.tex, before the ESI is compiled
+    for desc, ok in lib_checks:
+        if not ok:
+            fail("G3", f"library tests: statement not supported by the results: {desc}")
     os.chdir(HERE)
     for doc in ("main_dd.tex", "esi_dd.tex"):
         try:
@@ -76,7 +176,7 @@ def main():
         if any(x > 2.0 for x in over):
             fail("G2", f"{doc}: overfull box(es) of {', '.join(f'{x:.0f}' for x in over if x > 2)} pt")
     tex = open("main_dd.tex", encoding="utf-8").read()
-    esi = "".join(open(f, encoding="utf-8").read() for f in ("esi_body.tex", "esi_note_s4.tex", "esi_figs.tex"))
+    esi = "".join(open(f, encoding="utf-8").read() for f in ("esi_body.tex", "esi_note_s4.tex", "esi_note_s5.tex", "esi_figs.tex"))
     body, esi_body = B.strip_comments(tex), B.strip_comments(esi)
     flat, esi_flat = B.norm(body), B.norm(esi_body)
     cwd = os.getcwd()
@@ -105,6 +205,13 @@ def main():
         if alt and B.norm(alt) in flat and all(n in alt for n in nums):
             continue
         fail("G3", f"{desc}: expected {relabel(lit)!r} in the main text or the ESI")
+    for desc, lit in lib_main:
+        if B.norm(lit) not in flat:
+            fail("G3", f"{desc}: expected {lit!r} in the main text")
+    for desc, lit in lib_esi:
+        if B.norm(lit) not in esi_flat:
+            fail("G3", f"ESI {desc}: expected {lit!r}")
+
     def esi_form(lit):   # the ESI's labels and its few reworded phrases (tools/make_esi_cs.py)
         lit = relabel(lit)
         for a, b in CS_WORDING:

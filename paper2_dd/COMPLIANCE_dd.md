@@ -14,7 +14,7 @@ Counts are printed by `python paper2_dd/build_dd.py`.
 | Show the model solution | Fig. 3 (concentration, loading and temperature along the column) | PASS |
 | Every equation displayed and numbered; every variable defined; every value sourced | 18 numbered equations; Table 1 nomenclature; Table 2 values from the code and manifest, assumed values marked | PASS |
 | Deep Introduction, classic papers, what each study did and left open, gap stated directly | Glueckauf and Coates 1947, Glueckauf 1955, Sircar and Hufton 2000, Ruthven 1984 added; five paragraphs on practice, ML methods, limits, then the gap | PASS |
-| Abstract: motivation, method, result; few numbers | 195 words, one main number (1.6 to 3.7 decades) | PASS |
+| Abstract: motivation, method, result; few numbers | 248 words (limit 250); main numbers: the gap and the effect of the library | PASS |
 | No separate Limitations section; Conclusions = summary + bullets | Limitations in two sentences after the bullets | PASS |
 | Minimal supplement (1-3 pages), almost no pointers | OVERRIDDEN in part: the ESI keeps the full technical record (29 pp: corrections, added analyses, method settings, every condition) because Digital Discovery assigns a data reviewer and the study is pre-registered with a public corrections ledger; referees of such studies ask for exactly this record. The main text is written to be read without it and has 10 pointers (was 30+ in the Nature version). | OVERRIDE (journal norm and acceptance chance; see professor-rules-are-defaults) |
 | Methods before Results | Introduction, Methods, Results and discussion, Conclusions (9/10 DD exemplars) | PASS |
