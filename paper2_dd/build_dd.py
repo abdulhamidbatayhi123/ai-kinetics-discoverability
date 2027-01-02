@@ -228,7 +228,7 @@ def last_level_numbers(main, esi, checks):
         ("E17 fall", f"it fell by {-rise['min_med_max'][0]:.2f} decade"),
         ("E17 identifiability", f"at {lo(V['any|last_crossing, identifiability read the same way']):.2f} decade ({lo(anyc):.2f} against the fitted one)"),
         ("E17 levels", f"coincided in {lv['0']} slices, were one level apart in {lv['1']} and two apart in four"),
-        ("E17 successes", f"identifiable in in {k2[0]} slices and in as many in three"),
+        ("E17 successes", f"identifiable in {k2[0]} slices and equal to it in three"),
     ]
     ex = json.load(open(os.path.join(ROOT, "results", "p2_e16_summary.json"), encoding="utf-8"))["slices"]["sigma=0.02|eps=0.0|step|pe=1.0"]["lin5"]
     m7 = json.load(open(os.path.join(ROOT, "results", "p2_extra_m7.json"), encoding="utf-8"))["rows"]

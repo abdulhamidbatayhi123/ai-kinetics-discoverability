@@ -1,10 +1,23 @@
-# Equation discovery fails before rate constants become unidentifiable in simulated adsorption columns
+# Machine-learning equation discovery fails before rate constants become unidentifiable in simulated adsorption columns
 
 Code, pre-registration, results and manuscript of this pre-registered computational study by
 Abdulhamid Batayhi (Yıldız Technical University, ORCID
-[0009-0007-0374-6755](https://orcid.org/0009-0007-0374-6755)). The manuscript and the
-Supplementary Information are `paper2/article.pdf` and `paper2/supplementary_main.pdf`, built from
-`paper2/article.tex` and `paper2/supplementary.tex`.
+[0009-0007-0374-6755](https://orcid.org/0009-0007-0374-6755)), who designed and ran it. The article for
+*Digital Discovery* (RSC) is written with Hasan Cankurt (Yıldız Technical University and Biruni University,
+ORCID [0009-0006-3269-5398](https://orcid.org/0009-0006-3269-5398)).
+
+**Start here.** The current manuscript and its ESI are `paper2_dd/main_dd.pdf` and `paper2_dd/esi_dd.pdf`;
+`python paper2_dd/build_dd.py` rebuilds both and checks every number against the results files.
+[`paper2_dd/FIGURES.md`](paper2_dd/FIGURES.md) names the script and the data files behind every figure. The results files
+are in `results/`, the frozen pre-registration is `PREREG_P2_discoverability.md`, and analyses added later are declared in
+`EXPLORATORY_P2.md`. The earlier version in `paper2/` is kept as it was submitted.
+
+**Added after release v1.4.0-dd (2 January 2027).** Two post hoc readings of stored results, with no fit rerun:
+`p2_e16_kaware.py` (the two- and five-term libraries when the fitted rate constant must also be right) and
+`p2_e17_lastlevel.py` (every boundary read as the last level, and the last crossing, of 50 % success). The second shows that the
+fitted boundaries lie below the last level with success where a method works only in a middle band of Da: the gaps of 1.6 to 3.7 decades are
+those of the pre-registered boundaries, and the gap of the best method chosen afterwards is at least 0.8 decade. The direction of the result
+does not change in any condition of the main test.
 
 Archived on Zenodo: [doi:10.5281/zenodo.23325994](https://doi.org/10.5281/zenodo.23325994)
 (all versions); release v0.1-prereg, the state before the confirmatory grid, is
@@ -40,10 +53,10 @@ and 5 tables. The study, results and SI text are unchanged. Sources and build: `
 `part4_end.tex` assembled into `main_dd.tex`; `esi_dd.tex`; `python paper2_dd/build_dd.py` re-checks every number
 binding, the references, the figures and the RSC sections; rules and overrides in `paper2_dd/COMPLIANCE_dd.md`). In this
 version the examples figure is Fig. 4. Release v1.2.0-dd is
-[doi:10.5281/zenodo.25160971](https://doi.org/10.5281/zenodo.25160971); the state for submission is release v1.4.0-dd,
-[doi:10.5281/zenodo.25667259](https://doi.org/10.5281/zenodo.25667259), whose text describes the closest recent studies and
+[doi:10.5281/zenodo.25160971](https://doi.org/10.5281/zenodo.25160971); release v1.4.0-dd is
+[doi:10.5281/zenodo.25667259](https://doi.org/10.5281/zenodo.25667259); its text describes the closest recent studies and
 states the limits of the comparison more fully, and adds two post hoc tests of the candidate library (E15, E16; Fig. 9 and ESI
-Note S5). They change the explanation of the gap, not the pre-registered verdicts: the sparse methods fail mostly at choosing the terms, and a library of five terms instead of eight raises the discovery boundary in all 34 comparable slices.
+Note S5). They change the explanation of the gap, not the pre-registered verdicts: the sparse methods fail mostly at choosing the terms, and a library of five terms instead of eight raises the fitted discovery boundary in all 34 comparable slices.
 
 ## The question and the answer in brief
 
@@ -53,12 +66,12 @@ rate constant itself stops being practically identifiable, or earlier. Breakthro
 simulated for a Langmuir sorbent and a MOF-303-like step isotherm over four decades of
 Damköhler number (Da), three Péclet numbers, four noise levels and four levels of isotherm
 error, observed through interior probes (with or without uptake) or at the outlet only. The
-design, thresholds and verdict words were frozen before any method ran.
+design, thresholds and verdict words were frozen before any discovery method ran on the study grid, with dated amendments.
 
 | Hypothesis | Pre-registered verdict (corrected run, `results/p2_verdicts.json`) |
 |---|---|
 | Positive control | both isotherms pass (discovery and identifiability 135 of 135 each) |
-| H2b, discovery vs identifiability | "discovery fails before identifiability" in all 37 slices with both boundaries; gap 1.6 to 3.7 decades of Da |
+| H2b, discovery vs identifiability | "discovery fails before identifiability" in all 37 slices with both (fitted) boundaries; gap 1.6 to 3.7 decades of Da |
 | H2a, one error ratio places the boundary | no verdict: one of twelve conditions has a crossing |
 | H2c, errors-in-variables moves the boundary | no verdict: no slice has a boundary for both estimators |
 | H2d, loading-dependent rate (exploratory) | found almost only at Da = 1 |

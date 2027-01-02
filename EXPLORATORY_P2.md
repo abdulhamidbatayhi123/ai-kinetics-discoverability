@@ -499,7 +499,7 @@ isotherm error harms discovery more than quadrupling the noise holds for the eig
 **Raw rows.** results/e15_rows.tar.xz and results/e16_rows.tar.xz hold one file per cell; unpack them in results/ to rerun the
 summaries.
 
-**Correction of the reading of (b), 2027-01-02 (post hoc, after an independent reading of the paper; `p2_e16_kaware.py` ->
+**Correction of the reading of (b), 2027-01-02 (post hoc, after an AI-assisted reading of the paper; `p2_e16_kaware.py` ->
 `results/p2_e16_kaware.json`).** "The ratio is recovered beyond the point where k stops being identifiable" is true, but it is not recovery of
 the law: near equilibrium q = q* almost exactly, so any fit of the pair has a ratio near -1. Of the two-term successes none has k within a
 factor of two at Da 316 and 1,000, and 14 % at Da 100. With the pre-registered k-aware rule (A1.6) the two-term library fails before

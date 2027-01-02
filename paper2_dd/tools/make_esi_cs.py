@@ -45,6 +45,8 @@ CS_WORDING = [
      "frequent referee request. PSE (Ruan et al., Nat. Comput. Sci. 6, 53--66, 2026;",
      "Declared after an independent review, which noted that recent methods were missing. PSE (ref.~" + BS
      + "citenum{ruan2026};"),
+    (BS + "begin{table}[htbp]\n" + BS + "centering\n" + BS + "footnotesize\n" + BS + "textbf{Table S2.}",
+     BS + "begin{table}[!htbp]\n" + BS + "centering\n" + BS + "footnotesize" + BS + "renewcommand{" + BS + "arraystretch}{0.92}\n" + BS + "textbf{Table S2.}"),
     ("The Discussion places real columns on the map", "Section~3.9 of the article places real columns on the map"),
     ("only after the verdicts (Discussion; its", "only after the verdicts (Section~3.9 of the article; its"),
     ("Bi-level identification (Li et al., Nat. Comput. Sci. 5, 456--466, 2025) was not run (Methods).",
