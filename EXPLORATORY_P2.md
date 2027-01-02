@@ -498,3 +498,11 @@ text and the figure are changed accordingly; the pre-registered verdict (37 of 3
 isotherm error harms discovery more than quadrupling the noise holds for the eight-term library only; with lin5 it is the reverse.
 **Raw rows.** results/e15_rows.tar.xz and results/e16_rows.tar.xz hold one file per cell; unpack them in results/ to rerun the
 summaries.
+
+**Correction of the reading of (b), 2027-01-02 (post hoc, after an independent reading of the paper; `p2_e16_kaware.py` ->
+`results/p2_e16_kaware.json`).** "The ratio is recovered beyond the point where k stops being identifiable" is true, but it is not recovery of
+the law: near equilibrium q = q* almost exactly, so any fit of the pair has a ratio near -1. Of the two-term successes none has k within a
+factor of two at Da 316 and 1,000, and 14 % at Da 100. With the pre-registered k-aware rule (A1.6) the two-term library fails before
+identifiability in 54 of 72 slices and with it in 18 (median 0.45 decade), never after. The choice of terms still makes most of the gap, not all
+of it. E15: its boundary rule was not the corrected one, so its noise-free, exact-isotherm slices are lower limits; without them 59 slices,
+smallest gap 1.24 decades.

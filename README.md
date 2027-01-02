@@ -43,8 +43,7 @@ version the examples figure is Fig. 4. Release v1.2.0-dd is
 [doi:10.5281/zenodo.25160971](https://doi.org/10.5281/zenodo.25160971); the state for submission is release v1.4.0-dd,
 [doi:10.5281/zenodo.25667259](https://doi.org/10.5281/zenodo.25667259), whose text describes the closest recent studies and
 states the limits of the comparison more fully, and adds two post hoc tests of the candidate library (E15, E16; Fig. 9 and ESI
-Note S5). They change the explanation of the gap, not the pre-registered verdicts: the sparse methods fail at choosing the terms, not at
-the coefficient ratio of the true pair, and a library of five terms instead of eight raises the discovery boundary in all 34 comparable slices.
+Note S5). They change the explanation of the gap, not the pre-registered verdicts: the sparse methods fail mostly at choosing the terms, and a library of five terms instead of eight raises the discovery boundary in all 34 comparable slices.
 
 ## The question and the answer in brief
 
@@ -100,7 +99,8 @@ bounds. Parallel symbolic enumeration (E14, `results/p2_e14_summary.json`; 30 s 
 **Why discovery fails first** (E15 and E16, `results/p2_e15_summary.json`, `results/p2_e16_summary.json`,
 `results/p2_e16_failures.json`). The step that fails is the choice of terms: with the eight-term library, 0.4 % of the fits returned the true pair
 with a wrong ratio, 58 % missed a true term and 26 % added terms. Offered only the true pair, the sparse methods meet the ratio
-criterion beyond the identifiability boundary. Five terms instead of eight raise the discovery boundary in 34 of 34 comparable slices (median 0.64
+criterion beyond the identifiability boundary, but with a wrong rate constant; with a correct one also required
+(`p2_e16_kaware.py`, `results/p2_e16_kaware.json`, added 2027-01-02) they fail before it in 54 of 72 slices and with it in 18 (median 0.45 decade). Five terms instead of eight raise the discovery boundary in 34 of 34 comparable slices (median 0.64
 decade), but discovery still fails first in 54 of 56 and with identifiability in 2.
 
 ## Quick check for reviewers

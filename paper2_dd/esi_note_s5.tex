@@ -13,7 +13,8 @@ same successes in 1,152 test fits.
 With $d = \qsm - q$, the candidate terms were $d$, $d\,c/c_{\mathrm{in}}$, $d\,q/q_{\max}$, $d\,(T-T_{\mathrm{in}})/T_{\mathrm{in}}$ and $d^2/q_{\max}$, and success
 meant returning $d$ alone with a positive coefficient. The declared reading was \emph{mixed}. Of the 35 slices with a boundary for both this library
 and the grid's, 22 gained at least 0.25 decade (63\,\%, where two thirds were asked); the median gain was 0.37 decade. The gap to identifiability closed in none of
-62 slices (median 2.10 decades left). Against the plain five-term library, in the 16 slices at $\Pe \approx 94$ where both had a
+62 slices (median 2.10 decades left). This test used the grid's original boundary rule, under which a method that succeeds at every level has no boundary and another
+method is chosen; the boundaries of the slices without noise and isotherm error are therefore lower limits. Without those slices the smallest gap is 1.24 decades (59 slices). Against the plain five-term library, in the 16 slices at $\Pe \approx 94$ where both had a
 boundary, it was at least 0.25 decade better in four, equal in four and worse in eight, so the gain was not credited to the equilibrium
 structure. All 98 step-isotherm levels with at least 50\,\% success were informative.
 
@@ -22,8 +23,7 @@ The libraries were $\{q, \qsm\}$ (two terms), $\{1, c, q, T, \qsm\}$ (five terms
 plus one of $cq$, $q^2$ and $c^2$. The declared reading was \emph{the library sets a large part of the gap}: on the two
 P\'eclet numbers not seen in E15, the five-term boundary was at least 0.25 decade above the eight-term one in 25 of 25
 slices, and over all three in 34 of 34. Adding one product back lowered the five-term
-boundary by a median of 0.38 decade for $cq$ (15 slices), 0.29 for $q^2$ (15) and 0.09 for $c^2$ (16). In these tests a library that
-succeeds at every level counts as having its boundary above $\Da = 1{,}000$; with the grid's original rule, which gives such a library no boundary, the reading is the same (34 of 34).
+boundary by a median of 0.38 decade for $cq$ (15 slices), 0.29 for $q^2$ (15) and 0.09 for $c^2$ (16). In this test a library that succeeds at every level counts as having its boundary above $\Da = 1{,}000$; with the grid's original rule, which gives such a library no boundary, the reading is the same (34 of 34).
 
 \begin{center}
 \small
@@ -36,6 +36,12 @@ the six slices (two isotherms, three P\'eclet numbers), and in brackets the numb
 library, with the method chosen in each slice). Eight terms: 15.4\,\% recovered the law, 57.8\,\% missed a true term, 26.4\,\% added terms to the
 true pair, 0.4\,\% returned the pair alone with a wrong ratio or sign. Five terms: 35.8, 23.4, 39.0 and 1.9\,\%. Two terms:
 87.2, 0.8, 0 and 12.0\,\%. The 123 boundaries inside the tested range were refitted with a second minimiser and agreed within 0.001 decade.
+
+\paragraph{When the rate constant must be right as well.} Added on 2 January 2027, after an independent reading of the article. The same fits were read with the
+pre-registered sensitivity rule of the main test: success also needs $-\hat{\xi}_q$ within a factor of two of $k$, with the method chosen again under that rule. Two terms: the
+boundary lies before identifiability in 54 of the 72 slices with noise, with it in 18 and after it in none (gap 0 to 0.98 decade, median 0.45), where the ratio alone gave 61
+after it. Of the successes counted by ratio, 3,120 of 3,188 had such a $k$ at $\Da = 10$, 2,117 of 2,977 at 31.6, 370 of 2,691 at 100, and none of 2,237 at 316 and 1,803 at 1,000.
+Five terms: before in 54 slices, with it in one, no boundary in 17; the median gaps at 0.5\,\% noise become 0.47 (exact isotherm) and 0.69 decade (0.5\,\% isotherm error).
 
 \paragraph{An adequacy check that did not work.} A practitioner cannot know whether a five-term law is right. As a possible warning, the
 held-out weak-form residual of the law was compared with that of a least-squares fit of all eight terms. By the

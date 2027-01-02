@@ -27,7 +27,7 @@ in Table~1.
 sorbent and a MOF-303-like step isotherm (box 1), over the design grid (box 2), and observed through interior probes
 with uptake (O1), probes without uptake (O2) or the outlet alone (O3) (box 3). The same observations, with the same
 measured isotherm, go to the discovery methods (box 4) and to a profile-likelihood test of $k$ with the true law given
-(box 5); box 6 lists the analyses and their evidence type (defined in Section~\ref{sec:prereg}).
+(box 5); box 6 lists the main analyses and their evidence type (defined in Section~\ref{sec:prereg}).
 \textbf{b}, What the main test compares in each condition: the $\Da$ at which the best discovery method falls to
 50\,\% success ($\Da^{*}_{\mathrm{disc}}$) and the $\Da$ at which $k$ stops being identifiable in half of the
 replicates ($\Da^{*}_{\mathrm{ident}}$); illustrative curves.}
@@ -324,7 +324,7 @@ in between. The overall verdict was the word held by at least two thirds of the 
 Conditions share ground-truth solves and isotherm-error draws, so they are not independent; the two-thirds rule is
 therefore a summary, not a significance test. With 45 estimation replicates the rule returned a wrong directional
 verdict with probability 0.001 when there was no gap, and the correct one with probability 0.965 at a gap of 0.40
-decade, the smallest effect of interest. The best discovery method of each condition was chosen on replicates 0--14
+decade, the smallest effect of interest (0.887 if the success curve falls half as steeply). The best discovery method of each condition was chosen on replicates 0--14
 and its boundary estimated on replicates 15--59. Using separate replicates avoids the optimistic bias that arises when
 the same data both pick the winner and score it (0.07 decade in simulation). Only rate-law methods that ran on every cell competed; the
 errors-in-variables oracle and slow-manifold regression were excluded. A positive control guarded every verdict: in
@@ -345,7 +345,9 @@ verdicts), post hoc (declared or chosen after them) or descriptive (reported wit
 one while it ran (a cap on each column solve) and two after the first verdicts (a wider search range for the O1
 profile and a corrected exact update in the O1 likelihood). The last correction, found by an independent AI-assisted
 review, moved 36 of the 71 identifiability boundaries present in both runs to lower $\Da$ (none higher), brought 22 more onto
-the grid and raised the number of slices with a verdict from 30 to 37; no correction changed a pre-registered verdict word. The verdicts as
+the grid and raised the number of slices with a verdict from 30 to 37; no correction changed a pre-registered verdict word. The first two amendments, made on
+12 October before the grid started, set rules that the main test uses: 60 replicates instead of 20 and their split into selection and estimation sets, the two-thirds
+rule, the positive control, the smallest effect of interest, and the P\'eclet number as an axis of the 96 conditions. The verdicts as
 first run, before the last correction and as corrected are public (Fig.~S1 and Note~S2 of the ESI).
 
 \subsection{Analyses added after the verdicts}
@@ -359,15 +361,17 @@ observations with the noise divided by $\sqrt{10}$, which carry about the same i
 enumeration; a shift of the isotherm step; a second chemical system, a reversible reaction in a stirred tank; and two
 tests of the candidate library.
 
-The library tests repeated the sparse fits on the same O1 observations, with the same solvers, settings, success rule and
+The eight-term library is itself small. As stated before the freeze, the discovery boundaries measured with it are therefore optimistic with respect to
+library size: a longer list of candidates makes the choice harder. The library tests repeated the sparse fits on the same O1 observations, with the same solvers, settings, success rule and
 boundary, and changed only the terms offered. The first gave the methods the equilibrium: every candidate term was multiplied by the driving
 force $\qsm - q$, so that any law it could return has zero rate at equilibrium. The second offered five terms,
 $\{1, c, q, T, \qsm\}$, which is the library of eqn~(\ref{eq:library}) without its three products, or only the two true terms, $\{q, \qsm\}$. It splits the gap into
 three parts: the cost of three more candidate terms, the cost of choosing among the five, and the cost of fitting the ratio of
 the true pair. A small library can succeed because it leaves little else to return. Each success at a step-isotherm level was
 therefore called informative only if the same method returned the LDF law in at most 10\,\% of the replicates simulated with
-the other law, L2. In these two tests, a condition in which a library succeeded in at least half of the replicates at every level was counted as having its
-boundary above $\Da = 1{,}000$. A count of how the fits failed was made after the results were read. The full
+the other law, L2. In the second test, a condition in which a library succeeded in at least half of the replicates at every level was counted as having its
+boundary above $\Da = 1{,}000$. The first test did not use this rule, so it is reported only for the 90 conditions with noise or isotherm error. After an
+independent reading of this article, the second test was also read with the pre-registered rule that success needs a fitted $k$ within a factor of two of the truth. A count of how the fits failed was made after the results were read. The full
 definitions and the results not shown here are in Notes~S1 and~S5 of the ESI.
 
 \subsection{Computation}

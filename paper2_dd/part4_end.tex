@@ -6,19 +6,20 @@ four noise levels and four levels of isotherm error, under a pre-registered desi
 \begin{itemize}
 \item Discovery of the law failed before the rate constant stopped being identifiable in every condition where both
 limits were found (37 of 96), by 1.6 to 3.7 decades of the Damk\"ohler number at 200 observations per run, and still by 0.7 to
-2.0 decades with about 2,000 in the three slices re-run with both boundaries. The direction was to be expected; the
+2.0 decades with about 2,000 in the three slices re-run with both boundaries. Without noise, discovery in a few conditions lasted as long as identifiability or longer. The direction was to be expected; the
 size of the gap was not known. It depends on the precision asked of the rate constant and falls to 0.9 to 2.9 decades when
 the interval must lie within 10\,\% of the true value.
 \item A well-determined rate constant shows that the data constrain the coefficient of the assumed law; it does not
 show that the data could have revealed the law. At coarse sampling even a better fit by another law, such as the
 pseudo-second-order law, need not be evidence against the true one.
-\item For the sparse methods, the gap comes from choosing the terms, not from fitting them. Failed fits missed a true term or added a false one; with only
-the two true terms offered, the law was recovered beyond the point where its rate constant stopped being identifiable (post hoc).
+\item For the sparse methods, most of the gap comes from choosing the terms, and about half a decade from fitting them. Failed fits missed a true term or added a false one; with only
+the two true terms offered, their ratio was right beyond the point where the rate constant stopped being identifiable, but the rate constant was wrong there. With a
+correct rate constant also required, discovery failed before that point in 54 of 72 conditions and together with it in 18 (post hoc).
 \item The candidate library sets a large part of the gap. Five terms instead of eight raised the discovery boundary in all 34 comparable conditions (median 0.64
-decade) and narrowed the gap to a median of about half a decade at 0.5\,\% noise with the isotherm known within 0.5\,\%, but left about 1.6 decades or more at higher noise. A discovered
+decade) and narrowed the gap to a median of about half a decade at 0.5\,\% noise with the isotherm known within 0.5\,\%, but left medians of about 1.6 decades or more at higher noise. A discovered
 law should be reported with its library, and with a check that the library could also have returned a different law.
 \item The isotherm must be accurate. With eight terms a 0.5\,\% error harmed discovery more than quadrupling the noise did; with
-five terms a 2\,\% error still cost one to three decades at 0.5\,\% noise. A 1\,\% shift of the step kept discovery from the eight-term library at or below
+five terms a 2\,\% error still cost 0.6 to 3 decades at 0.5\,\% noise. A 1\,\% shift of the step kept discovery from the eight-term library at or below
 31\,\% at every rate.
 \item Weak-form exact best-subset selection was the most reliable discovery method with the eight-term library.
 \item At 200 observations per run and $\Pe \approx 94$, choosing among a few candidate laws by likelihood extended
@@ -47,9 +48,10 @@ The code, the ground-truth manifest, every results file, the run logs, the froze
 amendments, the as-run and corrected verdicts, and the source of this manuscript and its ESI are public at
 \url{https://github.com/abdulhamidbatayhi123/ai-kinetics-discoverability} (MIT licence) and archived on Zenodo at
 \url{https://doi.org/10.5281/zenodo.23325994};\cite{zenodo_p2} the version used for this article is release
-v1.4.0-dd of that archive (\url{https://doi.org/10.5281/zenodo.25667259}). The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
-and the README gives a reviewer path that rebuilds every verdict and every figure except Figs.~3 and~4 from the
-shipped results without solving any column (those two need the fields, regenerated in about half an hour). The column
+v1.4.0-dd of that archive (\url{https://doi.org/10.5281/zenodo.25667259}). The text was revised after that release, and one analysis was added (the two-term library with a correct $k$
+required, script p2\_e16\_kaware.py); both are in the repository. The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
+and the README gives a reviewer path that rebuilds every verdict
+from the shipped results without solving any column. The column
 solver is imported unchanged from the companion study's archive,
 \url{https://doi.org/10.5281/zenodo.23323685}.\cite{zenodo_p1} The data behind every figure are in the results files
 named in the source comments of the manuscript source. References cited only in the ESI are listed at the end of the

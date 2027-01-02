@@ -56,6 +56,11 @@ def library_numbers():
     import statistics as st
     load = lambda n: json.load(open(os.path.join(ROOT, "results", n), encoding="utf-8"))
     s16, f16, s15 = load("p2_e16_summary.json"), load("p2_e16_failures.json"), load("p2_e15_summary.json")
+    KA = load("p2_e16_kaware.json")
+    kp, kl, kt = KA["pair|ratio_and_k"], KA["lin5|ratio_and_k"], KA["ratio_successes_and_with_k"]["pair"]
+    share = lambda d: f"{100 * kt[d][1] / kt[d][0]:.0f}"
+    inexact = {k: v for k, v in s15["slices"].items() if not k.startswith("sigma=0.0|eps=0.0|")}
+    g15 = [-v["gap_eq"] for v in inexact.values() if v["gap_eq"] is not None]
     S, H, T, A = s16["slices"], s16["headline"], f16["tally"], f16["against_identifiability"]
     pc = BS + "," + BS + "%"
     g = lambda x: "$>$1,000" if x == ">1000" else f"{x:.0f}" if x >= 10 else f"{x:.1f}" if x >= 1 else f"{x:.2f}"
@@ -101,8 +106,13 @@ def library_numbers():
         ("E16 against identifiability", f"in {A['lin5']['before']} of the {H['n_boundary_noisy']['lin5']} conditions, and together with it in two"),
         ("E16 informative", f"informative in {sp['lin5']['informative']} of {sp['lin5']['successful']} with five terms and in "
                             f"{sp['full']['informative']} of {sp['full']['successful']} with eight, but in only {sp['pair']['informative']} of {sp['pair']['successful']} with two"),
-        ("E15 counts", f"{s15['headline']['n_eq_boundary']} of the 96 conditions had a boundary instead of {s15['headline']['n_free_boundary']}"),
-        ("E15 gap", f"in all {s15['headline']['n_gap']} that could be compared"),
+        ("E15 counts", f"{sum(v['eq']['da'] is not None for v in inexact.values())} of the {len(inexact)} conditions with noise or isotherm error had a boundary instead of {sum(v['da_free'] is not None for v in inexact.values())}"),
+        ("E15 gap", f"at least {math.floor(10 * min(g15)) / 10:.1f} decades before identifiability in all {len(g15)},"),
+        ("E16 k-aware (abstract)", f"failed a median of {-kp['gap_min_med_max'][1]:.2f} decade before it"),
+        ("E16 k right by level", f"{share('10.0')}{pc} had a fitted $k$ within a factor of two of the truth at $" + BS + f"Da = 10$, {share('31.622776601683793')}{pc} at 31.6, {share('100.0')}{pc} at 100 and none at 316"),
+        ("E16 k-aware words", f"in {kp['against_identifiability']['before']} of the {kp['n']} conditions and together with it in {kp['against_identifiability']['with']}, by a median of {-kp['gap_min_med_max'][1]:.2f} decade"),
+        ("E16 k-aware conclusions", f"in {kp['against_identifiability']['before']} of {kp['n']} conditions and together with it in {kp['against_identifiability']['with']} (post hoc)"),
+        ("E16 k-aware, five terms", f"({kl['against_identifiability']['before']} and one of {kl['n']})"),
         ("E16 adequacy", f"rejected {100 * H['d_adequacy']['false_rejected']:.0f}{pc} of the wrong laws but also "
                          f"{100 - 100 * H['d_adequacy']['true_accepted']:.0f}{pc} of the right ones"),
         ("E16 isotherm error, five terms", f"approx {min(rng(low[1:], 'lin5')):.0f}$ to {max(rng(low[1:], 'lin5')):.0f}, while quadrupling the "
@@ -114,13 +124,17 @@ def library_numbers():
     ]
     checks = [("5 % noise below 1", max(rng(n5, "lin5")) < 1), ("two conditions together", A["lin5"]["with"] == 2),
               ("five above the range", A["pair"]["with or after"] == 5 and "before" not in A["pair"]),
-              ("smallest E15 gap >= 0.5", s15["headline"]["gap_min_med_max"][2] <= -0.5),
+              ("no two-term boundary beyond identifiability with k right", "after" not in kp["against_identifiability"] and kl["against_identifiability"]["with"] == 1),
+              ("no success with k right at 316 and above", kt["316.22776601683796"][1] == kt["1000.0"][1] == 0),
+              ("five noise-free slices with discovery beyond identifiability", sum(v["full"]["da"] == ">1000" and bool(v["da_ident"]) for v in S.values()) == 5),
+              ("of those five, two fail first with k right and three have no boundary", sorted(
+                  load("p2_verdicts.json")["H2b_k_sensitivity"][k]["gap_decades"] is None for k, v in S.items()
+                  if v["full"]["da"] == ">1000" and v["da_ident"]) == [False, False, True, True, True]),
               ("higher noise leaves >= 1.58 decades", min(b[c]["ident-lin5"]["median"] for c in b if "0.005|" not in c.split("eps")[0]
                                                          and b[c]["ident-lin5"]["n"]) > 1.55),
               ("adequacy not useful", not H["d_adequacy"]["useful"]), ("fits per library", T["full"]["all"]["n"] == 29160)]
-    cost = [math.log10(st.median(x) / st.median(y)) for x, y in
-            [([v["lin5"]["da"] for k, v in S.items() if k.startswith(f"sigma=0.005|eps=0.0|{i}")], two[i]) for i in two]]
-    checks.append(("2 % isotherm error costs one to three decades", all(0.95 <= x <= 3.05 for x in cost)))
+    cost = [math.log10(S[k.replace("eps=0.02", "eps=0.0")]["lin5"]["da"] / v["lin5"]["da"]) for k, v in S.items() if k.startswith("sigma=0.005|eps=0.02|")]
+    checks.append(("2 % isotherm error costs 0.6 to 3 decades", round(min(cost), 1) == 0.6 and round(max(cost)) == 3))
     tl = lambda lib: [P(lib, k, 1) for k in ("ok", "misses", "adds", "only the pair")]
     x = tl("full")
     y, z = tl("lin5"), tl("pair")
@@ -128,6 +142,10 @@ def library_numbers():
     esi = [
         ("E15 gain", f"was {s15['headline']['gain_min_med_max'][1]:.2f} decade"),
         ("E15 gap", f"{s15['headline']['n_gap']} slices (median {-s15['headline']['gap_min_med_max'][1]:.2f} decades left)"),
+        ("E15 inexact", f"the smallest gap is {min(g15):.2f} decades ({len(g15)} slices)"),
+        ("E16 k-aware, two terms", f"in {kp['against_identifiability']['before']} of the {kp['n']} slices with noise, with it in {kp['against_identifiability']['with']} and after it in none (gap 0 to {-kp['gap_min_med_max'][0]:.2f} decade, median {-kp['gap_min_med_max'][1]:.2f})"),
+        ("E16 k tally", f"{kt['10.0'][1]:,} of {kt['10.0'][0]:,} had such a $k$ at $" + BS + f"Da = 10$, {kt['31.622776601683793'][1]:,} of {kt['31.622776601683793'][0]:,} at 31.6, {kt['100.0'][1]} of {kt['100.0'][0]:,} at 100, and none of {kt['316.22776601683796'][0]:,} at 316 and {kt['1000.0'][0]:,} at 1,000"),
+        ("E16 k-aware medians", f"become {-kl['gap_median_by_cell']['sigma=0.005|eps=0.0']['median']:.2f} (exact isotherm) and {-kl['gap_median_by_cell']['sigma=0.005|eps=0.005']['median']:.2f} decade"),
         ("E15 both", f"Of the {s15['headline']['n_gain']} slices with a boundary for both"),
         ("E15 share", f"decade ({100 * s15['headline']['share_gain_ge_tol']:.0f}{pc}, where"),
         ("E16 new Pe", f"in {n16} of {n16} slices, and over all three in {a['n_both']} of {a['n_both']}"),
