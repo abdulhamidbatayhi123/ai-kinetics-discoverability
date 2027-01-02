@@ -157,6 +157,14 @@ python -m pytest -m "not slow"   # the test suite without its ten slowest tests 
 The other figure scripts that need no fields run the same way: `fig_p2_overview.py`,
 `fig_p2_guide.py`, `fig_p2_extended.py` and `fig_p2_ed6_reaction.py`.
 
+**The two analyses added last** read the E16 row files, which are shipped packed (about a minute each):
+
+```bash
+cd results && tar xJf e16_rows.tar.xz && cd ..
+python p2_e16_kaware.py          # -> results/p2_e16_kaware.json
+python p2_e17_lastlevel.py       # -> results/p2_e17_lastlevel.json; stops if a published boundary is not reproduced
+```
+
 **Steps that take half an hour or more.**
 
 ```bash
