@@ -93,26 +93,26 @@ def library_numbers():
     main = [
         ("E16 wrong-ratio share (abstract)", f"ratio made up {P('full', 'only the pair', 1)}{pc} of the fits"),
         ("E16 median rise (abstract)", f"by a median of {a['min_med_max'][1]:.2f} decade"),
-        ("E16 tally", f"law in {P('full', 'ok')}{pc} of its fits; {P('full', 'misses')}{pc} of the fits missed a true term and "
+        ("E16 tally", f"rule in {P('full', 'ok')}{pc} of its fits; {P('full', 'misses')}{pc} of the fits missed a true term and "
                       f"{P('full', 'adds')}{pc} added terms to the true pair"),
         ("E16 wrong ratio", f"Only {P('full', 'only the pair', 1)}{pc} returned the true pair"),
         ("E16 pair beyond", f"in {A['pair']['after']} of the {H['n_boundary_noisy']['pair']} conditions with a boundary, and at every level tested in the other five"),
-        ("E16 rise", f"by at least {a['min_med_max'][0]:.2f} decade in all {a['n_both']} conditions where both libraries had one, with a "
+        ("E16 rise", f"fitted discovery boundary rose by at least {a['min_med_max'][0]:.2f} decade in all {a['n_both']} conditions where both libraries had one, with a "
                      f"median rise of {a['min_med_max'][1]:.2f} decade, and {H['n_boundary_noisy']['lin5']} of the 72 conditions had a boundary "
                      f"instead of {H['n_boundary_noisy']['full']}"),
-        ("E16 accurate data", f"up to $" + BS + f"Da " + BS + f"approx {min(rng(low, 'lin5')):.0f}$ to {max(rng(low, 'lin5')):.0f}, against at most {max(rng(low, 'full')):.0f} with eight terms"),
+        ("E16 accurate data", f"up to $" + BS + f"Da " + BS + f"approx {min(rng(low, 'lin5')):.0f}$ to {max(rng(low, 'lin5')):.0f} by the fitted boundary, against at most {max(rng(low, 'full')):.0f} with eight terms"),
         ("E16 median gaps", f"shrank to {med('sigma=0.005|eps=0.0')} and {med('sigma=0.005|eps=0.005')} decade"),
-        ("E16 2 % noise", f"still only {min(rng(q2, 'lin5')):.1f} to {max(rng(q2, 'lin5')):.1f}, and at 5{pc} noise it stayed below 1"),
+        ("E16 2 % noise", f"which was still only {min(rng(q2, 'lin5')):.1f} to {max(rng(q2, 'lin5')):.1f}, and about 1.0 decade by the last crossing. At 5{pc} noise the fitted boundary stayed below 1"),
         ("E16 against identifiability", f"in {A['lin5']['before']} of the {H['n_boundary_noisy']['lin5']} conditions, and together with it in two"),
         ("E16 informative", f"informative in {sp['lin5']['informative']} of {sp['lin5']['successful']} with five terms and in "
                             f"{sp['full']['informative']} of {sp['full']['successful']} with eight, but in only {sp['pair']['informative']} of {sp['pair']['successful']} with two"),
         ("E15 counts", f"{sum(v['eq']['da'] is not None for v in inexact.values())} of the {len(inexact)} conditions with noise or isotherm error had a boundary instead of {sum(v['da_free'] is not None for v in inexact.values())}"),
-        ("E15 gap", f"at least {math.floor(10 * min(g15)) / 10:.1f} decades before identifiability in all {len(g15)},"),
+        ("E15 gap", f"at least {math.floor(10 * min(g15)) / 10:.1f} decades before identifiability in all {len(g15)} ("),
         ("E16 k-aware (abstract)", f"failed a median of {-kp['gap_min_med_max'][1]:.2f} decade before it"),
         ("E16 k right by level", f"{share('10.0')}{pc} had a fitted $k$ within a factor of two of the truth at $" + BS + f"Da = 10$, {share('31.622776601683793')}{pc} at 31.6, {share('100.0')}{pc} at 100 and none at 316"),
         ("E16 k-aware words", f"in {kp['against_identifiability']['before']} of the {kp['n']} conditions and together with it in {kp['against_identifiability']['with']}, by a median of {-kp['gap_min_med_max'][1]:.2f} decade"),
         ("E16 k-aware conclusions", f"in {kp['against_identifiability']['before']} of {kp['n']} conditions and together with it in {kp['against_identifiability']['with']} (post hoc)"),
-        ("E16 k-aware, five terms", f"({kl['against_identifiability']['before']} and one of {kl['n']})"),
+        ("E16 k-aware, five terms", f"({kl['against_identifiability']['before']} and one of {kl['n']}, fitted)"),
         ("E16 adequacy", f"rejected {100 * H['d_adequacy']['false_rejected']:.0f}{pc} of the wrong laws but also "
                          f"{100 - 100 * H['d_adequacy']['true_accepted']:.0f}{pc} of the right ones"),
         ("E16 isotherm error, five terms", f"approx {min(rng(low[1:], 'lin5')):.0f}$ to {max(rng(low[1:], 'lin5')):.0f}, while quadrupling the "
@@ -120,7 +120,7 @@ def library_numbers():
         ("E16 2 % isotherm error", f"about {min(two['langmuir']):.1f} to {max(two['langmuir']):.1f} for the Langmuir sorbent and "
                                    f"{min(two['step']):.0f} to {max(two['step']):.0f} for the step isotherm"),
         ("E16 same data, Section 3.9", f"up to $" + BS + "Da " + BS + f"approx {min(rng(low[1:], 'lin5')):.0f}$ to {max(rng(low[1:], 'lin5')):.0f}"),
-        ("E16 conclusions", f"in all {a['n_both']} comparable conditions (median {a['min_med_max'][1]:.2f} decade)"),
+        ("E16 conclusions", f"in all {a['n_both']} comparable conditions (median {a['min_med_max'][1]:.2f} decade;"),
     ]
     checks = [("5 % noise below 1", max(rng(n5, "lin5")) < 1), ("two conditions together", A["lin5"]["with"] == 2),
               ("five above the range", A["pair"]["with or after"] == 5 and "before" not in A["pair"]),
@@ -141,7 +141,7 @@ def library_numbers():
     n16 = H["a_new_pe"]["n_both"]
     esi = [
         ("E15 gain", f"was {s15['headline']['gain_min_med_max'][1]:.2f} decade"),
-        ("E15 gap", f"{s15['headline']['n_gap']} slices (median {-s15['headline']['gap_min_med_max'][1]:.2f} decades left)"),
+        ("E15 gap", f"{s15['headline']['n_gap']} slices (median {-s15['headline']['gap_min_med_max'][1]:.2f} decades left, fitted boundaries)"),
         ("E15 inexact", f"the smallest gap is {min(g15):.2f} decades ({len(g15)} slices)"),
         ("E16 k-aware, two terms", f"in {kp['against_identifiability']['before']} of the {kp['n']} slices with noise, with it in {kp['against_identifiability']['with']} and after it in none (gap 0 to {-kp['gap_min_med_max'][0]:.2f} decade, median {-kp['gap_min_med_max'][1]:.2f})"),
         ("E16 k tally", f"{kt['10.0'][1]:,} of {kt['10.0'][0]:,} had such a $k$ at $" + BS + f"Da = 10$, {kt['31.622776601683793'][1]:,} of {kt['31.622776601683793'][0]:,} at 31.6, {kt['100.0'][1]} of {kt['100.0'][0]:,} at 100, and none of {kt['316.22776601683796'][0]:,} at 316 and {kt['1000.0'][0]:,} at 1,000"),
@@ -149,7 +149,7 @@ def library_numbers():
         ("E15 both", f"Of the {s15['headline']['n_gain']} slices with a boundary for both"),
         ("E15 share", f"decade ({100 * s15['headline']['share_gain_ge_tol']:.0f}{pc}, where"),
         ("E16 new Pe", f"in {n16} of {n16} slices, and over all three in {a['n_both']} of {a['n_both']}"),
-        ("E16 tally 8", f"{x[0]}{pc} recovered the law, {x[1]}{pc} missed a true term, {x[2]}{pc} added terms to the true pair, {x[3]}{pc} returned"),
+        ("E16 tally 8", f"{x[0]}{pc} met the success rule (the right terms, with a ratio within 10{pc}; $k$ not checked), {x[1]}{pc} missed a true term, {x[2]}{pc} added terms to the true pair, {x[3]}{pc} returned"),
         ("E16 tally 5", f"Five terms: {y[0]}, {y[1]}, {y[2]} and {y[3]}{pc}"),
         ("E16 tally 2", f"{z[0]}, {z[1]}, 0 and {z[3]}{pc}"),
         ("E16 refit", f"The {f16['independent_refit']['n']} boundaries inside the tested range"),
@@ -160,7 +160,111 @@ def library_numbers():
         d = [math.log10(v["lin5+" + arm]["da"] / v["lin5"]["da"]) for k, v in S.items() if not k.startswith("sigma=0.0|")
              and "lin5+" + arm in v and v["lin5"]["da"] and v["lin5+" + arm]["da"] and ">1000" not in (v["lin5"]["da"], v["lin5+" + arm]["da"])]
         esi.append((f"E16 plus {arm}", f"{-st.median(d):.2f}" + (" decade" if arm == "c*q" else "") + f" for ${lab}$ ({len(d)}"))
+    last_level_numbers(main, esi, checks)
     return main, esi, checks
+
+
+def last_level_numbers(main, esi, checks):
+    """E17 (post hoc): writes the ESI table of the last crossings and adds the bindings of every number quoted."""
+    import json
+    J = json.load(open(os.path.join(ROOT, "results", "p2_e17_lastlevel.json"), encoding="utf-8"))
+    H, S = J["headline"], J["slices"]
+    pc = BS + "," + BS + "%"
+    V, N, L = H["37 verdict slices"], H["72 noisy slices"], H["five terms, 72 noisy slices"]
+    med = H["median gap by noise and isotherm error [decades, slices]"]
+    cols = ("eight fitted", "eight last", "eight any", "five fitted", "five last", "five any")
+    val = lambda x: "none" if not x else f"{abs(x[0]) if abs(x[0]) < .005 else x[0]:.2f} ({x[1]})".replace("-", "$-$")
+    lines = []
+    for k, v in med.items():
+        s, e = (100 * float(p.split("=")[1]) for p in k.split("|"))
+        lines.append(" & ".join([f"{s:g}", f"{e:g}"] + [val(v[c]) for c in cols]) + " " + BS + BS)
+    mc = lambda t: BS + "multicolumn{3}{c}{" + t + "}"
+    open(os.path.join(HERE, "esi_tab_lastcrossing.tex"), "w", encoding="utf-8", newline="\n").write(
+        "% written by build_dd.py from results/p2_e17_lastlevel.json; do not edit\n" + BS + "begin{tabular}{@{}rrllllll@{}}\n" + BS + "toprule\n"
+        + " & & " + mc("eight terms") + " & " + mc("five terms") + " " + BS + BS + "\n" + BS + "cmidrule(lr){3-5}" + BS + "cmidrule(l){6-8}\n"
+        + "$" + BS + "sigma$ (" + BS + "%) & $" + BS + "varepsilon$ (" + BS + "%)" + " & fitted & last crossing & any method" * 2 + " " + BS + BS + "\n"
+        + BS + "midrule\n" + "\n".join(lines) + "\n" + BS + "bottomrule\n" + BS + "end{tabular}\n")
+    lo = lambda h: -h["min_med_max"][2]
+    mid = lambda h: -h["min_med_max"][1]
+    ew = lambda h: h["words"]
+    sel, anyc, anyl = V["selected|last_crossing"], V["any|last_crossing"], V["any|last_level"]
+    small = H["37: last-level gap of any method smaller than 1.6"]
+    rise, r33 = L["rise over eight terms, last crossing"], L["rise, last crossing, where the fitted boundary exists for both"]
+    cell = lambda s, e: L["last_crossing"][f"sigma={s}|eps={e}"]["da"]
+    cost = L["cost of 2 % isotherm error at 0.5 % noise, last crossing"]
+    lv, k2 = H["two terms with k, levels below identifiability"], H["two terms with k, fewer/equal/more successes than identifiable"]
+    m = lambda c, r: med[c][r][0]
+    q5 = [m(f"sigma=0.05|eps={e}", r) for e in ("0.0", "0.005", "0.02") for r in ("five fitted", "five last")]
+    main += [
+        ("E17 abstract, any method", f"(at least {lo(anyc):.1f} decade by the most generous post hoc reading)"),
+        ("E17 abstract, rise", f"decade ({rise['min_med_max'][1]:.2f} by the last 50{pc} crossing)"),
+        ("E17 bands", f"In {V['bands among slices with success'][0]} of the 37 slices the selected method succeeded in fewer than half"),
+        ("E17 selected", f"was at least {lo(sel):.1f} decades, with a median of {mid(sel):.1f}"),
+        ("E17 any", f"least {lo(anyc):.1f} decade (median {mid(anyc):.1f}); by the last tested level it was at least {lo(anyl):.2f} decades, and below 1.6 in {small} slices"),
+        ("E17 noisy", f"in all {N['any|last_crossing']['n']} conditions with noise in which any method reached"),
+        ("E17 Table 5", f"the gap is $-{lo(anyl):.2f}$ or more negative in the {anyl['n']} slices that have one and smaller than 1.6 decades in {small}"),
+        ("E17 split", f"coincided in {lv['0']} of the 72 conditions, were one level apart in {lv['1']} and two apart in four"),
+        ("E17 five-term bands", f"In {L['bands_fitted']} of the {L['n_fitted']} conditions the selected five-term method failed at $" + BS + "Da = 0.1$"),
+        ("E17 rise", f"rose in {rise['n_up']} of the {rise['n']} conditions in which both libraries have one, by a median of {rise['min_med_max'][1]:.2f} decade and by at least 0.25 decade in {L['rise, last crossing, at least 0.25 decade']}"),
+        ("E17 accurate data", f"({m('sigma=0.005|eps=0.0', 'five last'):.2f} and {m('sigma=0.005|eps=0.005', 'five last'):.2f} by the last crossing)"),
+        ("E17 words", f"by the last crossing it did so in {ew(L['last_crossing']['all'])['before']} of {L['last_crossing']['all']['n']} and together with it in one"),
+        ("E17 any five", f"of {L['any_last_crossing']['all']['n']} conditions, discovery then failed first in {ew(L['any_last_crossing']['all'])['before']}, with identifiability in eight and after it in one"),
+        ("E17 E15", f"(at least {lo(H['E15, 90 inexact slices, last crossing']):.1f} decade by the last crossing, in {H['E15, 90 inexact slices, last crossing']['n']})"),
+        ("E17 isotherm error", f"({cell('0.005', '0.005')[0]:.0f} to {cell('0.005', '0.005')[1]:.0f} and {cell('0.02', '0.0')[0]:.1f} to {cell('0.02', '0.0')[1]:.0f} by the last crossing)"),
+        ("E17 cost", f"{cost[0]:.1f} to {cost[2]:.1f} decades, with a median of {cost[1]:.1f}"),
+        ("E17 Section 3.9", f"at least {lo(anyc):.1f} decade short"),
+        ("E17 Section 3.9, levels", f"in {H['eight terms, noisy slices where any method reaches 50 % at Da >= 10']} of the 72 conditions with noise some method"),
+        ("E17 conclusions", f"the gap was still at least {lo(anyc):.1f} decade (post hoc)"),
+        ("E17 conclusions, rise", f"{rise['min_med_max'][1]:.2f} by the last 50{pc} crossing, which rose in {rise['n_up']} of {rise['n']}"),
+        ("E17 conclusions, cost", f"({cost[0]:.1f} to {cost[2]:.1f} by the last crossing)"),
+    ]
+    up8, n8 = H["eight terms, last crossing more than 0.25 decade above the fitted boundary, 72"]
+    e15 = H["E15, 90 inexact slices, last crossing"]
+    esi += [
+        ("E17 E15", f"or {lo(e15):.2f} decades by the last crossing defined below ({e15['n']} slices)"),
+        ("E17 bands", f"{L['bands_fitted']} of the {L['n_fitted']} slices with a fitted five-term boundary"),
+        ("E17 eight terms", f"above the fitted boundary in {up8} of {n8} slices"),
+        ("E17 rise", f"by {r33['min_med_max'][0]:.2f} to {r33['min_med_max'][2]:.2f} decades (median {r33['min_med_max'][1]:.2f}); across all {rise['n']} slices in which both have a last crossing the median rise was {rise['min_med_max'][1]:.2f} decade"),
+        ("E17 fall", f"it fell by {-rise['min_med_max'][0]:.2f} decade"),
+        ("E17 identifiability", f"at {lo(V['any|last_crossing, identifiability read the same way']):.2f} decade ({lo(anyc):.2f} against the fitted one)"),
+        ("E17 levels", f"coincided in {lv['0']} slices, were one level apart in {lv['1']} and two apart in four"),
+        ("E17 successes", f"identifiable in in {k2[0]} slices and in as many in three"),
+    ]
+    ex = json.load(open(os.path.join(ROOT, "results", "p2_e16_summary.json"), encoding="utf-8"))["slices"]["sigma=0.02|eps=0.0|step|pe=1.0"]["lin5"]
+    m7 = json.load(open(os.path.join(ROOT, "results", "p2_extra_m7.json"), encoding="utf-8"))["rows"]
+    pysr = lambda c: sum(bool(m7[f"{c}|{r}|m7|strong"]["success"]) for r in range(15, 60))
+    e05 = [S[f"sigma=0.005|eps=0.005|step|pe={p}"]["any"] for p in ("0.2", "1.0", "5.0")]
+    checks += [
+        ("E17: discovery first in all 36 and 44", ew(anyc) == ew(anyl) == {"before": 36} and ew(N["any|last_crossing"]) == {"before": 44}),
+        ("E17: one slice without 50 % at any level", len(H["37: no method reaches 50 % at any level"]) == 1),
+        ("E17: two levels apart in four, never the other way", lv["2"] == 4 and len(lv) == 3 and k2[1] == 3 and k2[2] == 0),
+        ("E17: seven more five-term conditions reach 50 %", L["n_last"] - L["n_fitted"] == 7 and L["bands"] - L["bands_fitted"] == 7),
+        ("E17: words of the best five-term method", ew(L["any_last_crossing"]["all"]) == {"before": 56, "with": 8, "after": 1}),
+        ("E17: five-term gaps at 2 % noise about 1.6 (fitted) and 1.0", all(round(m(f"sigma=0.02|eps={e}", "five fitted"), 1) == 1.6 and round(m(f"sigma=0.02|eps={e}", "five last"), 1) == 1.0 for e in ("0.0", "0.005"))),
+        ("E17: five-term gaps at 5 % noise about 1.7 or more", min(q5) > 1.7),
+        ("E17: no method above Da 31.6 with eight terms and noise", abs(H["eight terms, highest last level and last crossing of any method, 72"][0] - 31.6) < .1),
+        ("E17: weak ensemble at 0.5 % noise and isotherm error, step", [x["method"] for x in e05] == ["ensemble|weak"] * 3 and [round(x["last_level"], 1) for x in e05] == [3.2, 3.2, 31.6]),
+        ("E17: weak ensemble 1.4 below (step, Pe 19, 0.5 % noise)", S["sigma=0.005|eps=0.0|step|pe=5.0"]["any"]["method"] == "ensemble|weak"),
+        ("E17: example of a band", [round(x, 2) for x in list(ex["fraction"].values())[:7]] == [0, .22, .96, 1, 1, .71, .09] and round(ex["da"], 1) == 2.2),
+        ("symbolic regression at Da 10 and 2 % noise", (pysr("step_L1_pe1_da10|0.02|0.0"), pysr("langmuir_L1_pe1_da10|0.02|0.0")) == (44, 1)),
+    ]
+
+
+def figure_list():
+    """paper2_dd/FIGURES.md: the script and the data files behind every figure, from the provenance files."""
+    import json
+    main = B.strip_comments(open(os.path.join(HERE, "main_dd.tex"), encoding="utf-8").read())
+    esi = B.strip_comments(open(os.path.join(HERE, "esi_figs.tex"), encoding="utf-8").read())
+    rows = []
+    for pre, t in (("Fig. ", main), ("Fig. S", esi)):
+        for i, inc in enumerate(re.findall(r"includegraphics(?:\[[^]]*\])?\{([^}]*)\}", t), 1):
+            p = json.load(open(os.path.join(ROOT, "paper2_cs", os.path.splitext(inc)[0] + ".prov.json"), encoding="utf-8"))
+            src = ", ".join(f"`{x}`" for x in p["inputs"]) or "none (a drawn scheme)"
+            rows.append(f"| {pre}{i} | `{p['script']}` | {src} |")
+    open(os.path.join(HERE, "FIGURES.md"), "w", encoding="utf-8", newline="\n").write(
+        "# Script and data files behind every figure\n\nWritten by `paper2_dd/build_dd.py` from the provenance file saved with each figure "
+        "(`paper2_cs/figures/*.prov.json`, which also hold the SHA-256 of every input).\n\n| Figure | Script | Data files |\n|---|---|---|\n" + "\n".join(rows) + "\n")
+    return len(rows)
 
 
 def main():
@@ -176,6 +280,8 @@ def main():
     for desc, ok in lib_checks:
         if not ok:
             fail("G3", f"library tests: statement not supported by the results: {desc}")
+    if figure_list() != 18:
+        fail("G10", "FIGURES.md does not list 9 + 9 figures")
     os.chdir(HERE)
     for doc in ("main_dd.tex", "esi_dd.tex"):
         try:
@@ -206,10 +312,12 @@ def main():
     # Bindings whose sentence was reworded for this version: the new wording is accepted only if it appears in the
     # text AND carries every number of the binding's recomputed literal (so the number is still checked).
     reworded = {
+        "H2b gap range (Results)": "The gap between the fitted boundaries was 1.6 to 3.7 decades of",
+        "H2b gap range (abstract)": "the pre-registered boundaries lay 1.6 to 3.7 decades of the",
         "H2b slices with a verdict (abstract)": "Of the 96 slices, 37 had both",
-        "E11 gaps (abstract)": "and still by 0.7 to 2.0 decades with about 2,000",
+        "E11 gaps (abstract)": "Discovery still failed first by 0.7 to 2.0 decades with about 2,000",
         "E11 slices with both (Introduction)": "Discovery still failed first in the three slices with both boundaries",
-        "S1 above every noisy boundary": "above every discovery boundary found here with noise",
+        "S1 above every noisy boundary": "above every fitted discovery boundary found here with noise",
         "M1 successes": "recovered the law in one of its nine fits",
         "best subset weak vs noise at 2 % isotherm error (counts in SI Note 3)":
             "With 2" + BS + "," + BS + "% isotherm error and no noise, weak-form best-subset selection fitted the error "

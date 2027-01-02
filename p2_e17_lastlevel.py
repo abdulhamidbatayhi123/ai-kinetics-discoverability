@@ -125,6 +125,29 @@ def main():
     H["two terms with k, levels below identifiability"] = {str(a): b for a, b in sorted(steps.items())}
     H["two terms with k, fewer/equal/more successes than identifiable"] = [sum(v["pair_k"]["successes"] < v["pair_k"]["identifiable"] for v in noisy.values()),
         sum(v["pair_k"]["successes"] == v["pair_k"]["identifiable"] for v in noisy.values()), sum(v["pair_k"]["successes"] > v["pair_k"]["identifiable"] for v in noisy.values())]
+    span = lambda x: [float(np.min(x)), float(np.median(x)), float(np.max(x))]
+    both = lambda who, arm: {k: float(np.log10(v["lin5"][arm] / v[who]["last_crossing"])) for k, v in noisy.items()
+                             if v["lin5"][arm] and v[who]["last_crossing"] and INF not in (v["lin5"][arm], v[who]["last_crossing"])}
+    ra, rb = both("selected", "last_crossing"), both("any", "any_last_crossing")
+    L["rise, last crossing, where the fitted boundary exists for both"] = {"n": sum(noisy[k]["fitted"] is not None for k in ra), "min_med_max": span([x for k, x in ra.items() if noisy[k]["fitted"] is not None])}
+    L["rise, last crossing, at least 0.25 decade"] = sum(x >= .25 for x in ra.values())
+    L["rise, best method of each library chosen afterwards"] = {"n": len(rb), "n_up": sum(x > 0 for x in rb.values()), "median": float(np.median(list(rb.values())))}
+    H["eight terms, last crossing more than 0.25 decade above the fitted boundary, 72"] = [
+        sum(np.log10(v["selected"]["last_crossing"] / v["fitted"]) > .25 for v in noisy.values() if v["fitted"] and v["selected"]["last_crossing"]),
+        sum(bool(v["fitted"] and v["selected"]["last_crossing"]) for v in noisy.values())]
+    H["eight terms, noisy slices where any method reaches 50 % at Da >= 10"] = sum((v["any"]["last_level"] or 0) > 9.9 for v in noisy.values())
+    H["eight terms, highest last level and last crossing of any method, 72"] = [max(v["any"]["last_level"] or 0 for v in noisy.values()), max(v["any"]["last_crossing"] or 0 for v in noisy.values())]
+    med = {}
+    for s, e in itertools.product(E.SIGMAS[1:], E.EPSS):
+        vs = [v for k, v in noisy.items() if k.startswith(f"sigma={s}|eps={e}|")]
+        row = lambda g: [float(np.median(g)), len(g)] if (g := [-x for x in g if x is not None]) else None
+        med[f"sigma={s}|eps={e}"] = {"eight fitted": row([v["fitted_gap"] for v in vs]), "eight last": row([gap(v["selected"]["last_crossing"], v["da_ident"]) for v in vs]),
+                                     "eight any": row([gap(v["any"]["last_crossing"], v["da_ident"]) for v in vs]), "five fitted": row([gap(fin(v["lin5"]["fitted"]), v["da_ident"]) for v in vs]),
+                                     "five last": row([gap(v["lin5"]["last_crossing"], v["da_ident"]) for v in vs]), "five any": row([gap(v["lin5"]["any_last_crossing"], v["da_ident"]) for v in vs])}
+    H["median gap by noise and isotherm error [decades, slices]"] = med
+    e15 = load("p2_e15_summary.json")["slices"]
+    g15 = {k: gap(last_crossing({float(d): [f] for d, f in v["eq"]["fraction"].items()}), v["da_ident"]) for k, v in e15.items() if not k.startswith("sigma=0.0|eps=0.0|")}
+    H["E15, 90 inexact slices, last crossing"] = head(list(g15.values()))
     clean = lambda x: ({k: clean(v) for k, v in x.items()} if isinstance(x, dict) else [clean(v) for v in x] if isinstance(x, list) else ">1000" if x == INF else x.item() if isinstance(x, np.generic) else x)
     write_atomic({"_what": " ".join(__doc__.split("\n\n")[0].split()), "headline": clean(H), "slices": clean(out)}, "results/p2_e17_lastlevel.json")
     print(json.dumps(clean(H), indent=1))

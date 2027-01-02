@@ -1019,7 +1019,21 @@
     0.22857142857142865,
     0.6750868055555557,
     2.9375
-   ]
+   ],
+   "rise, last crossing, where the fitted boundary exists for both": {
+    "n": 33,
+    "min_med_max": [
+     0.11458333333333345,
+     0.7380050505050504,
+     3.225
+    ]
+   },
+   "rise, last crossing, at least 0.25 decade": 28,
+   "rise, best method of each library chosen afterwards": {
+    "n": 44,
+    "n_up": 43,
+    "median": 0.8963509316770186
+   }
   },
   "two terms with k, levels below identifiability": {
    "0": 27,
@@ -1030,7 +1044,305 @@
    69,
    3,
    0
-  ]
+  ],
+  "eight terms, last crossing more than 0.25 decade above the fitted boundary, 72": [
+   26,
+   33
+  ],
+  "eight terms, noisy slices where any method reaches 50 % at Da >= 10": 11,
+  "eight terms, highest last level and last crossing of any method, 72": [
+   31.622776601683793,
+   70.50408581378379
+  ],
+  "median gap by noise and isotherm error [decades, slices]": {
+   "sigma=0.005|eps=0.0": {
+    "eight fitted": [
+     1.9388678944348727,
+     6
+    ],
+    "eight last": [
+     1.6715564748735,
+     6
+    ],
+    "eight any": [
+     1.1074110643350246,
+     6
+    ],
+    "five fitted": [
+     0.4466689502061967,
+     6
+    ],
+    "five last": [
+     0.46655673096740635,
+     6
+    ],
+    "five any": [
+     0.29624328962207436,
+     6
+    ]
+   },
+   "sigma=0.005|eps=0.005": {
+    "eight fitted": [
+     3.360253170422536,
+     3
+    ],
+    "eight last": [
+     3.4341182539841517,
+     5
+    ],
+    "eight any": [
+     2.468065948325392,
+     6
+    ],
+    "five fitted": [
+     0.5621076548848531,
+     6
+    ],
+    "five last": [
+     0.5692052378710335,
+     6
+    ],
+    "five any": [
+     0.48441148373914156,
+     6
+    ]
+   },
+   "sigma=0.005|eps=0.02": {
+    "eight fitted": null,
+    "eight last": [
+     1.348312192169245,
+     2
+    ],
+    "eight any": [
+     1.348312192169245,
+     2
+    ],
+    "five fitted": [
+     2.0404476720474367,
+     6
+    ],
+    "five last": [
+     1.1453272692007992,
+     6
+    ],
+    "five any": [
+     0.690881678807312,
+     6
+    ]
+   },
+   "sigma=0.005|eps=0.05": {
+    "eight fitted": null,
+    "eight last": null,
+    "eight any": null,
+    "five fitted": null,
+    "five last": [
+     0.45593582928426213,
+     3
+    ],
+    "five any": [
+     -0.00010812675969385458,
+     3
+    ]
+   },
+   "sigma=0.02|eps=0.0": {
+    "eight fitted": [
+     2.0348910060662297,
+     6
+    ],
+    "eight last": [
+     1.5324731458297103,
+     6
+    ],
+    "eight any": [
+     1.2821603971316275,
+     6
+    ],
+    "five fitted": [
+     1.590957331078799,
+     6
+    ],
+    "five last": [
+     0.9605300975391886,
+     6
+    ],
+    "five any": [
+     0.6821946008810305,
+     6
+    ]
+   },
+   "sigma=0.02|eps=0.005": {
+    "eight fitted": [
+     2.3627627490631573,
+     6
+    ],
+    "eight last": [
+     1.8281180620805544,
+     6
+    ],
+    "eight any": [
+     1.8281180620805544,
+     6
+    ],
+    "five fitted": [
+     1.587762405500452,
+     6
+    ],
+    "five last": [
+     1.0013730053512295,
+     6
+    ],
+    "five any": [
+     0.8106529963321591,
+     6
+    ]
+   },
+   "sigma=0.02|eps=0.02": {
+    "eight fitted": [
+     2.7531561706915686,
+     1
+    ],
+    "eight last": [
+     1.2446396573461076,
+     2
+    ],
+    "eight any": [
+     1.2446396573461076,
+     2
+    ],
+    "five fitted": [
+     2.2285346571243543,
+     6
+    ],
+    "five last": [
+     1.2146756959863563,
+     6
+    ],
+    "five any": [
+     1.022201471750268,
+     6
+    ]
+   },
+   "sigma=0.02|eps=0.05": {
+    "eight fitted": null,
+    "eight last": null,
+    "eight any": null,
+    "five fitted": null,
+    "five last": [
+     0.871584125885053,
+     3
+    ],
+    "five any": [
+     0.871584125885053,
+     3
+    ]
+   },
+   "sigma=0.05|eps=0.0": {
+    "eight fitted": [
+     2.502407041857168,
+     5
+    ],
+    "eight last": [
+     1.9904383998019952,
+     6
+    ],
+    "eight any": [
+     1.9904383998019952,
+     6
+    ],
+    "five fitted": [
+     1.9258493456388028,
+     6
+    ],
+    "five last": [
+     1.735856632884702,
+     6
+    ],
+    "five any": [
+     1.0548551311684549,
+     6
+    ]
+   },
+   "sigma=0.05|eps=0.005": {
+    "eight fitted": [
+     2.5240894425830898,
+     5
+    ],
+    "eight last": [
+     2.037184882485978,
+     6
+    ],
+    "eight any": [
+     2.037184882485978,
+     6
+    ],
+    "five fitted": [
+     1.9480356790657973,
+     6
+    ],
+    "five last": [
+     1.7401275073265294,
+     6
+    ],
+    "five any": [
+     1.0586889297403226,
+     6
+    ]
+   },
+   "sigma=0.05|eps=0.02": {
+    "eight fitted": [
+     2.440368906844069,
+     2
+    ],
+    "eight last": [
+     2.1572915820781686,
+     4
+    ],
+    "eight any": [
+     2.1572915820781686,
+     4
+    ],
+    "five fitted": [
+     2.0606823961820875,
+     6
+    ],
+    "five last": [
+     1.8607911978540352,
+     6
+    ],
+    "five any": [
+     1.0974364969993347,
+     6
+    ]
+   },
+   "sigma=0.05|eps=0.05": {
+    "eight fitted": null,
+    "eight last": null,
+    "eight any": null,
+    "five fitted": [
+     2.415009429310572,
+     2
+    ],
+    "five last": [
+     2.2461271574362156,
+     3
+    ],
+    "five any": [
+     0.750254137012464,
+     5
+    ]
+   }
+  },
+  "E15, 90 inexact slices, last crossing": {
+   "n": 61,
+   "words": {
+    "before": 61
+   },
+   "min_med_max": [
+    -3.505453720375204,
+    -2.2540160555967734,
+    -1.0162286990297946
+   ]
+  }
  },
  "slices": {
   "sigma=0.0|eps=0.0|langmuir|pe=0.2": {

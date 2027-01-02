@@ -2,7 +2,7 @@
 \begin{figure}[tbp]
 \centering
 {\includegraphics{figures/fig_p2_guide.pdf}}
-\caption{\textbf{What column data allow, by Damk\"ohler number.} Bars end at the 50\,\% boundary of discovery of
+\caption{\textbf{What column data allow, by Damk\"ohler number.} Bars end at the pre-registered (fitted) 50\,\% boundary of discovery of
 the law from the eight-term library (blue) and of identifiability of the rate constant (vermilion); the darker end spans the boundary over the
 isotherms and P\'eclet numbers (numbers: conditions with a boundary, of six); dash-dotted, choice among three candidate
 laws (post hoc). Below: published packed beds and the closest prior study\cite{santana2023} (filled: its Langmuir
@@ -185,7 +185,7 @@ solves on 400 spatial cells with 400 stored times, plus 9 isothermal solves for 
 \centering
 \small
 \caption{\textbf{Design grid.} Every combination was run for discovery and identifiability on O1; the other methods
-and observation models ran on the subsets in Table~4 and Section~2.4. A condition is one isotherm, P\'eclet number,
+and observation models ran on the subsets in Table~4 and Section~2.4. A condition (also called a slice) is one isotherm, P\'eclet number,
 noise level and isotherm-error level (96 in all), across the nine $\Da$ levels.}
 \label{tab:design}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
@@ -313,7 +313,15 @@ curve could locate. The boundary is the crossing of the fitted curve, so a condi
 stays just below 50\,\% can still have one: in one slice (Langmuir, $\Pe \approx 19$, 2\,\% noise and isotherm error)
 success was 0.49 at the two lowest levels and the curve crosses 50\,\% at $\Da = 0.16$. In all, 10 of the 37 discovery
 boundaries lie within 0.25 decade of the lowest level, $\Da = 0.1$; their slices have gaps of 2.4 to 3.7 decades, so
-the narrowest gaps do not depend on them. The main test (H2b) compared the two
+the narrowest gaps do not depend on them.
+
+One falling curve cannot describe a method that fails at the lowest $\Da$, succeeds at intermediate rates and fails again. The
+crossing fitted to such a band lies below the last level with success. The fitted boundary was pre-registered and decides every
+verdict, but two other readings are given beside it (post hoc): the \emph{last level}, the highest tested $\Da$ with success in at least half
+of the replicates, and the \emph{last crossing}, where success, interpolated linearly in $\log_{10}\Da$ from that level to the next, falls
+to 50\,\%. Both were applied to the method selected in each condition and to the best of all methods, chosen after the fact (Note~S5).
+
+The main test (H2b) compared the two fitted
 boundaries through the gap
 \begin{equation}\label{eq:gap}
 \Delta = \log_{10}\Da^{*}_{\mathrm{disc}} - \log_{10}\Da^{*}_{\mathrm{ident}},
@@ -370,8 +378,9 @@ three parts: the cost of three more candidate terms, the cost of choosing among 
 the true pair. A small library can succeed because it leaves little else to return. Each success at a step-isotherm level was
 therefore called informative only if the same method returned the LDF law in at most 10\,\% of the replicates simulated with
 the other law, L2. In the second test, a condition in which a library succeeded in at least half of the replicates at every level was counted as having its
-boundary above $\Da = 1{,}000$. The first test did not use this rule, so it is reported only for the 90 conditions with noise or isotherm error. After an
-independent reading of this article, the second test was also read with the pre-registered rule that success needs a fitted $k$ within a factor of two of the truth. A count of how the fits failed was made after the results were read. The full
+boundary above $\Da = 1{,}000$. The first test did not use this rule, so it is reported only for the 90 conditions with noise or isotherm error. A count of how the fits failed was made after the results were read. After two rounds of AI-assisted
+reading of this article, the second test was also read with the pre-registered rule that success needs a fitted $k$ within a factor of two of the truth, and all
+boundaries were also read as the last level and the last crossing (Section~\ref{sec:prereg}); the AI-assisted readers' own figures had been seen before. The full
 definitions and the results not shown here are in Notes~S1 and~S5 of the ESI.
 
 \subsection{Computation}
@@ -385,5 +394,5 @@ Claude (Anthropic; Claude Code and Claude desktop applications, September 2026 t
 model) was used as a tool: to help write and check code, search the literature and check references, and draft, edit and
 review the text. The prompts were plain-language task instructions with the repository files as context, for example to
 implement a step of the frozen design with tests, to review a draft as a critical referee, or to check the reference list against bibliographic records.
-No generative image model was used. The first author designed the study, made every decision and takes full
+No generative image model was used. The first author designed the study and made every decision; both authors take full
 responsibility for the work.

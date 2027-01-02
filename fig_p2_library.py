@@ -1,9 +1,10 @@
 """Paper 2 (Digital Discovery version), figure: why discovery fails first (post hoc, E16 and E5). Results files only.
 
-a, discovery boundary against identifiability boundary in every slice with noise, for the three libraries
-   (results/p2_e16_summary.json); triangles at the top edge: success of at least 50 % at every level.
+a, fitted discovery boundary against identifiability boundary in every slice with noise, for the three libraries
+   (results/p2_e16_summary.json); triangles at the top edge: success of at least 50 % at every level; thin vertical
+   lines lead to the last crossing of 50 % (results/p2_e17_lastlevel.json) where that lies higher.
 b, what the fits returned, per library (results/p2_e16_failures.json).
-c, at the step-isotherm levels where the LDF law was recovered, the share where the same method did not also
+c, at the step-isotherm levels where the success rule was met, the share where the same method did not also
    return it on data from the other law, L2 (E16 rule c).
 d, smaller over larger singular value of the standardised pair {q, q*} on exact data (results/p2_e5_conditioning.json).
 
@@ -20,9 +21,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 import p2_figstyle as S  # noqa: E402
 
 SUM, FAILS, E5 = "results/p2_e16_summary.json", "results/p2_e16_failures.json", "results/p2_e5_conditioning.json"
+LAST = "results/p2_e17_lastlevel.json"
 LIB = {"full": ("eight terms (main test)", "o", S.OI["blue"]), "lin5": ("five terms", "s", S.OI["orange"]),
        "pair": ("only the two true terms", "^", S.OI["dark"])}
-KIND = (("ok", "law recovered", S.OI["blue"]), ("misses", "true term missing", S.OI["orange"]),
+KIND = (("ok", "right terms, ratio within 10 %", S.OI["blue"]), ("misses", "true term missing", S.OI["orange"]),
         ("adds", "extra terms added", S.OI["sky"]), ("only the pair", "right terms, wrong ratio", S.OI["dark"]))
 PE = {0.2: ("Pe ≈ 470", "-"), 1.0: ("Pe ≈ 94", "--"), 5.0: ("Pe ≈ 19", ":")}
 ISO = {"langmuir": ("Langmuir", "o", S.OI["dark"]), "step": ("step", "s", S.ROLE["muted"])}
@@ -33,6 +35,7 @@ def main():
     fig, ax = plt.subplots(2, 2, figsize=(S.W2, 128 * S.MM), layout="constrained")
     (a, b), (c, d) = ax
     summ, fails = json.load(open(SUM, encoding="utf-8")), json.load(open(FAILS, encoding="utf-8"))
+    last = json.load(open(LAST, encoding="utf-8"))["slices"]
     x = np.array([1.3, 3.05])
     a.fill_between(x, x - .25, x + .25, color=S.OI["light"], lw=0, zorder=0)
     a.plot(x, x, color=S.OI["grey"], lw=.6, zorder=1)
@@ -43,6 +46,9 @@ def main():
                 continue
             (top if v[lib]["da"] == ">1000" else pts).append((np.log10(v["da_ident"]),
                                                             3.22 if v[lib]["da"] == ">1000" else np.log10(v[lib]["da"])))
+            up = None if lib == "pair" else last[k]["selected" if lib == "full" else "lin5"]["last_crossing"]
+            if up and v[lib]["da"] != ">1000" and up > v[lib]["da"]:
+                a.plot([np.log10(v["da_ident"])] * 2, [np.log10(v[lib]["da"]), np.log10(up)], color=col, lw=.5, alpha=.55, zorder=1)
         n = len(pts) + len(top)
         a.plot(*np.array(pts).T, mk, ms=3, mfc="none", mew=.7, color=col, label=f"{lab} ({n})")
         if top:
@@ -89,5 +95,5 @@ def main():
 
 
 if __name__ == "__main__":
-    for p in S.save(main(), "paper2/fig_p2_library", inputs=[SUM, FAILS, E5]):
+    for p in S.save(main(), "paper2/fig_p2_library", inputs=[SUM, FAILS, E5, LAST]):
         print("wrote", p)

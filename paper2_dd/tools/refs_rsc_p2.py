@@ -209,9 +209,9 @@ def fmt(key, ent, rec):
     jour = tex(CASSI.get(full) or html.unescape(short or full))
     vol = rec.get("volume", "")
     pages = (rec.get("page") or rec.get("article-number") or "").replace("-", "--")
-    s = f"{authors}, {BS}textit{{{jour}}}, {BS}textbf{{{year}}}"
+    s = f"{authors}, {BS}textit{{{jour}}}, {year}"
     if vol:
-        s += f", {BS}textit{{{vol}}}"
+        s += f", {BS}textbf{{{vol}}}"
     if pages:
         s += f", {pages}"
     return s + f", DOI: {doi}."

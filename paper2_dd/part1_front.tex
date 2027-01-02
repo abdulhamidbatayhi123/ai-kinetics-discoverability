@@ -1,13 +1,5 @@
-% =====================================================================
-% Paper 2, Digital Discovery (RSC) version: Paper (full article). Rewritten 2026-12-13 to the professor's manuscript
-% rules (AgentHub decisions/20261213-professor-manuscript-rules.md: plain language, passive voice, many figures and
-% tables, numbered equations, deep Introduction, bullet conclusions) checked against Digital Discovery's own norms
-% (AgentHub projects/ai-isotherm-thermo/resubmission_DD/DD_style_guide.md and DD_exemplars.md: Methods before
-% Results, sentence-case title, 6-9 figures, "Here, ..." contribution sentence). Rules overridden, with reasons, are
-% listed in paper2_dd/COMPLIANCE_dd.md. The study, its numbers and the ESI text are those of the frozen
-% pre-registered study (paper2/); every number is bound to its results file by paper2_dd/build_dd.py.
-% Source assembled from part1_front.tex, part2_methods.tex, part3_results.tex and part4_end.tex by build_dd.py.
-% =====================================================================
+% Paper 2, Digital Discovery version. Assembled from part1_front.tex, part2_methods.tex, part3_results.tex and
+% part4_end.tex by build_dd.py, which checks every number against its results file.
 \documentclass[11pt]{article}
 \usepackage[a4paper,left=19.5mm,right=19.5mm,top=22mm,bottom=24mm]{geometry}
 \usepackage[T1]{fontenc}
@@ -72,16 +64,15 @@ methods detail, and the library tests (Notes S1--S5). See DOI: [assigned by the 
 \noindent\rule{\linewidth}{0.4pt}
 
 \begin{abstract}
-Equation-discovery methods are increasingly used to propose kinetic laws from data.
-Recovering a law should need more information than fitting its coefficient; how much more, and why, is rarely measured. Here, the two tasks were compared in a pre-registered computational benchmark
-with a known answer: simulated adsorption columns obeying the linear-driving-force law, observed with noise and
-an imperfect isotherm. Sparse regression, symbolic regression and a neural-network pipeline
-were asked to recover the law, and profile likelihood asked whether its rate constant could be
-estimated within a factor of two from the same data. Both limits could be located in 37 of 96 conditions. In all 37,
-discovery failed first, by 1.6 to 3.7 decades of the Damk\"ohler number. Post hoc tests traced most of the gap to the
-choice of terms: the right terms with a wrong ratio made up 0.4\,\% of the fits. Offered only the two true terms, sparse methods returned them in the right ratio beyond the limit of
-identifiability, but with wrong rate constants; with a correct one also required, they failed a median of 0.45 decade before it. Cutting the library from eight candidate terms to five moved the discovery limit up by a median of 0.64 decade, and narrowed the gap to about half a decade when noise and isotherm error
-were both at most 0.5\,\%. A well-determined rate constant is therefore not evidence that the data could have revealed the
+Equation discovery is increasingly used to propose kinetic laws from data.
+Recovering a law needs more information than fitting its coefficient; how much more is rarely measured. Here, the two were compared in a pre-registered benchmark
+on simulated adsorption columns obeying the linear-driving-force law, observed with noise and
+an imperfect isotherm. Sparse regression and, on a subset, symbolic regression were asked to recover the law, and profile likelihood whether its rate constant could be
+estimated within a factor of two. Both limits were found in 37 of 96 conditions. In all 37,
+discovery failed first: the pre-registered boundaries lay 1.6 to 3.7 decades of the Damk\"ohler number apart (at least 0.8 decade by the most generous post hoc reading). Post hoc tests traced most of the gap to the
+choice of terms: the right terms with a wrong ratio made up 0.4\,\% of the fits. Offered only the two true terms, sparse methods returned the right ratio beyond the limit of
+identifiability, but with wrong rate constants; with a correct one also required, they failed a median of 0.45 decade before it. Five candidate terms instead of eight raised the fitted discovery boundary by a median of 0.64 decade (0.40 by the last 50\,\% crossing), and narrowed the gap to about half a decade at 0.5\,\% noise
+with an accurate isotherm. A well-determined rate constant is thus no evidence that the data could have revealed the
 law, and a discovered law should be reported with its library.
 \end{abstract}
 \noindent\rule{\linewidth}{0.4pt}\par

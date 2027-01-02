@@ -45,6 +45,8 @@ CS_WORDING = [
      "frequent referee request. PSE (Ruan et al., Nat. Comput. Sci. 6, 53--66, 2026;",
      "Declared after an independent review, which noted that recent methods were missing. PSE (ref.~" + BS
      + "citenum{ruan2026};"),
+    ("The Discussion places real columns on the map", "Section~3.9 of the article places real columns on the map"),
+    ("only after the verdicts (Discussion; its", "only after the verdicts (Section~3.9 of the article; its"),
     ("Bi-level identification (Li et al., Nat. Comput. Sci. 5, 456--466, 2025) was not run (Methods).",
      "Bi-level identification (ref.~" + BS + "citenum{li2025bilevel}) was not run (Note~S4)."),
 ]
@@ -59,7 +61,8 @@ def main():
     left = re.findall(r"Supplementary\s+(?:Table|Note|Fig)|Extended\s+Data", re.sub(r"(?m)(?<!\\)%.*$", "", body))
     assert not left, f"labels not converted: {left[:5]}"
     open(os.path.join(CS, "esi_body.tex"), "w", encoding="utf-8").write(
-        "% written by paper2_dd/tools/make_esi_cs.py from paper2/supplementary.tex; do not edit by hand\n" + body)
+        "% written by paper2_dd/tools/make_esi_cs.py from paper2/supplementary.tex; do not edit by hand\n"
+        + re.sub(r"(?m)^[ \t]*%.*\n", "", body))   # its source comments stay in paper2/supplementary.tex
 
     art = open(os.path.join(ROOT, "paper2", "article.tex"), encoding="utf-8").read()
     ed = art[art.index(BS + "renewcommand{" + BS + "figurename}{Extended Data Fig.}"):art.index(BS + "end{document}")]

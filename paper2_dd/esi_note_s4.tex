@@ -1,7 +1,5 @@
-% Note S4 of the ESI: methods detail moved from the main text of the Chemical Science version (text as in the
-% Nature version, paper2/article.tex, Methods). Hand-maintained; numbers bound by build_cs.py (G3).
 \section*{Note S4: methods detail}
-This note holds, unchanged, the methods text that the main article summarises.
+This note holds the methods text that the main article summarises.
 
 \subsection*{The neural-network demonstration (M1) and the Kolmogorov--Arnold network}
 M1 could be trained for at most 50 L-BFGS steps or 2\,h per fit on the machine available, so it ran as a declared demonstration: Langmuir,
@@ -12,9 +10,6 @@ nine fits); the corrected code keeps the best parameters in that case, and both 
 reported (Note~S2). A Kolmogorov--Arnold network\cite{liu2024} failed its known-answer test and its
 cost gate before the freeze and was not run on the grid. Method settings, solver thresholds
 and their known-answer tests are listed in Note~S3.
-% PREREG_P2 s.3 and A4; p2/methods.py, p2/weak.py, p2/eiv.py, p2/pysr_method.py,
-% p2_grid_extra.py (fit_m1: M1_MAXITER 50, M1_BUDGET_S 7200; _train_lbfgs, B88);
-% results/p2_extra_m1_asrun.json; results/p2_cost_gates.json.
 
 \subsection*{Corrections to the identifiability profiles}
 Three corrections to the identifiability profiles were made during the study and are reported
@@ -32,10 +27,6 @@ interval between observations), so a check made at small $kh$ had passed, but it
 order one or larger, that is, at high $\Da$. The update was corrected and tested against a
 numerical ODE solver for $kh$ from $10^{-4}$ to 100, and all 51,840 O1 rows were recomputed with
 the analysis unchanged (amendment A7 records this correction and the refinement setting).
-% PREREG_P2 s.4.3; p2/identifiability.py (profile_interval_o1, O1_K_GRID, _profile, _ldf_exact,
-% SOLVE cap); p2_grid_o23.py SOLVE_CAP_S 600; results/p2_o3_ident.json (n_capped);
-% RETRACTIONS_P2 B86, B87, B89, B90; tests/test_ldf_exact.py; kaggle_b90/, p2_b90_merge.py
-% (51,840 rows, 24 sampled rows recomputed locally and identical); PREREG_P2 A7 (539d9a7).
 
 \subsection*{Exploratory analyses}
 Every exploratory analysis was declared in writing, with what it would compute, before it ran,
@@ -44,7 +35,7 @@ not declared in advance, nor were a few short checks made after results had been
 scale a universal differential equation needs (E1), the Kolmogorov--Arnold network on its
 declared subgrid (E2), and how often an interval that meets $[k/2, 2k]$ misses the true $k$
 (E3). E1 needs a graphics processor or many-core machine, about 36\,h for its first replicate (nine
-fits of up to 4\,h; up to 27 fits if its cost cap allows), and has not run; it is not reported here. Twelve more were declared after the verdicts, prompted by AI-assisted reviews of the draft, and are labelled post hoc: H2b
+fits of up to 4\,h; up to 27 fits if its cost cap allows), and has not run; it is not reported here. Fourteen more were declared after the verdicts, prompted by AI-assisted reviews of the draft, and are labelled post hoc. Two of them, the library tests E15 and E16, are described in Note~S5. The other twelve are: H2b
 with matched success criteria for the two tasks (E4), the conditioning of the library against
 $\Da$ (E5), choice among three candidate laws by likelihood (E6), a systematic shift of the step
 of the measured isotherm (E7), the sampling rate, 200 against 400 observation times (E8,
@@ -75,11 +66,6 @@ symbolic regression reached 50\,\%, the O3 identifiability
 boundaries against the last level of O1 discovery, the number of terms selected against noise, the sparse
 solvers on exact data, $kh$ at the boundaries, and the noise-free check of the second system. They are
 reported where they are used: in Results and discussion, Fig.~S4 and Notes~S1 and~S3.
-% EXPLORATORY_P2.md (E1-E3 committed 787bb29 before any of them ran; E4-E7 declared 2026-11-05,
-% E8 2026-11-08 f245d0f/ac56e9d, each before running); results/p2_e2_m8.json, p2_e3_coverage.json,
-% p2_e4_criteria.json, p2_e5_conditioning.json, p2_e6_modelselect.json, p2_e7_summary.json,
-% p2_e8_summary.json; p2_e6_modelselect.py (NSUB 4, minimize_scalar bounded, B91);
-% p2_ident_robustness.py -> results/p2_ident_robustness.json.
 
 \subsection*{Boundaries with perfect separation}
 Where every replicate is identifiable at one level of $\Da$ and none at the next, the
@@ -92,9 +78,6 @@ identifiability boundary in 18 of the 37 slices with a verdict; placing each of 
 lower of its two levels, nearest the discovery boundary, every gap is still at least 1.35
 decades, so no verdict depends on where in its interval the boundary lies, and the gaps quoted
 in the main text are point estimates within these bounds.
-% p2/analysis.py _fit (sklearn LogisticRegression, penalty=None, max_iter=1000; crossing -c/w)
-% and boundary_draws (resampling within each level). Checked on results/p2_figdata.json: every
-% zero-width da_ident_ci is all-to-none between the two adjacent levels (e.g. 562 between 316 and 1000).
 
 \subsection*{Software and computation}
 The grid ran on a single computer without a graphics processor, one job at a time, from
@@ -104,10 +87,4 @@ recomputed on 8 November on cloud CPU sessions (Kaggle) with the same code, and 
 of rows recomputed locally agreed to a relative $10^{-6}$; the exploratory model-selection and
 sampling analyses ran the same way, and parallel symbolic enumeration (E14) on Kaggle GPU sessions.
 Package versions are pinned in the repository.
-% p2_grid_chain.log.gz (start 2026-10-12 17:59:58, P2_GRID_CHAIN_DONE 2026-11-01 03:07:21);
-% p2_rerun_A6.log.gz (A6_RERUN_DONE 2026-11-04 10:28:06); logs/p2_rerun_m1_B88.log (2026-11-04 17:16:30);
-% kaggle_b90/registry.txt, p2_b90_merge.py (24 of 24 sampled rows match), logs/p2_rerun_B90.log;
-% kaggle_e6/, p2_e6_merge.py (6 of 6); kaggle_e8/, p2_e8_merge.py (4 of 4; 8-9 November);
-% COMMIT_MAP.tsv (old -> new commit IDs);
-% requirements_p2.txt.
 
