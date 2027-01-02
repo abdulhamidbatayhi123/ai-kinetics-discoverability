@@ -855,6 +855,68 @@ Requested font "[lmsans10-bold]:mapping=tex-text;" at 12.5pt
  -> lmsans10-bold
 Requested font "[lmsans12-regular]:mapping=tex-text;" at 12.0pt
  -> lmsans12-regular
+Requested font "ntx-Regular-tlf-ot1" at 12.0pt
+ -> ntx-Regular-tlf-ot1
+Requested font "ntx-Regular-tlf-ot1" at 8.8pt
+ -> ntx-Regular-tlf-ot1
+Requested font "ntx-Regular-tlf-ot1" at 6.6pt
+ -> ntx-Regular-tlf-ot1
+Requested font "ntxmi" at 12.0pt
+ -> ntxmi
+Requested font "ntxmi" at 8.8pt
+ -> ntxmi
+Requested font "ntxmi7" at 6.6pt
+ -> ntxmi7
+Requested font "ntxsy" at 12.0pt
+ -> ntxsy
+Requested font "ntxsy" at 8.8pt
+ -> ntxsy
+Requested font "ntxsy7" at 6.6pt
+ -> ntxsy7
+Requested font "ntxexx" at 12.0pt
+ -> ntxexx
+Requested font "ntxexx" at 8.8pt
+ -> ntxexx
+Requested font "ntxexx" at 6.6pt
+ -> ntxexx
+Requested font "msam10" at 12.0pt
+ -> msam10
+Requested font "msam10" at 8.8pt
+ -> msam10
+Requested font "msam7" at 6.6pt
+ -> msam7
+Requested font "msbm10" at 12.0pt
+ -> msbm10
+Requested font "msbm10" at 8.8pt
+ -> msbm10
+Requested font "msbm7" at 6.6pt
+ -> msbm7
+Requested font "ntxmia" at 12.0pt
+ -> ntxmia
+Requested font "ntxmia" at 8.8pt
+ -> ntxmia
+Requested font "ntxmia" at 6.6pt
+ -> ntxmia
+Requested font "ntxsym" at 12.0pt
+ -> ntxsym
+Requested font "ntxsym" at 8.8pt
+ -> ntxsym
+Requested font "ntxsym" at 6.6pt
+ -> ntxsym
+Requested font "ntxsyc" at 12.0pt
+ -> ntxsyc
+Requested font "ntxsyc" at 8.8pt
+ -> ntxsyc
+Requested font "ntxsyc" at 6.6pt
+ -> ntxsyc
+Requested font "ntxexa" at 12.0pt
+ -> ntxexa
+Requested font "ntxexa" at 8.8pt
+ -> ntxexa
+Requested font "ntxexa" at 6.6pt
+ -> ntxexa
+Requested font "[lmsans9-regular]:mapping=tex-text;" at 8.8pt
+ -> lmsans9-regular
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 9.0pt on input line 61.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
@@ -945,26 +1007,40 @@ Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 Package hyperref Warning: Ignoring empty anchor on input line 61.
 
 
-Package hyperref Warning: Ignoring empty anchor on input line 66.
+Package hyperref Warning: Ignoring empty anchor on input line 63.
 
-Requested font "[lmsans10-regular]:mapping=tex-text;" at 10.0pt
- -> lmsans10-regular
-Requested font "[lmsans10-bold]:mapping=tex-text;" at 10.0pt
- -> lmsans10-bold
+
+Package hyperref Warning: Ignoring empty anchor on input line 65.
+
+
+Package hyperref Warning: Ignoring empty anchor on input line 70.
+
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 71.
+(Font)              scaled to size 10.0pt on input line 74.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 71.
+(Font)              scaled to size 10.0pt on input line 74.
 Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+t
 num;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Bold.otf
 Requested font "[lmsans10-bold]:mapping=tex-text;" at 12.0pt
  -> lmsans10-bold
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 12.0pt on input line 90.
+Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
+;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+ -> TeXGyreTermesX-Regular.otf
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 6.0pt on input line 90.
+Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
+;+tnum;+lnum;mapping=tex-text;" at 6.0pt
+ -> TeXGyreTermesX-Regular.otf
+Requested font "[lmsans8-regular]:mapping=tex-text;" at 6.0pt
+ -> lmsans8-regular
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 95.
+(Font)              scaled to size 10.95pt on input line 99.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;+sups;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Regular.otf
@@ -1032,7 +1108,7 @@ Requested font "ntxexa" at 6.1pt
 
 ] [2]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
-(Font)              scaled to size 10.95pt on input line 178.
+(Font)              scaled to size 10.95pt on input line 182.
 Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
 +tnum;+lnum;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Italic.otf
@@ -1044,7 +1120,7 @@ Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at
 10.00003pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 192.
+(Font)              scaled to size 10.0pt on input line 196.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;+sups;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Regular.otf
@@ -1135,12 +1211,12 @@ Requested font "ntxexa" at 9.0pt
  -> ntxexa
  [7] [8] [9]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 473.
+(Font)              scaled to size 8.0pt on input line 477.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 8.0pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 6.1pt on input line 473.
+(Font)              scaled to size 6.1pt on input line 477.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 6.1pt
  -> TeXGyreTermesX-Regular.otf
@@ -1159,16 +1235,21 @@ Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
  [14] [15]
 File: ../paper2_cs//figures/fig_p2_methods.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_methods.pdf>
+ [16] [17]
 File: ../paper2_cs//figures/fig_p2_choice.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_choice.pdf>
- [16] [17]
 File: ../paper2_cs//figures/fig_p2_obs.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_obs.pdf>
 
 [18] [19]
 File: ../paper2_cs//figures/fig_p2_library.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_library.pdf>
- [20] [21] [22] (refs_dd.tex [23]
+ [20] [21] [22] (refs_dd.tex
+Requested font "[lmsans10-regular]:mapping=tex-text;" at 10.0pt
+ -> lmsans10-regular
+Requested font "[lmsans10-bold]:mapping=tex-text;" at 10.0pt
+ -> lmsans10-bold
+ [23]
 Underfull \hbox (badness 3503) in paragraph at lines 12--13
 []\TU/TeXGyreTermesX(0)/m/n/10 K. Katsoulas, M. Tirapelle, E. Sorensen and L. M
 azzei, \TU/TeXGyreTermesX(0)/m/it/10 J. Chromatogr. A\TU/TeXGyreTermesX(0)/m/n/
@@ -1212,4 +1293,4 @@ GyreTermesX(0)/m/it/10 64\TU/TeXGyreTermesX(0)/m/n/10 , 2601–2615, DOI:
 Package rerunfilecheck Info: File `main_dd.out' has not changed.
 (rerunfilecheck)             Checksum: 16C3705715AF4B5F1A8A300D59E65990;4801.
  )
-Output written on main_dd.xdv (26 pages, 801352 bytes).
+Output written on main_dd.xdv (26 pages, 853124 bytes).
