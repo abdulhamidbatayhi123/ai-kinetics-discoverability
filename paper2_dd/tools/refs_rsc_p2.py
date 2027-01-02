@@ -161,10 +161,16 @@ def tex(s):
     return s
 
 
+# Crossref splits these names in the wrong place (given name, family name): checked against the articles' own author lists.
+SPLIT = {("S.", "Ephraim Neumann"): "S. E. Neumann", ("T.", "Grant Glover"): "T. G. Glover", ("W. G. La", "Cava"): "W. G. La Cava"}
+
+
 def author_list(rec):
     names = []
     for a in rec.get("author", []):
-        if "family" in a:
+        if (a.get("given"), a.get("family")) in SPLIT:
+            names.append(SPLIT[a["given"], a["family"]])
+        elif "family" in a:
             g = initials(a.get("given", ""))
             names.append((g + " " if g else "") + a["family"])
         elif "name" in a:

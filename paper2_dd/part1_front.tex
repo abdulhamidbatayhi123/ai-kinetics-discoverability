@@ -53,7 +53,7 @@ Machine-learning equation discovery fails before rate constants become unidentif
 Engineering, Yildiz Technical University, 34220 Istanbul, T\"urkiye. E-mail: abdulhamid.batayhi@std.yildiz.edu.tr}
 
 \footnotetext{\hspace*{-1.8em}\textdagger\,Electronic supplementary information (ESI) available: published columns on
-the Damk\"ohler-number map (Table S1), every condition of the main test and further results (Figs.~S1--S9), and
+the Damk\"ohler-number map (Table S1), the full column parameters (Table S2), every condition of the main test and further results (Figs.~S1--S9), and
 technical notes on the added analyses, the corrections made during the study, the method settings and the
 methods detail, and the library tests (Notes S1--S5). It is posted with this preprint.}
 \endgroup
@@ -61,15 +61,15 @@ methods detail, and the library tests (Notes S1--S5). It is posted with this pre
 
 \noindent{\sffamily\small\textbf{Preprint, January 2027.} This article has not been peer reviewed.\par}\vspace{4pt}
 \begin{abstract}
-Equation discovery is increasingly used to propose kinetic laws from data.
-Recovering a law needs more information than fitting its coefficient; how much more is rarely measured. Here, the two were compared in a pre-registered benchmark
+Equation discovery is increasingly used to propose kinetic laws.
+Recovering a law needs more information than fitting its coefficient; how much more is rarely measured. Here, both were compared in a pre-registered benchmark
 on simulated adsorption columns obeying the linear-driving-force law, observed with noise and
 an imperfect isotherm. Sparse regression and, on a subset, symbolic regression were asked to recover the law, and profile likelihood whether its rate constant could be
 estimated within a factor of two. Both limits were found in 37 of 96 conditions. In all 37,
-discovery failed first: the pre-registered boundaries lay 1.6 to 3.7 decades of the Damk\"ohler number apart (at least 0.8 decade by the most generous post hoc reading). Post hoc tests traced most of the gap to the
-choice of terms: the right terms with a wrong ratio made up 0.4\,\% of the fits. Offered only the two true terms, sparse methods returned the right ratio beyond the limit of
-identifiability, but with wrong rate constants; with a correct one also required, they failed a median of 0.45 decade before it. Five candidate terms instead of eight raised the fitted discovery boundary by a median of 0.64 decade (0.40 by the last 50\,\% crossing), and narrowed the gap to about half a decade at 0.5\,\% noise
-with an accurate isotherm. A well-determined rate constant is thus no evidence that the data could have revealed the
+discovery failed first: the pre-registered boundaries lay 1.6 to 3.7 decades of the Damk\"ohler number apart (at least 0.75 decade for any method, read post hoc). Without noise, discovery sometimes outlasted identifiability. Post hoc tests traced most of the gap to the
+choice of terms: 0.4\,\% of fits to noisy data had the right terms with a wrong ratio. Offered only the two true terms, sparse methods returned the right ratio beyond
+identifiability, but wrong rate constants; with a correct one also required, they failed a median of 0.45 decade before it. Five terms instead of eight raised the fitted discovery boundary by a median of 0.64 decade (0.40 by the last 50\,\% crossing, over 43 conditions), and narrowed the gap to about half a decade at 0.5\,\% noise
+with an accurate isotherm. A well-determined rate constant is no evidence that the data could have revealed the
 law, and a discovered law should be reported with its library.
 \end{abstract}
 \noindent\rule{\linewidth}{0.4pt}\par

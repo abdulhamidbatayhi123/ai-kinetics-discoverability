@@ -5,9 +5,9 @@ linear-driving-force law as the known truth, across four decades of the Damk\"oh
 four noise levels and four levels of isotherm error, under a pre-registered design. The main findings are:
 \begin{itemize}
 \item Discovery of the law failed before the rate constant stopped being identifiable in every condition where both
-limits were found (37 of 96). At 200 observations per run the pre-registered boundaries lay 1.6 to 3.7 decades of the Damk\"ohler number apart; read as the last 50\,\% crossing of the best of all methods, the gap was still at least 0.8 decade (post hoc).
+limits were found (37 of 96). At 200 observations per run the pre-registered boundaries lay 1.6 to 3.7 decades of the Damk\"ohler number apart; read as the last 50\,\% crossing of the best of all methods, the gap was still at least 0.75 decade (post hoc).
 Discovery still failed first by 0.7 to
-2.0 decades with about 2,000 in the three slices re-run with both boundaries. Without noise, discovery in a few conditions lasted as long as identifiability or longer. The direction was to be expected; the
+2.0 decades with about 2,000 in the three slices re-run with both boundaries. Without noise, discovery outlasted identifiability in five further conditions. The direction was to be expected; the
 size of the gap was not known. It depends on the precision asked of the rate constant and falls to 0.9 to 2.9 decades when
 the interval must lie within 10\,\% of the true value.
 \item A well-determined rate constant shows that the data constrain the coefficient of the assumed law; it does not
@@ -22,10 +22,10 @@ law should be reported with its library, and with a check that the library could
 \item The isotherm must be accurate. With eight terms a 0.5\,\% error lowered the fitted boundary more than quadrupling the noise did; with
 five terms a 2\,\% error still cost 0.6 to 3 decades at 0.5\,\% noise (0.2 to 2.9 by the last crossing). A 1\,\% shift of the step kept discovery from the eight-term library at or below
 31\,\% at every rate.
-\item Weak-form exact best-subset selection was the most reliable discovery method with the eight-term library by the pre-registered boundary; symbolic regression and the weak-form ensemble reached higher rates in some conditions, but only in a middle band.
+\item Weak-form exact best-subset selection was the most reliable discovery method with the eight-term library by the pre-registered boundary; symbolic regression, the weak-form ensemble and the errors-in-variables oracle reached higher rates in some conditions, but only in a middle band.
 \item At 200 observations per run and $\Pe \approx 94$, choosing among a few candidate laws by likelihood extended
 the useful range to $\Da \approx 10$; beyond about 10 to 30 the law had to be assumed.
-\item At 200 observations per run the published physisorbent packed beds examined operate beyond every discovery
+\item At 200 observations per run the published physisorbent packed beds examined operate beyond every fitted discovery
 boundary found with noise and the eight-term library; 2,000 observations, or five terms with an accurate isotherm, reached the lower end of their range at 0.5\,\% noise. Reports of
 equation discovery should therefore state where a law is discoverable beside where its coefficients are
 identifiable.
@@ -49,7 +49,7 @@ The code, the ground-truth manifest, every results file, the run logs, the froze
 amendments, the as-run and corrected verdicts, and the source of this manuscript and its ESI are public at
 \url{https://github.com/abdulhamidbatayhi123/ai-kinetics-discoverability} (MIT licence) and archived on Zenodo at
 \url{https://doi.org/10.5281/zenodo.23325994};\cite{zenodo_p2} the version used for this article is release
-v1.4.2-dd of that archive (\url{https://doi.org/10.5281/zenodo.25888087}). It includes the two readings of the stored results that were added last: the two-term library with a correct $k$
+v1.4.3-dd of that archive (\url{https://doi.org/10.5281/zenodo.25888087}). It includes the saved freeze record and the two readings of the stored results that were added last: the two-term library with a correct $k$
 required (script p2\_e16\_kaware.py) and the last-level reading of the boundaries (script p2\_e17\_lastlevel.py). The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
 and the README gives a reviewer path that rebuilds every verdict
 from the shipped results without solving any column. The column

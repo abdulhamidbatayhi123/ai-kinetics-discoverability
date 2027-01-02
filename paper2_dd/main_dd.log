@@ -1133,7 +1133,7 @@ Requested font "ntxsyc" at 9.0pt
  -> ntxsyc
 Requested font "ntxexa" at 9.0pt
  -> ntxexa
- [7] [8] [9]
+ [7] [8]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 8.0pt on input line 464.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
@@ -1144,7 +1144,7 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 6.1pt
  -> TeXGyreTermesX-Regular.otf
- [10]
+ [9] [10]
 Requested font "[lmmono10-regular]:" at 10.95pt
  -> lmmono10-regular
  [11] [12]
@@ -1159,10 +1159,10 @@ Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
  [14] [15] [16]
 File: ../paper2_cs//figures/fig_p2_methods.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_methods.pdf>
-File: ../paper2_cs//figures/fig_p2_choice.pdf Graphic file (type pdf)
-<use ../paper2_cs//figures/fig_p2_choice.pdf>
  [17]
 [18]
+File: ../paper2_cs//figures/fig_p2_choice.pdf Graphic file (type pdf)
+<use ../paper2_cs//figures/fig_p2_choice.pdf>
 File: ../paper2_cs//figures/fig_p2_obs.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_obs.pdf>
  [19] [20]
@@ -1184,7 +1184,7 @@ esX(0)/m/it/10 Commun. Nonlinear Sci. Numer. Simul.\TU/TeXGyreTermesX(0)/m/n/10
  DOI:
  []
 
-
+[25]
 Underfull \hbox (badness 5832) in paragraph at lines 20--21
 []\TU/TeXGyreTermesX(0)/m/n/10 S. Vajda, H. Rabitz, E. Walter and Y. Lecourtier
 , \TU/TeXGyreTermesX(0)/m/it/10 Chem. Eng. Commun.\TU/TeXGyreTermesX(0)/m/n/10 
@@ -1192,7 +1192,7 @@ Underfull \hbox (badness 5832) in paragraph at lines 20--21
 DOI:
  []
 
-[25]
+
 Underfull \hbox (badness 2469) in paragraph at lines 27--28
 []\TU/TeXGyreTermesX(0)/m/n/10 U. Fasel, J. N. Kutz, B. W. Brunton and S. L. Br
 unton, \TU/TeXGyreTermesX(0)/m/it/10 Proc. R. Soc. A\TU/TeXGyreTermesX(0)/m/n/1
@@ -1212,4 +1212,4 @@ ajan, \TU/TeXGyreTermesX(0)/m/it/10 Ind. Eng. Chem. Res.\TU/TeXGyreTermesX(0)/m
 Package rerunfilecheck Info: File `main_dd.out' has not changed.
 (rerunfilecheck)             Checksum: 16C3705715AF4B5F1A8A300D59E65990;4801.
  )
-Output written on main_dd.xdv (28 pages, 850884 bytes).
+Output written on main_dd.xdv (28 pages, 866064 bytes).

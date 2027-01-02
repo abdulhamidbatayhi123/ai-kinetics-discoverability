@@ -1,5 +1,5 @@
-\section*{Note S5: the two tests of the candidate library (E15 and E16)}
-Both tests are post hoc: they were declared, with their readings, after the verdicts and after E2 to E14, and before they ran
+\section*{Note S5: the two tests of the candidate library (E15 and E16) and the last-level reading (E17)}
+Both library tests are post hoc: they were declared, with their readings, after the verdicts and after E2 to E14, and before they ran
 (\texttt{EXPLORATORY\_P2.md}). They use the O1 observations of the grid unchanged, for both isotherms, the three P\'eclet numbers, the
 nine levels of $\Da$ and all sixteen pairs of noise and isotherm error, with 60 replicates; the three sparse solvers in both forms; and the
 boundary of the main test, with the method chosen on replicates 0--14 and the boundary estimated on 15--59. Data from the
@@ -37,8 +37,8 @@ seven levels from $\Da = 0.1$ to 100, and the fitted boundary is 2.2. The \emph{
 replicates; the \emph{last crossing} interpolates success linearly in $\log_{10}\Da$ from that level to the next. The next table gives the median gap to the fitted identifiability boundary by both readings. With
 eight terms the last crossing lay more than 0.25 decade above the fitted boundary in 26 of 33 slices. Across the 33 slices in which both libraries have both
 readings, five terms raised the last crossing by 0.11 to 3.23 decades (median 0.74); across all 43 slices in which both have a last crossing the median rise was 0.40 decade, and in one slice
-(Langmuir, $\Pe \approx 94$, 2\,\% noise and isotherm error) it fell by 0.68 decade. ``Any method'' takes, in each slice, the method with the highest last crossing on the estimation replicates, symbolic regression
-included where it ran; it was chosen after the fact and is therefore optimistic. Reading identifiability by its own last crossing instead of its fitted boundary left the smallest eight-term gap of any method in the 37 slices of the main test at 0.91 decade (0.80 against the fitted one).
+(Langmuir, $\Pe \approx 94$, 2\,\% noise and isotherm error) it fell by 0.68 decade. ``Any method'' takes, in each slice, the method with the highest last crossing on the estimation replicates. With eight terms these are the six sparse
+variants, the errors-in-variables best-subset oracle, which is given the true error levels, and symbolic regression where it ran; with five terms, the six sparse variants. It was chosen after the fact and is therefore optimistic. The oracle reached 50\,\% in six of the 96 slices (Langmuir, 0.5\,\% noise, isotherm exact or with a 0.5\,\% error) and only at $\Da = 31.6$, where it succeeded in 23 to 45 of 45 replicates; it has no fitted boundary in any slice. Without it the smallest gap is 0.80 decade instead of 0.75. Reading identifiability by its own last crossing instead of its fitted boundary left the smallest eight-term gap of any method in the 37 slices of the main test at 0.76 decade (0.75 against the fitted one). With both limits read as last tested levels, identifiability is the higher in all 36 slices that have both, by a single step of the grid (half a decade) in one of them.
 
 \begin{center}
 \small

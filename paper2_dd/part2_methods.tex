@@ -27,7 +27,7 @@ in Table~1.
 sorbent and a MOF-303-like step isotherm (box 1), over the design grid (box 2), and observed through interior probes
 with uptake (O1), probes without uptake (O2) or the outlet alone (O3) (box 3). The same observations, with the same
 measured isotherm, go to the discovery methods (box 4) and to a profile-likelihood test of $k$ with the true law given
-(box 5); box 6 lists the main analyses and their evidence type (defined in Section~\ref{sec:prereg}).
+(box 5); box 6 lists the main analyses and their evidence type (defined in Section~\ref{sec:prereg}); the library tests of Section~3.7 were added later and are not shown.
 \textbf{b}, What the main test compares in each condition: the $\Da$ at which the best discovery method falls to
 50\,\% success ($\Da^{*}_{\mathrm{disc}}$) and the $\Da$ at which $k$ stops being identifiable in half of the
 replicates ($\Da^{*}_{\mathrm{ident}}$); illustrative curves.}
@@ -316,10 +316,10 @@ boundaries lie within 0.25 decade of the lowest level, $\Da = 0.1$; their slices
 the narrowest gaps do not depend on them.
 
 One falling curve cannot describe a method that fails at the lowest $\Da$, succeeds at intermediate rates and fails again. The
-crossing fitted to such a band lies below the last level with success. The fitted boundary was pre-registered and decides every
+crossing fitted to such a band can lie far from the last level with success, usually below it. The fitted boundary was pre-registered and decides every
 verdict, but two other readings are given beside it (post hoc): the \emph{last level}, the highest tested $\Da$ with success in at least half
 of the replicates, and the \emph{last crossing}, where success, interpolated linearly in $\log_{10}\Da$ from that level to the next, falls
-to 50\,\%. Both were applied to the method selected in each condition and to the best of all methods, chosen after the fact (Note~S5).
+to 50\,\%. Both were applied to the method selected in each condition and to the best of all methods, chosen after the fact (the six sparse variants, the errors-in-variables oracle and, where it ran, symbolic regression; Note~S5).
 
 The main test (H2b) compared the two fitted
 boundaries through the gap
@@ -334,8 +334,9 @@ therefore a summary, not a significance test. With 45 estimation replicates the 
 verdict with probability 0.001 when there was no gap, and the correct one with probability 0.965 at a gap of 0.40
 decade, the smallest effect of interest (0.887 if the success curve falls half as steeply). The best discovery method of each condition was chosen on replicates 0--14
 and its boundary estimated on replicates 15--59. Using separate replicates avoids the optimistic bias that arises when
-the same data both pick the winner and score it (0.07 decade in simulation). Only rate-law methods that ran on every cell competed; the
-errors-in-variables oracle and slow-manifold regression were excluded. A positive control guarded every verdict: in
+the same data both pick the winner and score it (0.07 decade in simulation). In each condition, every rate-law method that had run at all nine $\Da$ levels competed: the six sparse
+variants everywhere, and symbolic regression in the eight conditions of its subgrid (it was selected in four, none of which has a fitted boundary). The
+errors-in-variables oracle, which is given the true error levels, and slow-manifold regression were excluded. A positive control guarded every verdict: in
 each isotherm's easiest cells (lowest $\Da$, no noise and no isotherm error) the best method had to succeed and $k$
 had to be identifiable in at least 90\,\% of the estimation replicates, or that isotherm's verdicts were withheld.
 Two further confirmatory tests asked whether one error ratio places the discovery boundary (H2a) and whether
@@ -346,8 +347,10 @@ the next, the identifiability boundary is known only to lie between those two le
 1.35 decades.
 
 The design was frozen on 11 October 2026 (commit \texttt{7dcc2fe}) before any discovery method ran on any grid cell,
-and every confirmatory script refused to run unless the pre-registration matched its latest freeze commit. GitHub's
-server-side event log records the freeze commit reaching the public repository 30 hours before the grid started.
+and every confirmatory script refused to run unless the pre-registration matched its latest freeze commit. The study began in
+the public repository of the companion study (ai-mof-cof-dynamics), where the freeze is commit \texttt{d562f19}; its history was later moved to the
+present repository, which changed the commit identifiers (COMMIT\_MAP.tsv lists both). GitHub's server-side event log, which GitHub keeps for 90 days
+and which is saved in results/freeze\_push\_evidence.json, records that commit reaching the public repository 30 hours before the grid started.
 Every analysis is labelled by its evidence type: confirmatory (a pre-registered test), exploratory (declared before the
 verdicts), post hoc (declared or chosen after them) or descriptive (reported without a decision rule). Seven dated amendments are appended to the pre-registration: four before the grid ran,
 one while it ran (a cap on each column solve) and two after the first verdicts (a wider search range for the O1
@@ -359,15 +362,15 @@ rule, the positive control, the smallest effect of interest, and the P\'eclet nu
 first run, before the last correction and as corrected are public (Fig.~S1 and Note~S2 of the ESI).
 
 \subsection{Analyses added after the verdicts}
-The further analyses were declared in writing before they ran, and none enters a confirmatory test. A few short checks made after results had been read were not declared; they are labelled post hoc. Fourteen were
+The further analyses were declared in writing before they ran, and none enters a confirmatory test. A few short checks made after results had been read were not declared; they are labelled post hoc. Fifteen were
 declared after the verdicts, prompted by AI-assisted reviews of the draft, and are labelled post hoc wherever they
 are used. Those reported in the main text are: success rules matched between the two tasks; the conditioning of the
 library against $\Da$; choice among three candidate laws by the same likelihood, in which the LDF law, the quadratic
 driving force and the pseudo-second-order law were each fitted with one rate constant and the best likelihood chosen;
 finer sampling of noise-free data; about 2,000 observation times per run, with the reading fixed in advance; 200
 observations with the noise divided by $\sqrt{10}$, which carry about the same information; parallel symbolic
-enumeration; a shift of the isotherm step; a second chemical system, a reversible reaction in a stirred tank; and two
-tests of the candidate library.
+enumeration; a shift of the isotherm step; a second chemical system, a reversible reaction in a stirred tank; two
+tests of the candidate library; and the reading of all boundaries as last levels.
 
 The eight-term library is itself small. As stated before the freeze, the discovery boundaries measured with it are therefore optimistic with respect to
 library size: a longer list of candidates makes the choice harder. The library tests repeated the sparse fits on the same O1 observations, with the same solvers, settings, success rule and
@@ -378,7 +381,7 @@ three parts: the cost of three more candidate terms, the cost of choosing among 
 the true pair. A small library can succeed because it leaves little else to return. Each success at a step-isotherm level was
 therefore called informative only if the same method returned the LDF law in at most 10\,\% of the replicates simulated with
 the other law, L2. In the second test, a condition in which a library succeeded in at least half of the replicates at every level was counted as having its
-boundary above $\Da = 1{,}000$. The first test did not use this rule, so it is reported only for the 90 conditions with noise or isotherm error. A count of how the fits failed was made after the results were read. After two rounds of AI-assisted
+boundary above $\Da = 1{,}000$. The first test did not use this rule, so it is reported only for the 90 conditions with noise or isotherm error. A count of how the fits failed was made after the results were read. After further AI-assisted
 reading of this article, the second test was also read with the pre-registered rule that success needs a fitted $k$ within a factor of two of the truth, and all
 boundaries were also read as the last level and the last crossing (Section~\ref{sec:prereg}); the AI-assisted readers' own figures had been seen before. The full
 definitions and the results not shown here are in Notes~S1 and~S5 of the ESI.

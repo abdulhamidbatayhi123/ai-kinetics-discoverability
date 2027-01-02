@@ -1,6 +1,6 @@
 """E17 (EXPLORATORY_P2.md): the boundaries of the main test and of the library tests read as the last level, and the last
 crossing, of at least 50 % success, beside the registered falling-logistic boundary. Post hoc; no fit is rerun. Reads
-results/p2_o1.json, p2_extra_m7.json, p2_extra_o1ident.json, p2_verdicts.json, p2_e16_summary.json and results/e16_rows
+results/p2_o1.json, p2_extra_m5.json (errors-in-variables), p2_extra_m7.json (symbolic regression), p2_extra_o1ident.json, p2_verdicts.json, p2_e16_summary.json and results/e16_rows
 (unpack results/e16_rows.tar.xz); writes results/p2_e17_lastlevel.json. Stops if a published boundary is not reproduced.
 
     python p2_e17_lastlevel.py
@@ -52,7 +52,7 @@ def main():
     man = E.cells()
     by = {(c["iso"], c["pe_mult"], c["Da"]): n for n, c in man.items() if c["law"] == "L1"}
     das = sorted({k[2] for k in by})
-    o1, m7, idr = load("p2_o1.json")["rows"], load("p2_extra_m7.json")["rows"], load("p2_extra_o1ident.json")["rows"]
+    o1, m5, m7, idr = load("p2_o1.json")["rows"], load("p2_extra_m5.json")["rows"], load("p2_extra_m7.json")["rows"], load("p2_extra_o1ident.json")["rows"]
     V, K = load("p2_verdicts.json")["H2b"], load("p2_e16_summary.json")["slices"]
     e16 = {n: load(f"e16_rows/{n}.json")["rows"] for n in by.values()}
     out = {}
@@ -66,6 +66,7 @@ def main():
         every = {m: full(m, EST) for m in E.METHODS}
         if f"{cell(1.0)}|15|m7|strong" in m7:
             every["m7|strong"] = {d: [bool(m7[f"{cell(d)}|{r}|m7|strong"]["success"]) for r in EST] for d in das}
+        every["eiv"] = {d: [bool(m5[f"{cell(d)}|{r}|eiv_best_subset|strong"]["success"]) for r in EST] for d in das}
         f = every[V[key]["best_method"]]
         new = crossing(f, corrected=False)
         assert (new is None) == (rec["fitted"] is None) and (new is None or abs(new / rec["fitted"] - 1) < 1e-6), (key, new, rec["fitted"])
@@ -74,6 +75,7 @@ def main():
         lv = {m: last_crossing(g) for m, g in every.items()}
         best = max((m for m in lv if lv[m]), key=lambda m: (lv[m], sum(map(sum, every[m].values()))), default=None)
         rec["any"] = {"method": best, "last_level": last_level(every[best]) if best else None, "last_crossing": lv[best] if best else None}
+        rec["eiv"] = {"fraction": {str(d): float(np.mean(every["eiv"][d])) for d in das}, "last_level": last_level(every["eiv"]), "last_crossing": lv["eiv"]}
         rec["ran_m7"] = "m7|strong" in every
         arm = lambda a, m, reps, k=False: {d: [bool((x := e16[by[iso, pe, d]].get(f"{s}|{e}|{r}|{a}|{m}", {})).get("success", False)) and
                                               (not k or man[by[iso, pe, d]]["k_LDF"] / 2 <= -x["coef"].get("q", 0.) <= 2 * man[by[iso, pe, d]]["k_LDF"])
@@ -100,9 +102,11 @@ def main():
             for how in ("last_level", "last_crossing"):
                 H[tag][f"{who}|{how}"] = head([gap(v[who][how], v["da_ident"]) for v in pool.values()])
         H[tag]["any|last_crossing, identifiability read the same way"] = head([gap(v["any"]["last_crossing"], v["ident_last_crossing"]) if v["ident_last_crossing"] != INF else None for v in pool.values()])
+        H[tag]["any|last_level, identifiability by its last level"] = head([gap(v["any"]["last_level"], v["ident_last_level"]) for v in pool.values()])
         H[tag]["bands among slices with success"] = [sum(v["selected"]["band"] for v in pool.values()), sum(v["selected"]["last_level"] is not None for v in pool.values())]
     H["any method, by method, 37"] = dict(collections.Counter(v["any"]["method"] for v in ver.values()))
     H["37: last-level gap of any method smaller than 1.6"] = sum((gap(v["any"]["last_level"], v["da_ident"]) or -INF) > -1.6 for v in ver.values())
+    H["37: any method, both limits as last levels, steps of the grid between them"] = {str(a): b for a, b in sorted(collections.Counter(das.index(v["ident_last_level"]) - das.index(v["any"]["last_level"]) for v in ver.values() if v["any"]["last_level"]).items())}
     H["37: no method reaches 50 % at any level"] = [k for k, v in ver.items() if v["any"]["last_level"] is None]
     L = {"n_fitted": sum(v["lin5"]["fitted"] is not None for v in noisy.values()), "n_last": sum(v["lin5"]["last_level"] is not None for v in noisy.values()),
          "bands": sum(v["lin5"]["band"] for v in noisy.values()), "bands_fitted": sum(v["lin5"]["band"] and v["lin5"]["fitted"] is not None for v in noisy.values())}
@@ -137,6 +141,13 @@ def main():
         sum(bool(v["fitted"] and v["selected"]["last_crossing"]) for v in noisy.values())]
     H["eight terms, noisy slices where any method reaches 50 % at Da >= 10"] = sum((v["any"]["last_level"] or 0) > 9.9 for v in noisy.values())
     H["eight terms, highest last level and last crossing of any method, 72"] = [max(v["any"]["last_level"] or 0 for v in noisy.values()), max(v["any"]["last_crossing"] or 0 for v in noisy.values())]
+    H["errors-in-variables, all 96 slices: where at least half succeed"] = {k: {d: x for d, x in v["eiv"]["fraction"].items() if x >= .5} for k, v in out.items() if v["eiv"]["last_level"]}
+    def below(pool, who, fit):
+        b = [np.log10(v[who]["last_level"] / fit(v)) for v in pool.values() if v[who]["band"] and fit(v) and fit(v) != INF]
+        c = [np.log10(v[who]["last_crossing"] / fit(v)) for v in pool.values() if v[who]["band"] and fit(v) and fit(v) != INF]
+        return {"bands with a fitted boundary": len(b), "last level above it": sum(x > 0 for x in b), "by more than 0.25 decade": sum(x > .25 for x in b), "last crossing above it": sum(x > 0 for x in c), "last level minus fitted": sorted(map(float, b))}
+    H["bands, 37, selected"] = below(ver, "selected", lambda v: v["fitted"])
+    H["bands, five terms, 72 noisy"] = below(noisy, "lin5", lambda v: fin(v["lin5"]["fitted"]))
     med = {}
     for s, e in itertools.product(E.SIGMAS[1:], E.EPSS):
         vs = [v for k, v in noisy.items() if k.startswith(f"sigma={s}|eps={e}|")]

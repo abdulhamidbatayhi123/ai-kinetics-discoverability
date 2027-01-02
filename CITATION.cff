@@ -3,7 +3,7 @@ title: >-
   Code, results and pre-registration for: Equation discovery fails before rate constants become unidentifiable in simulated adsorption columns
 message: If you use this software or its results, please cite it.
 type: software
-version: v1.4.2-dd
+version: v1.4.3-dd
 doi: "10.5281/zenodo.25888087"
 authors:
   - given-names: Abdulhamid
