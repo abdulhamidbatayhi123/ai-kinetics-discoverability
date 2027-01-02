@@ -12,7 +12,7 @@ ORCID [0009-0006-3269-5398](https://orcid.org/0009-0006-3269-5398)).
 are in `results/`, the frozen pre-registration is `PREREG_P2_discoverability.md`, and analyses added later are declared in
 `EXPLORATORY_P2.md`. The earlier version in `paper2/` is kept as it was submitted.
 
-**Added after release v1.4.0-dd (2 January 2027).** Two post hoc readings of stored results, with no fit rerun:
+**Added in release v1.4.2-dd (2 January 2027).** Two post hoc readings of stored results, with no fit rerun:
 `p2_e16_kaware.py` (the two- and five-term libraries when the fitted rate constant must also be right) and
 `p2_e17_lastlevel.py` (every boundary read as the last level, and the last crossing, of 50 % success). The second shows that the
 fitted boundaries lie below the last level with success where a method works only in a middle band of Da: the gaps of 1.6 to 3.7 decades are
@@ -51,12 +51,14 @@ in simulated adsorption columns": Methods before Results, 18 numbered equations,
 the law chosen among three candidates, 200 against about 2,000 observations, and the tests of the candidate library)
 and 5 tables. The study, results and SI text are unchanged. Sources and build: `paper2_dd/` (`part1_front.tex` to
 `part4_end.tex` assembled into `main_dd.tex`; `esi_dd.tex`; `python paper2_dd/build_dd.py` re-checks every number
-binding, the references, the figures and the RSC sections; rules and overrides in `paper2_dd/COMPLIANCE_dd.md`). In this
+binding, the references, the figures and the RSC sections). In this
 version the examples figure is Fig. 4. Release v1.2.0-dd is
 [doi:10.5281/zenodo.25160971](https://doi.org/10.5281/zenodo.25160971); release v1.4.0-dd is
 [doi:10.5281/zenodo.25667259](https://doi.org/10.5281/zenodo.25667259); its text describes the closest recent studies and
 states the limits of the comparison more fully, and adds two post hoc tests of the candidate library (E15, E16; Fig. 9 and ESI
 Note S5). They change the explanation of the gap, not the pre-registered verdicts: the sparse methods fail mostly at choosing the terms, and a library of five terms instead of eight raises the fitted discovery boundary in all 34 comparable slices.
+Release v1.4.2-dd, the version used for the current manuscript, is
+[doi:10.5281/zenodo.25888087](https://doi.org/10.5281/zenodo.25888087); it adds the two post hoc readings described at the top of this file.
 
 ## The question and the answer in brief
 
