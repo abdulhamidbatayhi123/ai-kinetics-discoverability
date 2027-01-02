@@ -1,13 +1,5 @@
-% =====================================================================
-% Paper 2, Digital Discovery (RSC) version: Paper (full article). Rewritten 2026-12-13 to the professor's manuscript
-% rules (AgentHub decisions/20261213-professor-manuscript-rules.md: plain language, passive voice, many figures and
-% tables, numbered equations, deep Introduction, bullet conclusions) checked against Digital Discovery's own norms
-% (AgentHub projects/ai-isotherm-thermo/resubmission_DD/DD_style_guide.md and DD_exemplars.md: Methods before
-% Results, sentence-case title, 6-9 figures, "Here, ..." contribution sentence). Rules overridden, with reasons, are
-% listed in paper2_dd/COMPLIANCE_dd.md. The study, its numbers and the ESI text are those of the frozen
-% pre-registered study (paper2/); every number is bound to its results file by paper2_dd/build_dd.py.
-% Source assembled from part1_front.tex, part2_methods.tex, part3_results.tex and part4_end.tex by build_dd.py.
-% =====================================================================
+% Paper 2, Digital Discovery version. Assembled from part1_front.tex, part2_methods.tex, part3_results.tex and
+% part4_end.tex by build_dd.py, which checks every number against its results file.
 \documentclass[11pt]{article}
 \usepackage[a4paper,left=19.5mm,right=19.5mm,top=22mm,bottom=24mm]{geometry}
 \usepackage[T1]{fontenc}
@@ -69,16 +61,15 @@ methods detail, and the library tests (Notes S1--S5). It is posted with this pre
 
 \noindent{\sffamily\small\textbf{Preprint, January 2027.} This article has not been peer reviewed.\par}\vspace{4pt}
 \begin{abstract}
-Equation-discovery methods are increasingly used to propose kinetic laws from data.
-Recovering a law should need more information than fitting its coefficient; how much more, and why, is rarely measured. Here, the two tasks were compared in a pre-registered computational benchmark
-with a known answer: simulated adsorption columns obeying the linear-driving-force law, observed with noise and
-an imperfect isotherm. Sparse regression, symbolic regression and a neural-network pipeline
-were asked to recover the law, and profile likelihood asked whether its rate constant could be
-estimated within a factor of two from the same data. Both limits could be located in 37 of 96 conditions. In all 37,
-discovery failed first, by 1.6 to 3.7 decades of the Damk\"ohler number. Post hoc tests traced most of the gap to the
-choice of terms: the right terms with a wrong ratio made up 0.4\,\% of the fits. Offered only the two true terms, sparse methods returned them in the right ratio beyond the limit of
-identifiability, but with wrong rate constants; with a correct one also required, they failed a median of 0.45 decade before it. Cutting the library from eight candidate terms to five moved the discovery limit up by a median of 0.64 decade, and narrowed the gap to about half a decade when noise and isotherm error
-were both at most 0.5\,\%. A well-determined rate constant is therefore not evidence that the data could have revealed the
+Equation discovery is increasingly used to propose kinetic laws from data.
+Recovering a law needs more information than fitting its coefficient; how much more is rarely measured. Here, the two were compared in a pre-registered benchmark
+on simulated adsorption columns obeying the linear-driving-force law, observed with noise and
+an imperfect isotherm. Sparse regression and, on a subset, symbolic regression were asked to recover the law, and profile likelihood whether its rate constant could be
+estimated within a factor of two. Both limits were found in 37 of 96 conditions. In all 37,
+discovery failed first: the pre-registered boundaries lay 1.6 to 3.7 decades of the Damk\"ohler number apart (at least 0.8 decade by the most generous post hoc reading). Post hoc tests traced most of the gap to the
+choice of terms: the right terms with a wrong ratio made up 0.4\,\% of the fits. Offered only the two true terms, sparse methods returned the right ratio beyond the limit of
+identifiability, but with wrong rate constants; with a correct one also required, they failed a median of 0.45 decade before it. Five candidate terms instead of eight raised the fitted discovery boundary by a median of 0.64 decade (0.40 by the last 50\,\% crossing), and narrowed the gap to about half a decade at 0.5\,\% noise
+with an accurate isotherm. A well-determined rate constant is thus no evidence that the data could have revealed the
 law, and a discovered law should be reported with its library.
 \end{abstract}
 \noindent\rule{\linewidth}{0.4pt}\par
@@ -185,7 +176,7 @@ coefficients fitted to them.
 \begin{figure}[tbp]
 \centering
 {\includegraphics{figures/fig_p2_guide.pdf}}
-\caption{\textbf{What column data allow, by Damk\"ohler number.} Bars end at the 50\,\% boundary of discovery of
+\caption{\textbf{What column data allow, by Damk\"ohler number.} Bars end at the pre-registered (fitted) 50\,\% boundary of discovery of
 the law from the eight-term library (blue) and of identifiability of the rate constant (vermilion); the darker end spans the boundary over the
 isotherms and P\'eclet numbers (numbers: conditions with a boundary, of six); dash-dotted, choice among three candidate
 laws (post hoc). Below: published packed beds and the closest prior study\cite{santana2023} (filled: its Langmuir
@@ -368,7 +359,7 @@ solves on 400 spatial cells with 400 stored times, plus 9 isothermal solves for 
 \centering
 \small
 \caption{\textbf{Design grid.} Every combination was run for discovery and identifiability on O1; the other methods
-and observation models ran on the subsets in Table~4 and Section~2.4. A condition is one isotherm, P\'eclet number,
+and observation models ran on the subsets in Table~4 and Section~2.4. A condition (also called a slice) is one isotherm, P\'eclet number,
 noise level and isotherm-error level (96 in all), across the nine $\Da$ levels.}
 \label{tab:design}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
@@ -496,7 +487,15 @@ curve could locate. The boundary is the crossing of the fitted curve, so a condi
 stays just below 50\,\% can still have one: in one slice (Langmuir, $\Pe \approx 19$, 2\,\% noise and isotherm error)
 success was 0.49 at the two lowest levels and the curve crosses 50\,\% at $\Da = 0.16$. In all, 10 of the 37 discovery
 boundaries lie within 0.25 decade of the lowest level, $\Da = 0.1$; their slices have gaps of 2.4 to 3.7 decades, so
-the narrowest gaps do not depend on them. The main test (H2b) compared the two
+the narrowest gaps do not depend on them.
+
+One falling curve cannot describe a method that fails at the lowest $\Da$, succeeds at intermediate rates and fails again. The
+crossing fitted to such a band lies below the last level with success. The fitted boundary was pre-registered and decides every
+verdict, but two other readings are given beside it (post hoc): the \emph{last level}, the highest tested $\Da$ with success in at least half
+of the replicates, and the \emph{last crossing}, where success, interpolated linearly in $\log_{10}\Da$ from that level to the next, falls
+to 50\,\%. Both were applied to the method selected in each condition and to the best of all methods, chosen after the fact (Note~S5).
+
+The main test (H2b) compared the two fitted
 boundaries through the gap
 \begin{equation}\label{eq:gap}
 \Delta = \log_{10}\Da^{*}_{\mathrm{disc}} - \log_{10}\Da^{*}_{\mathrm{ident}},
@@ -553,8 +552,9 @@ three parts: the cost of three more candidate terms, the cost of choosing among 
 the true pair. A small library can succeed because it leaves little else to return. Each success at a step-isotherm level was
 therefore called informative only if the same method returned the LDF law in at most 10\,\% of the replicates simulated with
 the other law, L2. In the second test, a condition in which a library succeeded in at least half of the replicates at every level was counted as having its
-boundary above $\Da = 1{,}000$. The first test did not use this rule, so it is reported only for the 90 conditions with noise or isotherm error. After an
-independent reading of this article, the second test was also read with the pre-registered rule that success needs a fitted $k$ within a factor of two of the truth. A count of how the fits failed was made after the results were read. The full
+boundary above $\Da = 1{,}000$. The first test did not use this rule, so it is reported only for the 90 conditions with noise or isotherm error. A count of how the fits failed was made after the results were read. After two rounds of AI-assisted
+reading of this article, the second test was also read with the pre-registered rule that success needs a fitted $k$ within a factor of two of the truth, and all
+boundaries were also read as the last level and the last crossing (Section~\ref{sec:prereg}); the AI-assisted readers' own figures had been seen before. The full
 definitions and the results not shown here are in Notes~S1 and~S5 of the ESI.
 
 \subsection{Computation}
@@ -601,11 +601,11 @@ Unless stated otherwise, discovery here means recovery from the eight-term libra
 condition. Of the 96 slices, 37 had both
 boundaries on the grid. In all 37 the verdict was \verdict{discovery fails before
 identifiability}, so H2b's pre-registered overall word is the same (Fig.~5, Table~5; every condition in Figs.~S2
-and~S3). The gap was 1.6 to 3.7 decades of $\Da$, with a median of 2.2
+and~S3). The gap between the fitted boundaries was 1.6 to 3.7 decades of $\Da$, with a median of 2.2
 decades for the Langmuir sorbent (23 slices) and 2.5 for the step isotherm (14 slices); allowing
 for boundaries known only to lie between two levels, every gap is at least 1.35 decades (Methods). The 37 slices come
 from six ground-truth families, so they are not independent, and most of them have an accurate isotherm: only three have
-a 2\,\% isotherm error and none has 5\,\%. Discovery failed between $\Da = 0.11$ and 13, while $k$
+a 2\,\% isotherm error and none has 5\,\%. The fitted discovery boundaries lay between $\Da = 0.11$ and 13, while $k$
 stayed identifiable up to $\Da$
 between 43 and 994, and discovery was weak even below its boundary: in 14 of the 37 slices the best
 method never succeeded in more than 70\,\% of the replicates. Of the 59 conditions without a verdict, discovery never
@@ -615,13 +615,21 @@ $\Da = 1{,}000$, so without noise discovery does not always fail first. The low 
 the two highest levels (below) contributes to this. With $k$ also required to be right, discovery failed first in two of the five, both with 0.5\,\% isotherm error, and still
 succeeded at every level in the other three, which have exact data.
 
-Noise moved both boundaries, but not equally. With 0.5\,\% noise and an exact isotherm, discovery
-held to $\Da \approx 4$ to 7 and identifiability to $\Da \approx 320$ to 740; at 2\,\% noise
-discovery fell to $\Da \approx 1$, and at 5\,\% to $\Da \approx 0.1$ to 0.3, while identifiability
-stayed between $\Da \approx 57$ and 172. A small isotherm error hurt discovery more than noise
+The fitted boundary understates how far some methods reach (post hoc). In 13 of the 37 slices the selected method succeeded in fewer than half of the replicates
+at $\Da = 0.1$ and in more at a higher rate, a band that one falling curve cannot describe. Read as the last crossing of 50\,\%, the
+gap of the selected method was at least 1.2 decades, with a median of 1.9. For the best of all methods, symbolic regression included, chosen after the fact, it was at
+least 0.8 decade (median 1.8); by the last tested level it was at least 1.05 decades, and below 1.6 in 12 slices. In one of the 37 slices no method
+reached 50\,\% at any level. In the other 36, and in all 44 conditions with noise in which any method reached 50\,\%, discovery still failed
+first by more than the threshold of 0.25 decade. The direction of the result therefore does not depend on how the boundary is read, but its size does.
+
+Noise moved both boundaries, but not equally. With 0.5\,\% noise and an exact isotherm, the fitted discovery
+boundary lay at $\Da \approx 4$ to 7 and that of identifiability at $\Da \approx 320$ to 740; at 2\,\% noise
+the discovery boundary fell to $\Da \approx 1$, and at 5\,\% to $\Da \approx 0.1$ to 0.3, while identifiability
+stayed between $\Da \approx 57$ and 172. A small isotherm error lowered the fitted discovery boundary more than noise
 did. At 0.5\,\% noise, adding a 0.5\,\% isotherm error moved $\Da^{*}_{\mathrm{disc}}$ from about 5
 to about 0.1 to 0.2 (in the three slices that kept a boundary), while $\Da^{*}_{\mathrm{ident}}$
-moved by less than 0.2 decade. With 2\,\% isotherm error and no noise, weak-form best-subset selection fitted the
+moved by less than 0.2 decade. Some methods still worked in a middle band: for the step isotherm with these errors the weak-form ensemble
+reached 50\,\% up to $\Da = 3.2$ in two slices and up to 31.6 in the third (post hoc). With 2\,\% isotherm error and no noise, weak-form best-subset selection fitted the
 error with extra terms, so adding noise improved its success (post hoc).
 
 Two checks support the verdict. First, with exact data the identifiability estimator recovered $k$ to within 5\,\% at
@@ -638,7 +646,7 @@ and 0.89 decade.
 \caption{\textbf{Discovery fails before identifiability.} \textbf{a},\textbf{b}, Fraction of the 45 estimation
 replicates in which the best discovery method recovered the LDF law (blue) and in which $k$ was practically
 identifiable (vermilion), against $\Da$, for an exact isotherm and noise of 0.5, 2 and 5\,\% (light to dark), at
-$\Pe \approx 94$; \textbf{a}, Langmuir sorbent; \textbf{b}, MOF-303-like step isotherm. Diamonds, 50\,\% crossings.
+$\Pe \approx 94$; \textbf{a}, Langmuir sorbent; \textbf{b}, MOF-303-like step isotherm. Diamonds, fitted 50\,\% crossings, where one exists.
 \textbf{c}, $\Da^{*}_{\mathrm{disc}}$ against $\Da^{*}_{\mathrm{ident}}$ for the 37 slices with both boundaries;
 grey band, the pre-registered threshold ($\pm 0.25$ decade) around equality; bars, 95\,\% bootstrap intervals.
 \textbf{d}, The verdict of every condition with its gap in decades; light grey, no boundary on the grid for one of
@@ -669,7 +677,8 @@ H2b, any method (post hoc) & How small a gap does any method allow? & Each slice
 method judged on the estimation replicates gives the same 37 gaps and two more ($\sigma =
 \varepsilon = 0.5\,\%$; $-3.22$ and $-3.73$), all \verdict{discovery fails before identifiability}; symbolic regression
 (four slices, success in a window of $\Da$) last reached 50\,\% 1.0 to 1.4 decades below
-$\Da^{*}_{\mathrm{ident}}$ & Descriptive \\
+$\Da^{*}_{\mathrm{ident}}$; by the last level of any method the gap is $-1.05$ or more negative in the 36 slices that have one and smaller than 1.6 decades in 12
+(the weak-form ensemble reached $-1.4$: step, $\Pe \approx 19$, 0.5\,\% noise) & Descriptive \\
 H2a & Is the boundary at one value of $R = \delta/\varepsilon_{\mathrm{eff}}$ (spread
 $< 0.5$ decade)? & One of 12 conditions crosses ($R^{*} = 123$, 113 to 135) &
 \verdict{no verdict: fewer than two conditions have a crossing} \\
@@ -691,7 +700,7 @@ the test was uninformative, because that estimator builds on strong-form best-su
 which never recovered the law even from exact data.
 
 \subsection{Which methods discover the law, and where}
-Exact best-subset selection in the weak form was the most reliable method, the best in 34 of the 37
+Exact best-subset selection in the weak form was the most reliable method by the pre-registered boundary, the best in 34 of the 37
 verdict slices (the weak-form ensemble in the other three): its success crossed 50\,\% within the
 grid in 36 of the 96 slices, against 8 for weak-form sequential
 thresholding and 7 for the weak-form ensemble (Fig.~6c). No strong-form sparse
@@ -816,39 +825,47 @@ The two tasks ask different things of the same data. Identifiability asks whethe
 well only near the true value. Discovery must first choose the two true terms among the candidates and then return their
 coefficients in the ratio $-1$ within 10\,\%. The library tests (post hoc, declared before they ran; Fig.~9) show which of these steps fails.
 
-It is mostly the choice of terms. Over the 72 conditions with noise (a post hoc count), the best sparse method with the eight-term library recovered the
-law in 15\,\% of its fits; 58\,\% of the fits missed a true term and 26\,\% added terms to the true pair. Only
+It is mostly the choice of terms. Over the 72 conditions with noise (a post hoc count), the best sparse method with the eight-term library met the
+success rule in 15\,\% of its fits; 58\,\% of the fits missed a true term and 26\,\% added terms to the true pair. Only
 0.4\,\% returned the true pair and nothing else with a wrong ratio or sign (Fig.~9b). When only the two true terms were offered, the same solvers met
 the ratio criterion beyond the identifiability boundary in 61 of the 66 conditions with a boundary, and at every level tested in the other five (Fig.~9a). This is possible because the criterion asks for the ratio of the two coefficients, not for the value of $k$, and it must not be read as recovery of the law: near
 equilibrium $q \approx \qsm$, so almost any fit of the pair gives a ratio near $-1$. Of these successes, 98\,\% had a fitted $k$ within a factor of two of the
 truth at $\Da = 10$, 71\,\% at 31.6, 14\,\% at 100 and none at 316 and above. When success also required such a $k$, the two-term library failed before identifiability in
-54 of the 72 conditions and together with it in 18, by a median of 0.45 decade (post hoc). Fitting the true pair thus accounts for about half a decade of the gap, and
+54 of the 72 conditions and together with it in 18, by a median of 0.45 decade (post hoc). The tested rates are half a decade apart, so the split between the two groups is approximate: the last levels with at least
+50\,\% success coincided in 27 of the 72 conditions, were one level apart in 41 and two apart in four. In none did the two-term library succeed in more replicates than $k$ was
+identifiable in. Fitting the true pair thus accounts for about half a decade of the gap, and
 choosing it among eight terms for most of the rest. The two terms become almost collinear as uptake approaches equilibrium, as is known for such
 data:\cite{delgado2025,gallo2026} the smaller singular value of the standardised pair $\{q, \qsm\}$ fell from about 0.75 of
 the larger at $\Da = 0.1$ to about 0.001 at $\Da = 1{,}000$ (Fig.~9d). Near equilibrium the two terms carry nearly the same
 signal, and what is left to separate them is small enough for a third term, or for one term alone, to describe the noisy data as well.
 
-How many terms are offered therefore matters. Without the three products $cq$, $q^2$ and $c^2$, the discovery boundary rose by at least 0.37 decade in all 34
-conditions where both libraries had one, with a median rise of 0.64 decade, and 56 of the 72 conditions had a boundary instead of 34. The effect was largest
-with accurate data. At 0.5\,\% noise and with an isotherm exact or known within 0.5\,\%, five terms sufficed up to $\Da \approx 55$ to 413,
-against at most 7 with eight terms, and the median gap to identifiability shrank to 0.45 and 0.56 decade. At 2\,\%
-noise and the same isotherm accuracy the boundary was still only 2.1 to 5.2, and at 5\,\% noise it stayed below 1.
-Discovery failed before identifiability in 54 of the 56 conditions, and together with it in two; requiring the right $k$ as well changed this little (54 and one of 55). The gap is therefore not a fixed property of the column data. It belongs to the
+How many terms are offered therefore matters. Without the three products $cq$, $q^2$ and $c^2$, the fitted discovery boundary rose by at least 0.37 decade in all 34
+conditions where both libraries had one, with a median rise of 0.64 decade, and 56 of the 72 conditions had a boundary instead of 34. The fitted curve is a poor summary here, however. In 24 of the 56 conditions the selected five-term method failed at $\Da = 0.1$ and succeeded at
+higher rates, so the fitted boundary lies well below the last level with success, and seven more conditions reached 50\,\% without having a fitted boundary. Read as the last crossing of 50\,\% (post hoc; Note~S5), the boundary
+rose in 42 of the 43 conditions in which both libraries have one, by a median of 0.40 decade and by at least 0.25 decade in 28.
+
+The gain was largest with accurate data. At 0.5\,\% noise and with an isotherm exact or known within 0.5\,\%, five terms sufficed up to $\Da \approx 55$ to 413 by the fitted boundary,
+against at most 7 with eight terms, and the median gap to identifiability shrank to 0.45 and 0.56 decade (0.47 and 0.57 by the last crossing). At 2\,\%
+noise and the same isotherm accuracy the two readings differ: the median gap was 1.6 decades by the fitted boundary, which was still only 2.1 to 5.2, and about 1.0 decade by the last
+crossing. At 5\,\% noise the fitted boundary stayed below 1, and the median gap was about 1.7 decades or more by either reading.
+Discovery failed before identifiability in 54 of the 56 conditions, and together with it in two; by the last crossing it did so in 62 of 63 and together with it in one. Requiring the right $k$ as well changed this little (54 and one of 55, fitted).
+Only when the best five-term method was chosen after the fact in each condition did the gap close in places: of 65 conditions, discovery then failed first in 56, with identifiability in eight and after it in one. The gap is therefore not a fixed property of the column data. It belongs to the
 data, the method and the library together, and even the smaller library did not remove it.
 
-The gain with five terms is not a guess forced by a short list. At the step-isotherm levels where the LDF law was recovered, the success was informative in 107 of
+The gain with five terms is not a guess forced by a short list. At the step-isotherm levels where the success rule was met, the success was informative in 107 of
 123 with five terms and in 45 of 45 with eight, but in only 99 of 306 with two
 (Fig.~9c). A two-term library mostly assumes its answer; it serves here to isolate the ratio criterion, not as a method. Leaving
 out terms is prior knowledge all the same: a law that needs a product term could not be found with five.
 
 Giving the methods the equilibrium did not close the gap. With every term multiplied by the driving force, 59 of the 90 conditions with noise or isotherm error had a boundary instead of 37, but discovery
-still failed at least 1.2 decades before identifiability in all 59, and in the 16 compared with the plain five-term library it was better in
+still failed at least 1.2 decades before identifiability in all 59 (at least 1.0 decade by the last crossing, in 61), and in the 16 compared with the plain five-term library it was better in
 four and worse in eight. Nor could the choice be checked from the data alone: a residual test meant to flag an inadequate five-term law rejected 98\,\% of the wrong laws
 but also 45\,\% of the right ones (Note~S5).
 
-An isotherm error acts through the same step. With eight terms, a 0.5\,\% error cost more than quadrupling the noise, partly because the
+An isotherm error acts through the same step. With eight terms, a 0.5\,\% error lowered the fitted boundary more than quadrupling the noise did, partly because the
 extra terms can fit the error. With five terms the order was reversed: at 0.5\,\% noise the same error left the boundary at $\Da \approx 68$ to 272, while quadrupling the noise lowered
-it to 2.2 to 3.9. A 2\,\% error lowered it to about 0.4 to 0.5 for the Langmuir sorbent and 15 to 50 for the step isotherm. In the
+it to 2.2 to 3.9 (80 to 188 and 3.2 to 47 by the last crossing). A 2\,\% error lowered the fitted boundary to about 0.4 to 0.5 for the Langmuir sorbent and 15 to 50 for the step isotherm; by the last crossing it cost
+0.2 to 2.9 decades, with a median of 0.7. In the
 identifiability fit the same smooth error is absorbed into $k$. This shifts the estimate, but in identifiable rows by
 less than the factor-of-two tolerance. The price is that the 95\,\% intervals are too narrow: they contained the true
 $k$ in only about 10\,\% of O1 rows (23\,\% on O3; exploratory; Fig.~S8). Judged by the point estimate alone, every verdict
@@ -861,9 +878,9 @@ with gaps of 0.89 to 3.75 decades (post hoc).
 {\includegraphics{figures/fig_p2_library.pdf}}
 \caption{\textbf{Why discovery fails first: mostly the choice of terms (post hoc).} The same observations and sparse methods with
 three libraries: the eight terms of the main test, five terms (without the products), and only the two true terms.
-\textbf{a}, Discovery boundary against identifiability boundary in every condition with noise where both exist (numbers in the
-legend, of 72); line and grey band, equality $\pm 0.25$ decade; filled symbols above the dotted line, success in at least half of the
-replicates at every level. Success is judged by the ratio of the coefficients, as in the main test; with a correct $k$ also required, no two-term point lies above the band (see text). \textbf{b}, What the 29,160 fits of each library returned. \textbf{c}, Share of the successful step-isotherm levels at
+\textbf{a}, Fitted discovery boundary against identifiability boundary in every condition with noise where both exist (numbers in the
+legend, of 72); thin vertical lines lead to the last crossing of 50\,\% where that lies higher (eight and five terms); line and grey band, equality $\pm 0.25$ decade; filled symbols above the dotted line, success in at least half of the
+replicates at every level. Success is judged by the ratio of the coefficients, as in the main test; with a correct $k$ also required, no two-term point lies above the band (see text). \textbf{b}, What the 29,160 fits of each library returned; success is the ratio criterion, and $k$ is not checked. \textbf{c}, Share of the successful step-isotherm levels at
 which the same method did not also return the LDF law when the data came from the loading-dependent law L2; dashed, the two-thirds rule fixed in advance.
 \textbf{d}, Smaller over larger singular value of the standardised pair $\{q, \qsm\}$ on exact data; near 0, the two terms
 rise and fall together.}
@@ -890,12 +907,13 @@ adsorption remains untested.
 \subsection{What column data allow, and where real columns sit}\label{sec:allow}
 On the pre-registered grid and with its eight-term library, with 0.5\,\% noise or more, the law could be discovered only over a
 narrow part of the range in which its rate constant could be
-estimated, ending 1.6 to 3.7 decades of $\Da$ short of it at 200 observations per run. For practice this sets an
+estimated. At 200 observations per run its pre-registered boundary lay 1.6 to 3.7 decades of $\Da$ short of the end of that range, and the best of all methods, chosen after the fact, still stopped
+at least 0.8 decade short. For practice this sets an
 order of operations in three steps (Fig.~1). First, where
 uptake is slow compared with the passage of the front ($\Da$ of order one or below) and the
 isotherm is known almost exactly, weak-form sparse regression on interior probes of uptake can propose the law; with
-0.5\,\% noise and 0.5\,\% isotherm error, every fitted discovery boundary fell to $\Da \le 0.23$. The shortest library that can be defended
-should be used: with the five terms of Fig.~9 the same data allowed discovery up to $\Da \approx 68$ to 272.
+0.5\,\% noise and 0.5\,\% isotherm error, every fitted discovery boundary fell to $\Da \le 0.23$. Terms that can be excluded on physical grounds should be left
+out: with the five terms of Fig.~9 the same data allowed discovery up to $\Da \approx 68$ to 272. A short list does not help everywhere, because in 24 of 56 conditions the selected five-term method failed at the lowest rate.
 Second, at that sampling and up to $\Da \approx 10$, the law can still be chosen among a few candidates by likelihood,
 even with 2\,\% isotherm error. Third, at that sampling and beyond $\Da \approx 10$ to 30, the law has to be assumed.
 The data still give its coefficient: from interior probes for one and a half to nearly four decades of
@@ -907,14 +925,16 @@ MOF-303\cite{lassitter2024} and carbon dioxide on zeolite 13X\cite{dantas2011} o
 place physisorbent packed beds between $\Da \approx 100$ and 23{,}000
 (Table~S1). An amine bed for
 direct air capture lay at $\Da \approx 8$ to 10,\cite{stampi2024} within reach of the highest
-discovery boundaries at 200 observations ($\Da \approx 7$ with noise, 13 without). With 2,000 observations and 0.5\,\%
-noise, discovery reached the lower end of the physisorbent range; so did the five-term library at 200 observations, but only at 0.5\,\% noise and
+fitted discovery boundaries at 200 observations ($\Da \approx 7$ with noise, 13 without); in 11 of the 72 conditions with noise some method still reached 50\,\% at $\Da = 10$ or above,
+but none did above $\Da = 31.6$. With 2,000 observations and 0.5\,\%
+noise, discovery reached the lower end of the physisorbent range; so did the five-term library at 200 observations and 0.5\,\% noise, mostly
 with the isotherm exact or known within 0.5\,\%.
 
 The closest prior work\cite{santana2023} is one point against this map. From its published
 equations (as pre-registered, after the verdicts), its columns ran at $\Da \approx 8.8$
-(Langmuir) and 9.2 (Sips) with 5\,\% outlet noise and an exact isotherm, above every discovery
-boundary found here with noise and the eight-term library at 200 observations per run (it used 55). Under the rule used here its Langmuir readouts and its sparse
+(Langmuir) and 9.2 (Sips) with 5\,\% outlet noise and an exact isotherm, above every fitted discovery
+boundary found here with noise and the eight-term library at 200 observations per run (it used 55). That does not rule out a success there: symbolic regression in this study, given interior
+probes, recovered the law in 44 of 45 replicates at $\Da = 10$ for the step isotherm with 2\,\% noise, and in one of 45 for the Langmuir sorbent. Under the rule used here its Langmuir readouts and its sparse
 Sips readout (the LDF terms plus a constant) fail, but its symbolic Sips readout, $0.198\,\qs - 0.200\,q$, succeeds, in
 one unreplicated realisation of a different model.
 
@@ -924,7 +944,8 @@ linear-driving-force law as the known truth, across four decades of the Damk\"oh
 four noise levels and four levels of isotherm error, under a pre-registered design. The main findings are:
 \begin{itemize}
 \item Discovery of the law failed before the rate constant stopped being identifiable in every condition where both
-limits were found (37 of 96), by 1.6 to 3.7 decades of the Damk\"ohler number at 200 observations per run, and still by 0.7 to
+limits were found (37 of 96). At 200 observations per run the pre-registered boundaries lay 1.6 to 3.7 decades of the Damk\"ohler number apart; read as the last 50\,\% crossing of the best of all methods, the gap was still at least 0.8 decade (post hoc).
+Discovery still failed first by 0.7 to
 2.0 decades with about 2,000 in the three slices re-run with both boundaries. Without noise, discovery in a few conditions lasted as long as identifiability or longer. The direction was to be expected; the
 size of the gap was not known. It depends on the precision asked of the rate constant and falls to 0.9 to 2.9 decades when
 the interval must lie within 10\,\% of the true value.
@@ -934,17 +955,17 @@ pseudo-second-order law, need not be evidence against the true one.
 \item For the sparse methods, most of the gap comes from choosing the terms, and about half a decade from fitting them. Failed fits missed a true term or added a false one; with only
 the two true terms offered, their ratio was right beyond the point where the rate constant stopped being identifiable, but the rate constant was wrong there. With a
 correct rate constant also required, discovery failed before that point in 54 of 72 conditions and together with it in 18 (post hoc).
-\item The candidate library sets a large part of the gap. Five terms instead of eight raised the discovery boundary in all 34 comparable conditions (median 0.64
-decade) and narrowed the gap to a median of about half a decade at 0.5\,\% noise with the isotherm known within 0.5\,\%, but left medians of about 1.6 decades or more at higher noise. A discovered
+\item The candidate library sets a large part of the gap. Five terms instead of eight raised the fitted discovery boundary in all 34 comparable conditions (median 0.64
+decade; 0.40 by the last 50\,\% crossing, which rose in 42 of 43) and narrowed the gap to a median of about half a decade at 0.5\,\% noise with the isotherm known within 0.5\,\%. At 2\,\% noise and the same isotherm accuracy the median gap was still about 1.0 decade (last crossing) to 1.6 decades (fitted). A discovered
 law should be reported with its library, and with a check that the library could also have returned a different law.
-\item The isotherm must be accurate. With eight terms a 0.5\,\% error harmed discovery more than quadrupling the noise did; with
-five terms a 2\,\% error still cost 0.6 to 3 decades at 0.5\,\% noise. A 1\,\% shift of the step kept discovery from the eight-term library at or below
+\item The isotherm must be accurate. With eight terms a 0.5\,\% error lowered the fitted boundary more than quadrupling the noise did; with
+five terms a 2\,\% error still cost 0.6 to 3 decades at 0.5\,\% noise (0.2 to 2.9 by the last crossing). A 1\,\% shift of the step kept discovery from the eight-term library at or below
 31\,\% at every rate.
-\item Weak-form exact best-subset selection was the most reliable discovery method with the eight-term library.
+\item Weak-form exact best-subset selection was the most reliable discovery method with the eight-term library by the pre-registered boundary; symbolic regression and the weak-form ensemble reached higher rates in some conditions, but only in a middle band.
 \item At 200 observations per run and $\Pe \approx 94$, choosing among a few candidate laws by likelihood extended
 the useful range to $\Da \approx 10$; beyond about 10 to 30 the law had to be assumed.
 \item At 200 observations per run the published physisorbent packed beds examined operate beyond every discovery
-boundary found with the eight-term library; 2,000 observations, or five terms with an accurate isotherm, reached the lower end of their range at 0.5\,\% noise. Reports of
+boundary found with noise and the eight-term library; 2,000 observations, or five terms with an accurate isotherm, reached the lower end of their range at 0.5\,\% noise. Reports of
 equation discovery should therefore state where a law is discoverable beside where its coefficients are
 identifiable.
 \end{itemize}
@@ -967,14 +988,13 @@ The code, the ground-truth manifest, every results file, the run logs, the froze
 amendments, the as-run and corrected verdicts, and the source of this manuscript and its ESI are public at
 \url{https://github.com/abdulhamidbatayhi123/ai-kinetics-discoverability} (MIT licence) and archived on Zenodo at
 \url{https://doi.org/10.5281/zenodo.23325994};\cite{zenodo_p2} the version used for this article is release
-v1.4.0-dd of that archive (\url{https://doi.org/10.5281/zenodo.25667259}). The text was revised after that release, and one analysis was added (the two-term library with a correct $k$
-required, script p2\_e16\_kaware.py); both are in the repository. The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
+v1.4.0-dd of that archive (\url{https://doi.org/10.5281/zenodo.25667259}). The text was revised after that release, and two analyses of the stored results were added (the two-term library with a correct $k$
+required, script p2\_e16\_kaware.py, and the last-level reading of the boundaries, script p2\_e17\_lastlevel.py); all are in the repository. The ground-truth fields are regenerated from the manifest by the script p2\_generate.py,
 and the README gives a reviewer path that rebuilds every verdict
 from the shipped results without solving any column. The column
 solver is imported unchanged from the companion study's archive,
-\url{https://doi.org/10.5281/zenodo.23323685}.\cite{zenodo_p1} The data behind every figure are in the results files
-named in the source comments of the manuscript source. References cited only in the ESI are listed at the end of the
-reference list.
+\url{https://doi.org/10.5281/zenodo.23323685}.\cite{zenodo_p1} The file paper2\_dd/FIGURES.md in the repository names the script and the data
+files behind every figure.
 
 \section*{Acknowledgements}
 Hasan Cankurt (Yildiz Technical University and Biruni University) supervised this work and reviewed the manuscript. This work received no specific funding. Claude (Anthropic; Claude Code and Claude desktop applications, most recently

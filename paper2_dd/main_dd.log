@@ -642,63 +642,63 @@ language=dflt;-ss05;+tnum;+lnum;+smcp;+pcap;mapping=tex-text;"
 ;language=dflt;-ss05;+tnum;+lnum;+smcp;+pcap;mapping=tex-text;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 48.
+(Font)              scaled to size 10.95pt on input line 40.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Regular.otf
  (main_dd.aux)
 \openout1 = `main_dd.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 48.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 40.
 LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line
- 48.
+ 40.
  (omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 40.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 40.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 40.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 40.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 4
-8.
+0.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 40.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 40.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 40.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-48.
+40.
  (untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 40.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 48.
+ 40.
 
 (lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 40.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 48.
+e 40.
  (lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 40.
+LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 40.
+LaTeX Font Info:    ... okay on input line 40.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -737,7 +737,7 @@ LaTeX Font Info:    ... okay on input line 48.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 48.
+Package hyperref Info: Link coloring ON on input line 40.
 (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -747,9 +747,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count329
 )
-LaTeX Info: Redefining \ref on input line 48.
-LaTeX Info: Redefining \pageref on input line 48.
-LaTeX Info: Redefining \nameref on input line 48.
+LaTeX Info: Redefining \ref on input line 40.
+LaTeX Info: Redefining \pageref on input line 40.
+LaTeX Info: Redefining \nameref on input line 40.
  (main_dd.out) (main_dd.out)
 \@outlinefile=\write3
 \openout3 = `main_dd.out'.
@@ -761,7 +761,7 @@ Requested font "[lmsans10-bold]:mapping=tex-text;" at 10.95pt
 Requested font "[lmsans10-bold]:mapping=tex-text;" at 17.28pt
  -> lmsans10-bold
 LaTeX Font Info:    Trying to load font information for OT1+minntx on input lin
-e 53.
+e 45.
 
 (ot1minntx.fd
 File: ot1minntx.fd 2022/01/20 v1.0 font definition file for OT1/minntx
@@ -790,7 +790,7 @@ Requested font "ntxexx" at 12.5pt
  -> ntxexx
 Requested font "ntxexx" at 9.4pt
  -> ntxexx
-LaTeX Font Info:    Trying to load font information for U+msa on input line 53.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 45.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -801,7 +801,7 @@ Requested font "msam10" at 12.5pt
  -> msam10
 Requested font "msam10" at 9.4pt
  -> msam10
-LaTeX Font Info:    Trying to load font information for U+msb on input line 53.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 45.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -813,7 +813,7 @@ Requested font "msbm10" at 12.5pt
 Requested font "msbm10" at 9.4pt
  -> msbm10
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-53.
+45.
  (untxmia.fd
 File: untxmia.fd 2018/04/14 Fontinst v1.933 font definitions for U/ntxmia.
 )
@@ -824,7 +824,7 @@ Requested font "ntxmia" at 12.5pt
 Requested font "ntxmia" at 9.4pt
  -> ntxmia
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-53.
+45.
  (untxsym.fd
 File: untxsym.fd 2015/03/20 Fontinst v1.933 font definitions for U/ntxsym.
 )
@@ -835,7 +835,7 @@ Requested font "ntxsym" at 12.5pt
 Requested font "ntxsym" at 9.4pt
  -> ntxsym
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-53.
+45.
  (untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
@@ -856,7 +856,7 @@ Requested font "[lmsans10-bold]:mapping=tex-text;" at 12.5pt
 Requested font "[lmsans12-regular]:mapping=tex-text;" at 12.0pt
  -> lmsans12-regular
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 61.
+(Font)              scaled to size 9.0pt on input line 53.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 9.0pt
  -> TeXGyreTermesX-Regular.otf
@@ -936,35 +936,35 @@ language=dflt;-ss05;+tnum;+lnum;+sups;+smcp;+pcap;mapping=tex-text;"
 ;language=dflt;-ss05;+tnum;+lnum;+sups;+smcp;+pcap;mapping=tex-text;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 61.
+(Font)              scaled to size 9.0pt on input line 53.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;+sups;mapping=tex-text;" at 9.0pt
  -> TeXGyreTermesX-Regular.otf
 
 
-Package hyperref Warning: Ignoring empty anchor on input line 61.
+Package hyperref Warning: Ignoring empty anchor on input line 53.
 
 
-Package hyperref Warning: Ignoring empty anchor on input line 66.
+Package hyperref Warning: Ignoring empty anchor on input line 58.
 
 Requested font "[lmsans10-regular]:mapping=tex-text;" at 10.0pt
  -> lmsans10-regular
 Requested font "[lmsans10-bold]:mapping=tex-text;" at 10.0pt
  -> lmsans10-bold
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 71.
+(Font)              scaled to size 10.0pt on input line 63.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 71.
+(Font)              scaled to size 10.0pt on input line 63.
 Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+t
 num;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Bold.otf
 Requested font "[lmsans10-bold]:mapping=tex-text;" at 12.0pt
  -> lmsans10-bold
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 95.
+(Font)              scaled to size 10.95pt on input line 86.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;+sups;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Regular.otf
@@ -1032,7 +1032,7 @@ Requested font "ntxexa" at 6.1pt
 
 ] [2]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
-(Font)              scaled to size 10.95pt on input line 178.
+(Font)              scaled to size 10.95pt on input line 169.
 Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
 +tnum;+lnum;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Italic.otf
@@ -1044,7 +1044,7 @@ Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at
 10.00003pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 192.
+(Font)              scaled to size 10.0pt on input line 183.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;+sups;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Regular.otf
@@ -1135,81 +1135,81 @@ Requested font "ntxexa" at 9.0pt
  -> ntxexa
  [7] [8] [9]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 473.
+(Font)              scaled to size 8.0pt on input line 464.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 8.0pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 6.1pt on input line 473.
+(Font)              scaled to size 6.1pt on input line 464.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 6.1pt
  -> TeXGyreTermesX-Regular.otf
  [10]
 Requested font "[lmmono10-regular]:" at 10.95pt
  -> lmmono10-regular
- [11]
+ [11] [12]
 File: ../paper2_cs//figures/fig_p2_examples.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_examples.pdf>
- [12] [13]
+ [13]
 File: ../paper2_cs//figures/fig_p2_map.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_map.pdf>
 Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
 +tnum;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Italic.otf
- [14] [15]
+ [14] [15] [16]
 File: ../paper2_cs//figures/fig_p2_methods.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_methods.pdf>
 File: ../paper2_cs//figures/fig_p2_choice.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_choice.pdf>
- [16] [17]
+ [17]
+[18]
 File: ../paper2_cs//figures/fig_p2_obs.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_obs.pdf>
-
-[18] [19]
+ [19] [20]
 File: ../paper2_cs//figures/fig_p2_library.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_p2_library.pdf>
- [20] [21] [22] (refs_dd.tex [23]
+ [21] [22] [23] [24] (refs_dd.tex
 Underfull \hbox (badness 3503) in paragraph at lines 12--13
 []\TU/TeXGyreTermesX(0)/m/n/10 K. Katsoulas, M. Tirapelle, E. Sorensen and L. M
 azzei, \TU/TeXGyreTermesX(0)/m/it/10 J. Chromatogr. A\TU/TeXGyreTermesX(0)/m/n/
-10 , \TU/TeXGyreTermesX(0)/b/n/10 2023\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyr
-eTermesX(0)/m/it/10 1708\TU/TeXGyreTermesX(0)/m/n/10 , 464345, DOI:
+10 , 2023, \TU/TeXGyreTermesX(0)/b/n/10 1708\TU/TeXGyreTermesX(0)/m/n/10 , 4643
+45, DOI:
  []
 
 
 Underfull \hbox (badness 5403) in paragraph at lines 13--14
 []\TU/TeXGyreTermesX(0)/m/n/10 R. F. DeJaco and A. J. Kearsley, \TU/TeXGyreTerm
 esX(0)/m/it/10 Commun. Nonlinear Sci. Numer. Simul.\TU/TeXGyreTermesX(0)/m/n/10
- , \TU/TeXGyreTermesX(0)/b/n/10 2024\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyreT
-ermesX(0)/m/it/10 131\TU/TeXGyreTermesX(0)/m/n/10 , 107794, DOI:
+ , 2024, \TU/TeXGyreTermesX(0)/b/n/10 131\TU/TeXGyreTermesX(0)/m/n/10 , 107794,
+ DOI:
  []
 
 
 Underfull \hbox (badness 5832) in paragraph at lines 20--21
 []\TU/TeXGyreTermesX(0)/m/n/10 S. Vajda, H. Rabitz, E. Walter and Y. Lecourtier
 , \TU/TeXGyreTermesX(0)/m/it/10 Chem. Eng. Commun.\TU/TeXGyreTermesX(0)/m/n/10 
-, \TU/TeXGyreTermesX(0)/b/n/10 1989\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyreTe
-rmesX(0)/m/it/10 83\TU/TeXGyreTermesX(0)/m/n/10 , 191–219, DOI:
+, 1989, \TU/TeXGyreTermesX(0)/b/n/10 83\TU/TeXGyreTermesX(0)/m/n/10 , 191–219, 
+DOI:
  []
 
-
+[25]
 Underfull \hbox (badness 2469) in paragraph at lines 27--28
 []\TU/TeXGyreTermesX(0)/m/n/10 U. Fasel, J. N. Kutz, B. W. Brunton and S. L. Br
 unton, \TU/TeXGyreTermesX(0)/m/it/10 Proc. R. Soc. A\TU/TeXGyreTermesX(0)/m/n/1
-0 , \TU/TeXGyreTermesX(0)/b/n/10 2022\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyre
-TermesX(0)/m/it/10 478\TU/TeXGyreTermesX(0)/m/n/10 , 20210904, DOI:
+0 , 2022, \TU/TeXGyreTermesX(0)/b/n/10 478\TU/TeXGyreTermesX(0)/m/n/10 , 202109
+04, DOI:
  []
 
-[24]
+[26]
 Underfull \hbox (badness 1057) in paragraph at lines 52--53
 []\TU/TeXGyreTermesX(0)/m/n/10 S. Prabhu, N. Kosir, M. V. Kothare and S. Rangar
 ajan, \TU/TeXGyreTermesX(0)/m/it/10 Ind. Eng. Chem. Res.\TU/TeXGyreTermesX(0)/m
-/n/10 , \TU/TeXGyreTermesX(0)/b/n/10 2025\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeX
-GyreTermesX(0)/m/it/10 64\TU/TeXGyreTermesX(0)/m/n/10 , 2601–2615, DOI:
+/n/10 , 2025, \TU/TeXGyreTermesX(0)/b/n/10 64\TU/TeXGyreTermesX(0)/m/n/10 , 260
+1–2615, DOI:
  []
 
-[25]) [26] (main_dd.aux)
+[27]) [28] (main_dd.aux)
 Package rerunfilecheck Info: File `main_dd.out' has not changed.
 (rerunfilecheck)             Checksum: 16C3705715AF4B5F1A8A300D59E65990;4801.
  )
-Output written on main_dd.xdv (26 pages, 801352 bytes).
+Output written on main_dd.xdv (28 pages, 851348 bytes).

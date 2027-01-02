@@ -499,10 +499,25 @@ isotherm error harms discovery more than quadrupling the noise holds for the eig
 **Raw rows.** results/e15_rows.tar.xz and results/e16_rows.tar.xz hold one file per cell; unpack them in results/ to rerun the
 summaries.
 
-**Correction of the reading of (b), 2027-01-02 (post hoc, after an independent reading of the paper; `p2_e16_kaware.py` ->
+**Correction of the reading of (b), 2027-01-02 (post hoc, after an AI-assisted reading of the paper; `p2_e16_kaware.py` ->
 `results/p2_e16_kaware.json`).** "The ratio is recovered beyond the point where k stops being identifiable" is true, but it is not recovery of
 the law: near equilibrium q = q* almost exactly, so any fit of the pair has a ratio near -1. Of the two-term successes none has k within a
 factor of two at Da 316 and 1,000, and 14 % at Da 100. With the pre-registered k-aware rule (A1.6) the two-term library fails before
 identifiability in 54 of 72 slices and with it in 18 (median 0.45 decade), never after. The choice of terms still makes most of the gap, not all
 of it. E15: its boundary rule was not the corrected one, so its noise-free, exact-isotherm slices are lower limits; without them 59 slices,
 smallest gap 1.24 decades.
+
+## E17. Last-level reading of the boundaries (declared 2 January 2027, before it was computed here; post hoc)
+**Why.** The registered boundary is the 50 % crossing of one falling logistic curve. Where a method fails at the lowest Da, succeeds in
+the middle and fails again, one falling curve cannot describe the band and its crossing lies far below the last level with success. The
+paper said so for symbolic regression only. Two readers (AI-assisted, 2 January 2027) showed it also holds for sparse methods; their own
+figures had been seen when this was written, so the reading is post hoc in every sense. No fit is rerun and no registered verdict changes.
+**Reading.** (a) Last level: the highest tested Da with success in at least 50 % of the 45 estimation replicates. (b) Last crossing: between
+(a) and the next level, success is interpolated linearly in log10 Da to 50 %; none if (a) is the top level. Both are used for the method the
+main analysis selected in each condition and for any method (the largest over all methods that ran, estimation replicates; for the main test
+this includes symbolic regression where it ran), and for the five-term library. The reference is the registered identifiability boundary; as
+a check, identifiability is also read by (b). A condition is called a band when the selected method is below 50 % at Da = 0.1 and reaches
+50 % above it. Gaps are log10(discovery) - log10(identifiability), classed with the registered 0.25 decade.
+**Two terms with k required.** The grid is half a decade apart; the number of levels between the last level of discovery and the last level of
+identifiability is counted, because the fitted split into "before" and "with" is finer than the grid.
+**Script.** `p2_e17_lastlevel.py` -> `results/p2_e17_lastlevel.json`. It first reproduces the published fitted boundaries and stops otherwise.

@@ -1,12 +1,8 @@
 % written by paper2_dd/tools/make_esi_cs.py from paper2/supplementary.tex; do not edit by hand
-% Supplementary material for "Equation discovery fails before rate constants become unidentifiable in simulated adsorption columns"
-% A fragment to be \input into paper2/article.tex (uses \Da, \Pe, \qs, \qsm and booktabs).
-% Every number carries a "% source:" comment. "% DIFF:" marks a place where the code and
-% PREREG_P2_discoverability.md differ; the text reports the code.
 
 \section*{Table S1: where real columns sit on the Da map}
 
-The Discussion places real columns on the map with $\Da = k\,t_{\mathrm{stoich}}$, computed from
+Section~3.9 of the article places real columns on the map with $\Da = k\,t_{\mathrm{stoich}}$, computed from
 inputs printed in four published studies. Where a study gives no stoichiometric time,
 $t_{\mathrm{stoich}} = W q / \dot n$ is computed from the bed mass $W$, the uptake $q$ at the
 feed and the molar feed of the adsorbate $\dot n$; where it does not say whether its volumetric
@@ -15,11 +11,6 @@ flow is at column conditions or at 273.15\,K and 1\,atm, both are used and the r
 computed from a macropore-diffusion correlation, or measured independently by frequency response
 and converted with the factor 15 of Glueckauf. The values are therefore order-of-magnitude
 estimates.
-% source: data/practical_da_sources.csv (every input with its location in the paper);
-% p2_practical_da.py -> results/p2_practical_da.json. Sources compiled in an independent
-% literature check (2026-11-10); every input checked by the author against the papers
-% (Lassitter author PDF Sec. 3.6 and Figs. 4, 10; Dantas SciELO PDF Tables 1, 2, 5, 7 and p. 534;
-% Krishnamurthy and Stampi-Bombelli Europe PMC full text, Tables 2, 6 and 6, 8); Crossref 2026-11-10.
 
 \begin{table}[htbp]
 \centering
@@ -60,12 +51,10 @@ Both adsorbents were solved in the same column geometry, particle size and super
 velocity. The step case also changes the bed porosity, particle density, heat of adsorption,
 feed and temperature, as recorded in erratum (b) of amendment A1. All values below are read
 from the code that built each solve, and the per-cell values from the ground-truth manifest.
-% source: p2_generate.py:make_physics; solver_fd.py:AdsorptionPhysicsConfig.__init__;
-% fetch_real_mof_data.py:get_mof303_physics; PREREG_P2 s.9 A1 errata (b).
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
-\footnotesize
+\footnotesize\renewcommand{\arraystretch}{0.92}
 \textbf{Table S2.} Parameters of the two simulated columns. ``Langmuir'' is the
 default physics; ``step'' is water on a MOF-303-like framework with a Type V isotherm.
 \par\medskip
@@ -80,25 +69,18 @@ Particle diameter $d_p$ & 0.002 & 0.002 & m \\
 Superficial velocity $v$ & 0.10 & 0.10 & m\,s$^{-1}$ \\
 Interstitial velocity $u = v/\varepsilon_t$ & 0.25 & 0.2857 & m\,s$^{-1}$ \\
 Residence time $L/u$ & 0.40 & 0.35 & s \\
-% source: solver_fd.py:AdsorptionPhysicsConfig.__init__ (L, D_in, d_p, v);
-% fetch_real_mof_data.py:get_mof303_physics (L, v, d_p reset to the same values);
-% u and L/u computed from these by p2_generate.py:make_physics (python one-liner, read only).
 \midrule
 \multicolumn{4}{@{}l}{\textit{Bed and solid}}\\
 Total porosity $\varepsilon_t$ & 0.40 & 0.35 & -- \\
 Particle density $\rho_p$ & 1,200 & 1,100 & kg\,m$^{-3}$ \\
 Solid heat capacity $C_{ps}$ & 1,000 & 1,000 & J\,kg$^{-1}$\,K$^{-1}$ \\
 Axial thermal conductivity $k_z$ & 0.10 & 0.10 & W\,m$^{-1}$\,K$^{-1}$ \\
-% source: solver_fd.py:AdsorptionPhysicsConfig.__init__; fetch_real_mof_data.py:get_mof303_physics
-% (rho_p and eps_t are marked UNCITED packing values there).
 \midrule
 \multicolumn{4}{@{}l}{\textit{Gas and thermal boundary}}\\
 Gas density $\rho_g$ & 1.2 & 1.2 & kg\,m$^{-3}$ \\
 Gas heat capacity $C_{pg}$ & 1,000 & 1,000 & J\,kg$^{-1}$\,K$^{-1}$ \\
 Wall heat transfer coefficient $h_w$ & 10 & 10 & W\,m$^{-2}$\,K$^{-1}$ \\
 Feed and wall temperature $T_{\mathrm{in}} = T_w$ & 298.0 & 303.15 & K \\
-% source: solver_fd.py:AdsorptionPhysicsConfig.__init__; fetch_real_mof_data.py:get_mof303_physics
-% (T_in = T_w = 303.15); data/p2/manifest.json key T_in (298.0 and 303.15).
 \midrule
 \multicolumn{4}{@{}l}{\textit{Equilibrium}}\\
 Saturation capacity $q_{\max}$ & 20.0 & 25.0 & mol\,kg$^{-1}$ \\
@@ -114,14 +96,6 @@ Feed concentration $c_{\mathrm{in}}$ & 1.0 & 0.5043 (30\,\% RH) & mol\,m$^{-3}$ 
 $\qs(c_{\mathrm{in}}, T_{\mathrm{in}})$ & 10.00 & 21.90 & mol\,kg$^{-1}$ \\
 $\qs(c_{\mathrm{in}}, T_{\mathrm{in}})/q_{\max}$ & 0.500 & 0.876 & -- \\
 Step midpoint loading $\theta$ (L2 only) & -- & 0.3552 & -- \\
-% source: isotherm.py:q_star_np (dual-term form; pure Langmuir when n = f_H = 1);
-% solver_fd.py:AdsorptionPhysicsConfig.__init__ (b0 = 1/exp(50000/(R*298)), b_H0 = b0);
-% fetch_real_mof_data.py:get_mof303_physics (n 4.0, f_H 0.06, b0 = calibrate_step at
-% rh_to_conc(0.15, 298.15), b_H0 = b0/20, delta_H -50500, q_max 25);
-% fetch_real_mof_data.py:rh_to_conc (c_in at 0.30 RH, 303.15 K);
-% q* at feed, b at T_in and theta computed by isotherm.py:q_star_np and
-% p2_generate.py:step_midpoint_fraction (python one-liner, read only);
-% data/p2/manifest.json keys c_in (1.0, 0.5042852611085497), q_max, theta_step (0.35522387404378003).
 \midrule
 \multicolumn{4}{@{}l}{\textit{Kinetics, dispersion and design}}\\
 Stoichiometric time $t_{\mathrm{stoich}}$ & 7,200.4 & 31,050.4 & s \\
@@ -133,17 +107,6 @@ $D_L$ multiplier (``$\Pe$'' level) & \multicolumn{2}{l}{$\times 0.2$, $\times 1$
 $D_L$ at the three levels & \begin{tabular}[t]{@{}l@{}}$5.35\times10^{-5}$\\ $2.675\times10^{-4}$\\ $1.338\times10^{-3}$\end{tabular} & \begin{tabular}[t]{@{}l@{}}$6.06\times10^{-5}$\\ $3.032\times10^{-4}$\\ $1.516\times10^{-3}$\end{tabular} & m$^2$\,s$^{-1}$ \\
 $\Pe = uL/D_L$ at the three levels & 467, 93.5, 18.7 & 471, 94.2, 18.8 & -- \\
 L2 rate drop and width & -- & 0.8, 0.05 & -- \\
-% source: data/p2/manifest.json keys t_stoich_s (7200.4 and 31050.41), k_LDF (min, max per iso),
-% Da_res (= k L/(v/eps_t), min, max per iso), D_L (three values per iso);
-% p2_generate.py DA_LEVELS = logspace(-1, 3, 9), PE_MULT = (0.2, 1.0, 5.0), L2_DROP 0.8, L2_WIDTH 0.05;
-% solver_fd.py:AdsorptionPhysicsConfig.stoichiometric_time and axial_dispersion (D_m 2.5e-5).
-% Pe = u L / D_L is NOT stored anywhere in the code; computed here from u, L and the manifest D_L.
-% DIFF: pe_mult multiplies D_L, so the cell labelled "pe0.2" has the LARGEST Peclet number
-% (D_L x 0.2, Pe x 5) and "pe5" the smallest. article.tex writes the levels as "x0.2, x1, x5 of the
-% default, written Pe"; the author should check that every figure and slice label reads the
-% multiplier as a D_L multiplier, not a Pe multiplier.
-% DIFF (already an erratum): PREREG_P2 s.4.1 says the step case changes only the isotherm;
-% get_mof303_physics also sets eps_t, rho_p, delta_H, T_in and the feed (A1 errata (b)).
 \midrule
 \multicolumn{4}{@{}l}{\textit{Solves}}\\
 Grid cells $N_z$, stored times & 400, 400 & 400, 400 & -- \\
@@ -156,18 +119,11 @@ Cells (L1, L2, isothermal control) & 27, 0, 9 & 27, 27, 0 & -- \\
 \raggedright Note: the default axial dispersion is $D_L = 0.7 D_m + 0.5\,d_p u$ with
 $D_m = 2.5\times10^{-5}$\,m$^2$\,s$^{-1}$.
 \end{table}
-% source: p2_generate.py N_Z = 400, N_SNAP = 400, HORIZON = 4.0, solve_cell (horizon doubled up to
-% 4 times until c[-1,-1]/c_in > 0.95), cells(); solver_fd.py:generate_breakthrough_data defaults
-% (rtol 1e-6, atol 1e-10, scheme "upwind", method "BDF"); data/p2/manifest.json:
-% 90 cells (27 langmuir, 54 step, 9 langmuir_iso), horizon_t_stoich in {4, 8}, breakthrough_95 true
-% for all 90, refined = 0 cells (the H2c refinement levels in results/p2_h2c_refine_levels.json
-% are empty because no slice had a crossing, so no refined cell was solved).
 
 The isothermal control uses the Langmuir column at $\Pe \times 1$ with no heat of adsorption.
 The feed-temperature van't Hoff factor is folded into $b_{C0}$ and $b_{H0}$ first, so the
 isotherm at $T_{\mathrm{in}}$ is the same as in the Langmuir cells and the bed stays at
 $T_{\mathrm{in}}$.
-% source: p2_generate.py:make_physics branch "langmuir_iso"; cells() (9 Da levels, Pe x1, L1).
 
 \clearpage
 \section*{Note S1: exploratory analyses E2 to E14}
@@ -208,8 +164,6 @@ step & 2\,\%, 2\,\% & 27 & 0 & 6 \\
 \end{center}
 One fit stopped with an error inside the library (a failed least-squares step in its spline
 refit, \texttt{kan/spline.py}, \texttt{curve2coef}); it is counted as a failure.
-% source: results/p2_e2_m8.json (216 rows; success 0; support contains q and qstar in 62; error row
-% langmuir_L1_pe1_da10|0.005|0.0|0, UnboundLocalError from pykan curve2coef); p2_e2_m8.py.
 
 \subsection*{E3: precision against coverage of the identifiability criterion}
 The pre-registered criterion calls $k$ practically identifiable when the 95\,\% profile interval lies
@@ -240,8 +194,6 @@ $\Da$ & identifiable (of 5,760) & interval contains $k$ & identifiable but misse
 \end{center}
 \noindent Profiles whose likelihood peaked on the upper edge of the $k$ grid (807 rows, all at
 $\Da \ge 100$) raise an error, count as not identifiable and cover nothing.
-% source: results/p2_e3_coverage.json (per_model O1/O2/O3; per_model_da O1; n_error 94, 280, 433 at
-% Da 100, 316, 1000); p2_e3_coverage.py (B90-corrected rows). Stored-vs-recomputed mismatches: 0.
 
 \subsection*{E4: matched success criteria (post hoc)}
 Discovery must return exactly the terms $q$ and $\qsm$ with coefficients in the ratio $-1$ within
@@ -272,9 +224,6 @@ and both positive controls passed. Relaxing discovery added three slices, all wi
 and 2\,\% isotherm error, and moved no existing gap by more than 0.16 decade; the strict interval
 shortened every gap, by 0.52 to 1.01 decade; the point-estimate rule lengthened them by at most
 0.27 decade. The gap is therefore not an artefact of the two success rules.
-% source: results/p2_e4_criteria.json (variants pre, a, b, c, d; slices; computed with B90-corrected
-% identifiability rows, 2026-11-09, p2_e4_parallel.sh); p2_e4_criteria.py; EXPLORATORY_P2 E4.
-% New slices under a and d: sigma 0.05, eps 0.02: langmuir Pe 0.2, step Pe 0.2 and 5.0.
 
 \subsection*{E5: conditioning of the library against $\Da$ (post hoc)}
 On the O1 observations without noise or isotherm error, the columns of the library were
@@ -287,8 +236,6 @@ library was between about 230 and 5,700 and was not monotone in $\Da$: it was sm
 $\Da = 1$ to 10 and largest at $\Da = 1{,}000$. As $\Da$ grows the uptake follows the measured
 isotherm ever more closely, so the direction that distinguishes $q$ from $\qsm$, the one the law
 needs, carries ever less of the signal.
-% source: results/p2_e5_conditioning.json (cells: q_qstar_min_over_max_sv, cond_library; 54 cells);
-% p2_e5_conditioning.py; EXPLORATORY_P2 E5.
 
 \subsection*{E6: choosing among three candidate laws (post hoc)}
 Three one-parameter laws were fitted to each O1 observation by the output-error likelihood of the
@@ -335,10 +282,6 @@ error the LDF law was chosen in some replicates where the exact isotherm gave no
 for the Langmuir sorbent at 0.5\,\% noise and $\Da = 100$. Since E9 shows that the exact-isotherm
 choice there is set by a systematic misfit, not by noise, we read these choices as one systematic
 error offsetting part of another, not as evidence for the law.
-% source: results/p2_e6_modelselect.json (B91-corrected, 3,240 rows, 0 errors; success = LDF chosen;
-% success_k equal to success at Da <= 31.6; at Da >= 100: langmuir 0.5/2 % Da 100 23 -> 21, 316 2 -> 0,
-% 1000 4 -> 0; step 0.5/2 % Da 100 1 -> 1, 316 2 -> 0: 32 chosen, 22 within); kaggle_e6/, p2_e6_merge.py (6 of 6 sampled rows recomputed locally match);
-% p2_e6_modelselect.py; results/p2_e6_modelselect_v1.json (first rows, before B91).
 
 \subsection*{E7: a shifted isotherm step (post hoc)}
 The pre-registered isotherm error is a smooth random multiplicative ripple. A real water isotherm
@@ -377,11 +320,6 @@ A misplaced step therefore limits the estimate of $k$ as well as discovery. The 
 isotherm error moved $\Da^{*}_{\mathrm{ident}}$ by less than 0.2 decade at $\varepsilon = 0.5\,\%$
 but by 0.43 to 0.92 decade at 5\,\% ($\sigma = 0.5\,\%$), so the shape of the error matters as
 well as its size.
-% source: results/p2_e7_summary.json, results/p2_e7_stepshift.json (identifiability recomputed with B90,
-% p2_e7_parallel.sh, 2026-11-09; results/p2_e7_*_preB90.json kept); p2_e7_stepshift.py; EXPLORATORY_P2 E7.
-% Error rows: shift +1 % at Da 100, 316, 1000 (119, 120, 120); +2 % at Da 31.6 to 1000 (120 each).
-% Interval width, median hi/lo over estimation reps at Da <= 31.6: 1.002-1.161 (largest: sigma 2 %, +1 %,
-% Da 31.6); exact isotherm (E8 rows, 200 samples) 1.003-1.084.
 
 \subsection*{E8: sampling rate (post hoc)}
 E6 chose the wrong law at $\Da \ge 100$ with an exact isotherm at both noise levels, and at
@@ -420,9 +358,6 @@ step & 2\,\% & 400 & M4, weak & 3.02 & 36 & 172 & 1.75 \\
 both boundaries existed, by at least 1.25 decades. The LDF law was chosen in every replicate up to
 $\Da = 31.6$ at 0.5\,\% noise with 400 samples, but in none at $\Da = 100$ at either rate, so
 the time resolution explains the failure of the choice at $\Da = 31.6$ but not above it.
-% source: results/p2_e8_summary.json, results/p2_e8_sampling.json (kaggle_e8/, p2_e8_merge.py,
-% logs/p2_e8_merge.log: 4 of 4 sampled rows match); p2_e8_sampling.py; EXPLORATORY_P2 E8. A crossing
-% between two levels with all-to-none success (e.g. 56.6 between 31.6 and 100) is interval-censored.
 
 \subsection*{E9: noise in the forcing of the choice among laws (post hoc)}
 E6 drives each law with $\qsm(t)$ computed from the noisy observed $c$ and $T$, so its likelihood
@@ -456,9 +391,6 @@ the noise from $q$ as well: the LDF law was still not chosen at $\Da = 100$ or 1
 fitted $k$ lay within 2\,\% of the true value at $\Da = 100$ for both isotherms. The failure from
 $\Da = 100$ on is therefore a deterministic misfit between the integrated laws and the sampled data, not an effect
 of noise; E10 asks whether finer sampling removes it.
-% source: results/p2_e9_summary.json, results/p2_e9_cleanforcing.json; p2_e9_cleanforcing.py;
-% EXPLORATORY_P2 E9. Diagnostic: p2_diag_e9_noisefree.py (sigma = eps = 0 in q, c, T; replicate 15):
-% chosen law langmuir Da 31.6 ldf, Da 100 qdf (LDF k_hat/k 0.984), step Da 100 qdf (1.007), langmuir Da 1000 pso.
 
 \subsection*{E10: time resolution behind the misfit (post hoc)}
 At the grid's 200 observation times $k h$ is about 2 at $\Da = 100$ and 20 at $\Da = 1{,}000$, so $q$
@@ -496,8 +428,6 @@ the LDF law, 38 log-likelihood units ahead of the quadratic driving force, while
 times chose the pseudo-second-order law: at that resolution the choice turns on where the samples
 fall. These are noise-free data; with noise, twice the
 sampling rate did not restore the choice at $\Da = 100$ (E8).
-% source: results/p2_e10_resolution.json (24 rows: 4 cells x {200, 400, 1996, 3991, grid200, grid400});
-% p2_e10_resolution.py (fields in scratch_e10/, not tracked); EXPLORATORY_P2 E10.
 
 \subsection*{E11: about 2,000 observation times per run (post hoc, declared before it ran)}
 Declared after an independent review asked whether the gap survives much finer sampling, and
@@ -539,8 +469,6 @@ isotherm, 0.5\,\% noise: 26.4 with windows unchanged in samples, 314 matched; 2\
 windows unchanged) failed in every replicate at $\Da = 0.1$ and succeeded from 0.32 to 31.6, so
 its boundary of 107 comes from a curve that rises before it falls; weak-form best-subset selection
 succeeded at $\Da = 0.1$.
-% source: results/p2_e11_summary.json (pools both, disc, disc_tm), results/p2_e11_fine.json (rows, checks),
-% results/p2_e8_summary.json (n_t=200); p2_e11_fine.py; kaggle_e11/ (kit 00cb4c1, 9 kernels); EXPLORATORY_P2 E11.
 
 \subsection*{E13: information against time resolution (post hoc, declared before it ran)}
 Declared after a final review noted that E11 adds information as well as time resolution. E13 repeats E8's
@@ -579,8 +507,6 @@ In both slices at 0.16\,\% noise identifiability fell from 100\,\% at $\Da = 316
 estimator is biased low even on exact data ($kh = 20$; Fig.~S4); with about 2,000 times ($kh \approx 2$)
 $k$ stayed identifiable beyond the grid in the step slice. The meeting of the boundaries in the step slice
 therefore gives only a lower bound on the size of the gap and is not evidence that it closed.
-% source: results/p2_e13_summary.json, results/p2_e13_rows.json (p2_e13_infomatched.py); kaggle_e13/ (5 kernels,
-% declaration 8c74426, kernels stamped 2f662bf); EXPLORATORY_P2 E13.
 
 \subsection*{E14: parallel symbolic enumeration (post hoc, declared before it ran)}
 Declared after an independent review, which noted that recent methods were missing. PSE (ref.~\citenum{ruan2026}; official code, commit 7105cab) ran on M7's subgrid
@@ -667,8 +593,6 @@ S 2/2 & PSE & 0.00 & 0.00 & 0.80 & 0.87 & 0.13 & 0.00 & 0.00 & 0.00 & 0.00 \\
 Slices: isotherm (L, Langmuir; S, step), $\sigma$, $\varepsilon$ in per cent. Best: the method the main analysis
 selected for the slice on replicates 0--14 (WBS, weak-form best subset; where this is PySR the row is not
 repeated); fractions of 15 replicates.
-% source: results/p2_e14_summary.json, results/p2_e14_rows.json (p2_e14_pse.py); kaggle_e14/ (6 GPU kernels,
-% declaration 228360e, implementation eb3c8ee, pilots and final settings ce8f108); EXPLORATORY_P2 E14.
 
 \subsection*{E12 and E12b: a second system (post hoc, declared before each ran)}
 Declared after an AI-assisted simulated pre-submission review asked whether the asymmetry is particular to
@@ -698,8 +622,6 @@ advance no gap is read; no further variant was run. One departure from the decla
 is seeded by ($\Da$, $\sigma$, replicate) and the error in $K$ by ($\Da$, replicate), not by every key the
 declaration lists, so the slices with and without an error in $K$ share their noise draws (common
 random numbers); this changes no rule.
-% source: results/p2_e12_summary.json, p2_e12b_summary.json, p2_e12_rows.json, p2_e12b_rows.json,
-% p2_e12_noisefree.json; p2_e12_reaction.py, p2_e12_noisefree.py; EXPLORATORY_P2 E12, E12b.
 
 
 \section*{Note S2: corrections made during the study}
@@ -713,7 +635,6 @@ after its first verdicts and changed what was computed (B86 to B91): three chang
 identifiability rows (B87, B89, B90), one capped the O2 and O3 solves without changing a finished
 row (B86), one the M1 demonstration (B88) and one an exploratory analysis (B91). Each is described
 here with what it changed.
-% source: RETRACTIONS_P2.md (B76, B79-B91); PREREG_P2 s.9 (A5 97150f6, A6 375552b, A7 539d9a7).
 
 \subsection*{A5: a cap on each column solve (B86)}
 On O2 and O3, every point of the identifiability profile is a full column solve. With an
@@ -725,9 +646,6 @@ capped solve as a failed solve. Every capped $k$ is recorded with whether it lie
 reported interval. In the finished O3 run, two rows had capped solves (six trial values of $k$
 each, all far above the interval, none adjacent to it). No reported interval depends on a
 capped solve.
-% source: PREREG_P2 A5; p2/identifiability.py (SolveCapped, _with_cap, _solve_scored);
-% p2_grid_o23.py (SOLVE_CAP_S = 600, _cap_record); results/p2_o3_ident.json (n_capped,
-% capped_adjacent); paper2/WRITEUP_NOTES.md "A5 outcome".
 
 \subsection*{A6: the range of the O1 profile (B87)}
 The pre-registered positive control requires discovery and identifiability to succeed at the
@@ -743,8 +661,6 @@ to $10^{-7}$ to $10$\,s$^{-1}$ at the same density, made a peak on either edge a
 recomputed all 51,840 O1 identifiability rows; the analysis was then rerun unchanged. A6
 changes the range of a numerical search, chosen to contain every $k$ of the design, and no
 criterion, threshold, estimand or verdict word.
-% source: PREREG_P2 A6; RETRACTIONS_P2 B87; results/p2_verdicts_asrun.json positive_control;
-% p2_diag_step_profile.py; tests/test_profile_range.py.
 
 \subsection*{Refinement points of the O1 profile (B89)}
 While drafting Note~S3, the O1 profile was found to refine with 21 points per pass,
@@ -756,8 +672,6 @@ non-identifiable O1 rows lay within 15\,\% of the $[k/2, 2k]$ limits with the ot
 inside. The A6 recomputation was 12 of 54 cells in when this was found; it was stopped, the
 refinement was set to 41, and the recomputation was restarted from the beginning, so every
 corrected O1 row uses the declared settings.
-% source: RETRACTIONS_P2 B89; p2/identifiability.py (_profile n_fine; profile_interval_o1 n_fine = 41);
-% results/p2_extra_o1ident_asrun.json (count of rows near the limits, computed 2026-11-01).
 
 \subsection*{The exact update of the O1 likelihood (B90)}
 The O1 likelihood integrates the LDF law $\mathrm{d}q/\mathrm{d}t = k(\qs - q)$ over each interval
@@ -787,11 +701,6 @@ up to $\Da = 100$ and 0.39 to 0.91 times $k$ at $\Da = 316$ and 1,000; that rema
 time resolution. Of the 71 identifiability boundaries present in both runs, 36 moved to lower
 $\Da$ and none to higher; 22 more came onto the grid. Seven more slices gained both boundaries,
 and every verdict word was unchanged (table below).
-% source: RETRACTIONS_P2 B90; p2/identifiability.py:_ldf_exact; tests/test_ldf_exact.py;
-% kaggle_b90/, p2_b90_merge.py ("MERGED 51840 rows (807 error rows), 24 sampled rows match");
-% results/p2_extra_o1ident_preB90.json vs results/p2_extra_o1ident.json (gain 916, loss 1834, all
-% Da >= 31.6); results/p2_ident_robustness.json accuracy (0.969-1.045 up to Da 100; 0.393-0.908 at
-% 316 and 1000); PREREG_P2 A7.
 
 \subsection*{The rate constants of the model-selection check (B91)}
 The exploratory model-selection check (E6) first took each candidate law's rate constant from a
@@ -802,9 +711,6 @@ $\Da = 0.1$ with an exact isotherm, the pseudo-second-order law was chosen in al
 although the data were generated by the LDF law. Each law's $k$ is now refined by a bounded
 one-dimensional search between the grid neighbours of the grid optimum, and each law is integrated
 with four implicit-Euler substeps per interval. E6 was rerun; its first rows are kept.
-% source: RETRACTIONS_P2 B91; p2_e6_modelselect.py (minimize_scalar bounded, xatol 1e-6, NSUB 4);
-% tests/test_e6_modelselect.py (test_k_refined_off_grid, test_ldf_substeps_match_exact_update);
-% results/p2_e6_modelselect_v1.json (first rows); kaggle_e6/, p2_e6_merge.py (6 of 6 rows match).
 
 \subsection*{M1 kept its best parameters (B88)}
 Amendment A4 says the M1 demonstration keeps the best parameters seen during training. In four
@@ -817,10 +723,6 @@ Each stopped on a solver failure after 9 evaluations, with a training loss near 
 hundred times the loss the fits at $\Da \le 3.16$ reached, and none recovered the law. M1
 therefore succeeded in one of its nine fits ($\Da = 3.16$, symbolic readout) in both runs. M1
 enters no confirmatory test, so no verdict depends on it.
-% results/p2_extra_m1.json (stopped "solver", n_evals 9, loss_best 0.10-0.12 at Da 31.6-1000;
-% Da 0.1-3.16 loss_best 7.9e-4 to 8.9e-4; success only at Da 3.16, success_symbolic true).
-% source: PREREG_P2 A4; RETRACTIONS_P2 B88; p2_grid_extra.py (_train_lbfgs);
-% results/p2_extra_m1_asrun.json; results/p2_extra_m1.json; tests/test_m1_train.py.
 
 \subsection*{As-run, intermediate and corrected verdicts}
 \begin{sloppypar}
@@ -868,14 +770,6 @@ error, three at 0.5\,\% noise with an exact isotherm, one at 0.5\,\% noise and i
 these boundaries lie between $\Da = 316$ and 1,000, where the estimate is biased by the time
 resolution, and the check without those levels (main text) covers them. Every slice judged
 before kept its verdict, and every new slice has the same verdict.
-% boundary shifts: log10(da_ident corr / preB90) min -0.81 (sigma 0, eps 0.05, langmuir, Pe 94),
-% 36 of 71 < 0, none > 0; gap changes of the 30 common slices 0 to +0.25 (sigma 0.005, eps 0,
-% langmuir, Pe 19).
-% Langmuir gap changes: sigma 2 % eps 0 Pe 94: -0.114 (da_ident 56.6 -> 73.5); two others 0.02-0.03;
-% all others < 0.02.
-% source: results/p2_verdicts_asrun.json and results/p2_verdicts.json (positive_control, H2b,
-% H2b_overall, H2a, H2c); results/p2_extra_o1ident_asrun.json vs results/p2_extra_o1ident.json
-% (row flips: step +2900 / -7, langmuir +24 / -17); p2_compare_verdicts.py.
 
 \section*{Note S3: methods, settings and known-answer tests}
 
@@ -907,7 +801,7 @@ conditioning of the library per cell) were computed only after the verdicts, as 
 as the singular values of the standardised pair $\{q, \qsm\}$ and the condition number of the whole library.
 The held-out fidelity of the isotherm-free library
 (Lib-A) was declared but computed only after the verdicts (reported below in this Note). Placing the closest prior
-study on the map was done only after the verdicts (Discussion; its Damk\"ohler number from its
+study on the map was done only after the verdicts (Section~3.9 of the article; its Damk\"ohler number from its
 published equations). Applying the best method to measured MOF-303 data (declared exploratory)
 was not done: in the simulations discovery from outlet data alone succeeded once (the neural
 demonstration, one replicate at $\Da = 3.2$), so an outlet-only application could not be
@@ -917,11 +811,6 @@ and WENDy-IRLS and ODR-BINDy were run only on their authors' published examples 
 grid). The Kolmogorov--Arnold network was not run on the grid because it failed its known-answer
 test and its fit exceeded the declared cost gate on this machine (M8, below).
 \end{itemize}
-% source: p2/run_o1.py choose_support (WEAK_SUPPORTS[1] when no held-out probe, WEAK_SUPPORTS[0] when
-% none admissible); p2/methods.py best_subset (floor 2e-3 x std(y)); p2/eiv.py eiv_best_subset (mean SD);
-% p2_grid_extra.py:112 (maxfun = maxiter + 10); p2_grid_o23.py:80-81, 123-124 (true field range);
-% p2_analyze.py positive control (Pe pooled); PREREG_P2 s.3, s.4.3, s.5, A1.5, A4; independent
-% review of the Methods against the code and PREREG_P2, 2026-11-11.
 
 \subsection*{Observation models}
 Every method and every profile likelihood read data only through one function. O1 gives
@@ -929,14 +818,12 @@ $c$, $q$ and $T$ at 20 equally spaced probe positions. O2 gives $c$ and $T$ at t
 positions, with $q$ hidden. O3 gives the outlet $c(t)$ and $T(t)$ only. All three take 200
 times, evenly spaced over the solved horizon. The probe and time indices are rounded from
 a linear spacing of the stored 400 cells and 400 times.
-% source: p2_observe.py:observe (N_PROBE = 20, N_T = 200; iz, it by linspace().round(); O3 iz = last cell).
 
 \subsection*{Noise $\sigma$ and isotherm error $\varepsilon$}
 Noise perturbs the observed channels only. Each observed channel gets independent Gaussian
 noise with standard deviation $\sigma$ times that channel's range over the whole
 ground-truth field of the cell, not over the observed points. The levels were
 $\sigma \in \{0, 0.005, 0.02, 0.05\}$.
-% source: p2_observe.py:observe (rng_ch = f[ch].max() - f[ch].min()); p2_grid_o1.py SIGMAS.
 
 The isotherm error perturbs only the equilibrium the method is given. It does not touch the
 data. The method receives $\qsm(c,T) = \qs(c,T)\,[1 + \varepsilon\,g(c/c_{\mathrm{in}})]$,
@@ -945,8 +832,6 @@ where $g(x) = \sum_{j=1}^{4} a_j \sin(j\pi x + \phi_j)$ divided by its root-mean
 argument $c/c_{\mathrm{in}}$ is clipped to $[0,1]$. The function $g$ is drawn once per
 (cell, replicate) and does not depend on $\sigma$ or on the observation model. The levels
 were $\varepsilon \in \{0, 0.005, 0.02, 0.05\}$.
-% source: p2_observe.py:isotherm_error_fn (N_MODES = 4, xs = linspace(0, 1, 2001), clip),
-% _rng(name, rep, "iso"); p2_grid_o1.py EPSS.
 
 Every draw is seeded by the first 16 hexadecimal digits of a SHA-256 hash of its keys. The
 noise keys are (cell, replicate, $\sigma$, observation model); the isotherm-error keys are
@@ -955,11 +840,9 @@ that $\sigma = 0$ returns the stored field exactly, $\varepsilon = 0$ returns th
 isotherm, the noise standard deviation is within 5\,\% of $\sigma$ times the range, the
 isotherm error has root-mean-square $\varepsilon$ to $10^{-3}$, draws repeat, O2 hides $q$
 and O3 is outlet only.
-% source: p2_observe.py:_rng, observe (r = _rng(name, rep, sigma, obs, "noise")), selftest.
 
 Each cell had 60 replicates for every method run at the full count. Replicates 0 to 14
 choose the best method of a slice; replicates 15 to 59 estimate every boundary.
-% source: p2_grid_o1.py N_REP = 60; PREREG_P2 s.9 A1.1.
 
 \subsection*{Known-answer system}
 Most method tests use one synthetic system that is never a grid cell:
@@ -968,7 +851,6 @@ $\qs(c) = 5 \cdot 3c/(1 + 3c)$, a logistic inlet ramp
 $c(t) = 1/(1 + \exp(-(t - 0.4\,t_{\mathrm{end}})/(0.05\,t_{\mathrm{end}})))$,
 $t_{\mathrm{end}} = 600$\,s, constant $T = 298$\,K, and 400 samples unless a test says
 otherwise. It is solved with rtol $10^{-10}$ and atol $10^{-12}$.
-% source: p2/synthetic.py:ldf_series (defaults n = 400, t_end = 600, qmax = 5, b = 3).
 
 \subsection*{Held-out fidelity of the isotherm-free library (Lib-A)}
 Lib-A, the library without $\qsm$, cannot represent the true law, so the pre-registration reports
@@ -982,8 +864,6 @@ libraries differed by at most 0.06 in median error against the observed rate (at
 $\Da \le 10$, 0.37 against 0.35). Where uptake lags equilibrium, which is where discovery works, a
 polynomial library predicts the uptake rate nearly as well as one holding the true structure, so
 held-out prediction does not single out the law.
-% source: results/p2_liba_summary.json (p2_liba_summary.py from results/p2_liba_fidelity.json, written by
-% p2_liba_fidelity.py, committed 98f8fab/e21052c before its first complete run); groups A|B, sigma, Da<=10 / Da>=31.6.
 
 \subsection*{Shared settings: library, derivative and selection floor}
 Lib-B is $\{1, c, q, T, cq, q^2, c^2, \qsm\}$, with $\qsm$ evaluated at the observed $c$ and
@@ -991,12 +871,9 @@ $T$. Lib-A is Lib-B without $\qsm$. Under L1 the true law in Lib-B is the suppor
 $\{\qsm, q\}$. The strong-form target $\mathrm{d}q/\mathrm{d}t$ is a Savitzky--Golay
 derivative with window 21 and polynomial order 3 on the uniform time grid. Rows from all
 probes are stacked, so one law is fitted for the whole column.
-% source: p2/features.py:lib_b, derivative (window = 21, order = 3, SciPy savgol_filter, deriv = 1);
-% p2/run_o1.py:discover_o1 (rows stacked over probes).
 
 Every sparse solver works on columns divided by their standard deviation (a constant column
 keeps scale 1). Coefficients are mapped back to the original units before scoring.
-% source: p2/methods.py:_standardise.
 
 \subsection*{M2 and M2b: sparse regression in the weak and strong forms}
 The strong form (M2b) regresses the Savitzky--Golay derivative on Lib-B. The weak form (M2)
@@ -1009,14 +886,6 @@ $\|G\theta - b\|/\|b\|$ on the held-out probes, which are every fifth probe (ind
 12 and 17 of 20). A support is admissible only if its training system has at least 3
 equations per library term. The chosen support is then refitted on all probes. Both forms
 run all three solvers below.
-% source: p2/weak.py:weak_system (power = 8, stride = support // 4, _trapz_weights);
-% p2/run_o1.py WEAK_SUPPORTS = (31, 61, 121), HOLDOUT_EVERY = 5 (held = j % 5 == 2),
-% MIN_ROWS_PER_TERM = 3, choose_support, discover_o1; p2_grid_o1.py FORMS = ("strong", "weak").
-% DIFF: not in PREREG_P2 s.3: if no support is admissible the code falls back to 31 samples, and if
-% no probe is held out it uses 61 (p2/run_o1.py:choose_support).
-% DIFF (labels only): p2/weak.py's docstring calls the weak form "M2b" and p2/methods.py's docstring
-% calls STLSQ "M2"; PREREG_P2 s.3 names the weak form M2 and the strong form M2b. Results are keyed
-% by solver|form, so no result depends on the label.
 
 \paragraph{Solvers.} Sequentially thresholded least squares (STLSQ) uses ridge parameter
 $10^{-6}$ and drops a term when its standardised coefficient falls below 0.05 of the largest,
@@ -1027,9 +896,6 @@ Exact best-subset selection (M4) enumerates every support of 1 to 4 terms, fits 
 squares, and picks the smallest
 $\mathrm{BIC} = n \ln \max(\mathrm{RSS}/n,\ (2\times10^{-3}\,\mathrm{sd}(y))^2) + m \ln n$,
 with $m$ the number of terms. M4 has no sign constraints.
-% source: p2/methods.py:stlsq (threshold = 0.05, alpha = 1e-6, 20 iterations),
-% ensemble (n_models = 100, frac = 0.6, replace = True, inclusion = 0.6, seed = 0),
-% best_subset (max_terms = 4, floor = 2e-3); PREREG_P2 s.3 table (M3, M4) and Phase A.
 
 \paragraph{Known-answer tests.} On the known-answer system at zero noise, M4 recovers L1 with
 $|\hat k - k|/k < 0.02$, and STLSQ and the ensemble both recover L1. The weak form with M4
@@ -1038,11 +904,6 @@ $\sigma = 2\,\%$ its $k$ error is smaller than the strong form's. On a five-prob
 version, every solver recovers L1 in both forms through the grid's own pipeline. The
 residual floor $2\times10^{-3}$ was the smallest of $\{1, 2, 5\}\times10^{-3}$ that passed at
 200 samples; the derivative's error there is $8\times10^{-4}$ of $\mathrm{sd}(\mathrm{d}q/\mathrm{d}t)$.
-% source: tests/test_p2.py:test_best_subset_recovers_ldf_at_zero_noise,
-% test_stlsq_and_ensemble_recover_ldf_at_zero_noise, test_weak_form_recovers_ldf_at_zero_and_under_noise,
-% test_strong_form_fails_where_weak_form_succeeds_under_noise,
-% test_discover_o1_recovers_law_in_both_forms_and_all_solvers; p2/methods.py:best_subset docstring;
-% PREREG_P2 s.3 Phase A item (i).
 
 \paragraph{On the column data (post hoc).} The known-answer tests above use a separate system. On the
 grid's exact column data (no noise and no isotherm error; 2{,}430 rows of estimation replicates in each
@@ -1058,8 +919,6 @@ anticipate. The errors-in-variables estimator of H2c builds on the same strong-f
 (four is the maximum) at $\Da \le 10$, absorbing the isotherm error into extra terms, so its
 success rose with noise, which lifts the residual above the floor: it succeeded in at most 1, 11, 22 and 26
 of 45 replicates at 0, 0.5, 2 and 5\,\% noise.
-% source: results/p2_strong_exact.json (p2_strong_exact.py from results/p2_o1.json, sigma = eps = 0,
-% replicates 15..59); results/p2_noise_support.json (p2_noise_support.py); results/p2_figdata.json methods.
 
 \subsection*{M1b: uptake from the gas balance (O2)}
 On O2, $q$ is recovered from the gas-phase balance of the solver,
@@ -1068,17 +927,12 @@ $S = (1-\varepsilon_t)\rho_p/\varepsilon_t$, then integrated in time from $q = 0
 trapezoid rule. $c_t$ is the Savitzky--Golay derivative above; $c_z$ and $c_{zz}$ are centred
 finite differences over the probe positions. The material and flow constants are taken as
 known. The two edge probes are dropped, so the O1 pipeline then runs on the inner 18 probes.
-% source: p2/massbal.py:invert_uptake (solver_fd.gas_coefficients, np.gradient, cumulative_trapezoid);
-% p2/run_o1.py:discover_o2 (sel = slice(1, n - 1)).
-% DIFF: dropping the two edge probes on O2 is not stated in PREREG_P2 s.3 (M1b paragraph).
 
 \paragraph{Known-answer tests.} On a fresh solver run (default physics, $k = 0.002$\,s$^{-1}$,
 $N_z = 200$, horizon 3 $t_{\mathrm{stoich}}$, 300 times), the inversion recovers $q$ to within
 3\,\% of $\max q$ over the inner cells. Fed the true $q$, the O2 pipeline recovers L1 with
 $|\hat k - k|/k < 0.02$ (weak form, M4). With the inverted $q$ it does not recover the law at
 this $\Da$, which the pre-registration declared as a pilot fact.
-% source: tests/test_p2.py:test_mass_balance_inversion_recovers_q_from_dense_concentration,
-% test_discover_o2_recovers_law_from_concentration_only; PREREG_P2 s.6 item 5.
 
 \subsection*{M5: errors-in-variables best-subset (an oracle)}
 M5 runs M4's enumeration of 1 to 4 terms on Lib-B in the strong form, but fits each support
@@ -1094,16 +948,6 @@ deviation times the norm of the Savitzky--Golay derivative coefficients (window 
 At $\sigma = 0$ the target standard deviation is set to $10^{-12}$. Because M5 is given the
 true error levels, it takes no part in choosing the best method for H2a, H2b or the positive
 control, and is used in H2c only.
-% source: p2/eiv.py:mixed_ls_tls, eiv_best_subset (max_terms = 4, floor = 2e-3);
-% p2_grid_extra.py:fit_m5 (h = 1e-6 * ptp(c), savgol_coeffs(21, 3, deriv = 1), sd_y = 1e-12 at sigma 0);
-% PREREG_P2 s.3 (M5) and s.9 A2.1.
-% DIFF: fit_m5 builds a per-row error SD for each column, but eiv_best_subset reduces each to its
-% MEAN over rows before the TLS fit (s = mean(sd_cols[n])). So the weighting is one scalar per
-% column, not per observation. PREREG_P2 s.3 says "every column weighted by its DECLARED error SD",
-% which this meets only in the per-column sense.
-% DIFF (minor): the channel ranges in fit_m5 are taken from the OBSERVED (noisy, probe-sampled)
-% data (np.ptp(ch[k])), whereas the noise SD was set from the full ground-truth field range
-% (p2_observe.py:observe).
 
 \paragraph{Known-answer tests.} With $y = 2x + 1$ and noise of standard deviation 0.15 on
 $x$ (20,000 points), ordinary least squares is attenuated by more than 0.2 in the slope and
@@ -1111,16 +955,11 @@ mixed least squares and total least squares recovers slope and intercept within 
 near-zero declared error ($10^{-6}$ of each column's standard deviation) on the known-answer
 system, M5 recovers L1 and selects the same support as M4. Through the grid wrapper at zero
 noise on the five-probe system, M5 recovers L1 and agrees with M4.
-% source: tests/test_p2.py:test_mixed_ls_tls_removes_the_attenuation_bias_ols_suffers,
-% test_eiv_best_subset_recovers_ldf_and_matches_m4_at_zero_error,
-% test_grid_extra_m5_matches_m4_at_zero_noise_through_the_grid_wrapper.
 
 ODR-BINDy and WENDy were not run on the grid. The ODR-BINDy port recovered the exact
 7-term support on its authors' Lorenz example in 1 of 5 noise seeds, with a mean relative
 coefficient error of 0.166 against about $2.2\times10^{-3}$ reported, and is reported as
 ``port, accuracy below the reference''.
-% source: PREREG_P2 s.3 (M5 row), s.11 (ODR-BINDy five-seed check); results/odr_bindy_seeds.json
-% summary (support_rate 0.2, rel_err_mean 0.1656, reported_rel_err 0.00224).
 
 \subsection*{M6: SINDy-PI on the isothermal control}
 M6 is given no isotherm and no temperature. It runs only on the 9 isothermal-control cells,
@@ -1132,23 +971,17 @@ enumeration with up to 5 terms. The candidate with the smallest relative residua
 the relation is normalised so the $\mathrm{d}q/\mathrm{d}t$ coefficient is 1. Success
 requires the support $\{\mathrm{d}q, c\,\mathrm{d}q, c, q, cq\}$ exactly, with
 $c\,\mathrm{d}q > 0$, $c < 0$, $q > 0$ and $cq > 0$.
-% source: p2/methods.py:sindy_pi (max_terms = 5); p2_grid_extra.py:fit_m6, run (cmd m6:
-% SIGMAS x (0.0,) x N_REP, strong); p2/metric.py:success_M6.
 
 \paragraph{Known-answer test.} On the known-answer system, M6 returns exactly the support
 above, and every coefficient is within 5\,\% of its true value ($c\,\mathrm{d}q = 3$,
 $c = -0.3$, $q = 0.02$, $cq = 0.06$). The errors measured on 2026-10-04 were 0.02\,\% and
 0.07\,\% for $b$ and $k$. Through the grid wrapper on the five-probe system, M6 succeeds.
-% source: tests/test_p2.py:test_sindy_pi_finds_implicit_langmuir_ldf_without_an_isotherm,
-% test_grid_extra_m6_recovers_the_implicit_law_on_the_isothermal_system; PREREG_P2 s.10 item 10.
 
 \paragraph{Grid result.} On the isothermal control M6 succeeded in none of its 2{,}160 fits
 (9 $\Da$ levels, 4 noise levels, 60 replicates), at every noise level including none. Every fit
 kept six terms, the five of the implicit relation's size plus one, so the exact support was never
 returned; the selected terms changed with noise and $\Da$. We did not diagnose why the selection
 floor that passes the five-probe known-answer test admits a sixth term on the column data.
-% source: results/p2_extra_m6.json (2160 rows; success False in all; len(support) == 6 in all);
-% results/p2_m6_summary.json (p2_m6_summary.py).
 
 \subsection*{M7: symbolic regression (PySR)}
 M7 runs PySR with binary operators $+$, $-$ and $\times$, no unary operators, 40 iterations,
@@ -1161,14 +994,6 @@ to the first power counts under that feature; any other monomial is recorded as 
 support, so a spurious term makes the fit fail. M7 runs on the subgrid of all $\Da$,
 $\sigma \in \{0.5, 2\}\,\%$, $\varepsilon \in \{0, 2\}\,\%$, both isotherms, $\Pe \times 1$,
 O1, with 60 replicates.
-% source: p2/pysr_method.py:pysr_sr (niterations = 40, maxsize = 12, timeout_s = 1800,
-% deterministic = True, parallelism = "serial", model_selection = "best"), safe_names;
-% p2_grid_extra.py:run (cmd m7: SUB_SIGMAS = (0.005, 0.02), SUB_EPSS = (0.0, 0.02), N_REP, Pe x1,
-% features without "1", seed = rep); PREREG_P2 s.3 (M7) and s.9 A1.1.
-% DIFF: PREREG_P2 s.3 says "the prereg gives every method the same features"; M7 is given Lib-B
-% minus the constant column "1" (p2_grid_extra.py and p2_pilot_m7.py). PySR can still form a
-% constant, which then counts as extra support.
-% NOTE: pysr_sr takes an argument procs = 2 that is never used.
 
 \paragraph{Inclusion gate.} Before any M7 search on the grid, PySR with these settings ran on
 the known-answer system with 0.5\,\% relative noise on $q$ and on $\qsm$, for 3 seeds. The
@@ -1177,19 +1002,12 @@ within 1,800\,s and peak memory stayed under 3\,GB. All three seeds returned $k(
 $\hat k = 0.019994$, $0.019992$ and $0.019943$ (relative errors $3.1\times10^{-4}$,
 $4.2\times10^{-4}$ and $2.9\times10^{-3}$), in 35, 5 and 5\,s, at a peak of 0.97\,GB. M7 was
 included.
-% source: results/p2_pilot_m7.json (k_true 0.02, noise 0.005, limits wall_s 1800 and peak_gb 3.0,
-% rows seeds 0-2, decision "INCLUDE M7 on its declared subgrid"); p2_pilot_m7.py (noise applied as
-% q * (1 + 0.005 N(0,1)) and qstar * (1 + 0.005 N(0,1))); PREREG_P2 s.11.
-% NOTE: the gate's noise is relative to the local value, while the grid's noise is relative to the
-% channel range (p2_observe.py). PREREG_P2 s.3 only says "0.5 % noise on q AND on the measured q*".
 
 \subsection*{M8: Kolmogorov--Arnold network (not run on the grid)}
 M8 uses pykan 0.2.8 following Liu et al.'s procedure. It fits a KAN of width $[n, 1]$
 (grid 5, spline order 3) on standardised raw variables $\{c, q, T, \qsm\}$ with L-BFGS for
 100 steps and sparsity penalty $10^{-3}$, snaps every edge to $\{x, x^2, 0\}$, and reads the
 formula back in the original variables. It is not a reimplementation of KANDy.
-% source: p2/methods.py:kan_symbolic (width = [len(names), 1], grid = 5, k = 3, steps = 100,
-% lamb = 1e-3, lib = ["x", "x^2", "0"]); PREREG_P2 s.3 (M8).
 
 \paragraph{Known-answer test and cost gate.} M8 failed its known-answer test at zero noise in
 every configuration tried: a polynomial library at three sparsity penalties
@@ -1198,24 +1016,16 @@ the law through $q^2$, used $q$ alone, or returned $\{1, \qsm, (\qsm)^2\}$. The 
 expected failure. Its grid run was gated on one fit at the grid's size (20 probes, 200 times)
 taking at most 300\,s. The measured fit took 1,144\,s, which projects to 68.7\,h for the 216
 subgrid fits, and returned only a constant. M8 was therefore not run on the grid.
-% source: tests/test_p2.py:test_kan_symbolic_recovers_ldf_at_zero_noise (xfail, strict = True);
-% results/p2_cost_gates.json (limit_s 300.0, sec_per_fit 1144.44, projected_h 68.67,
-% fits_on_subgrid 216, support_on_known_answer ["1"]); p2_pilot_costs.py (N_PROBE 20, N_T 200);
-% PREREG_P2 s.3 (M8) and s.10.
 
 \subsection*{M9: slow-manifold discovery}
 M9 regresses the state $q$, not its rate, on the $q$-free features $\{1, c, T, c^2, \qsm\}$ by
 M4's enumeration with up to 3 terms and the same floored BIC. It runs on every
 non-isothermal L1 cell, O1, every $(\sigma, \varepsilon)$, 60 replicates. Success is the
 support $\{\qsm\}$ with coefficient 1 within 5\,\%.
-% source: p2/methods.py:slow_manifold (max_terms = 3); p2_grid_extra.py:fit_m9, run (cmd m9);
-% p2/metric.py:success_manifold (tol = 0.05); PREREG_P2 s.4.3.
 
 \paragraph{Known-answer tests.} On the known-answer system, M9 recovers $q = \qsm$ at
 $k = 100$\,s$^{-1}$ and correctly does not at $k = 0.002$\,s$^{-1}$. Through the grid wrapper
 on the five-probe system at $k = 20$\,s$^{-1}$, it succeeds.
-% source: tests/test_p2.py:test_slow_manifold_finds_equilibrium_when_fast_and_not_when_slow,
-% test_grid_extra_m9_recovers_the_slow_manifold_near_equilibrium.
 
 \subsection*{M1: universal differential equation (demonstration)}
 M1 places a network in the uptake term of the column model. The network has two hidden layers
@@ -1232,12 +1042,6 @@ training stops and keeps the best parameters (correction B88). The trained rate 
 solved states is read out by M4 on Lib-B and by PySR with M7's settings; success on either
 counts. M1 ran once: Langmuir, $\Pe \times 1$, $\sigma = 2\,\%$, $\varepsilon = 0$, O3, the 9
 $\Da$ levels, one replicate.
-% source: p2_grid_extra.py:_m1_rate, fit_m1 (M1_NZ = 50, M1_MAXITER = 50, M1_BUDGET_S = 7200,
-% 0.3 * jax.random.normal, PRNGKey(seed)), _train_lbfgs (maxfun = maxiter + 10), run (cmd m1);
-% p2/jaxcol.py:solve (Kvaerno5, PIDController rtol 1e-6 atol 1e-9, dt0 1e-3, max_steps 200_000);
-% PREREG_P2 s.9 A4.
-% DIFF: A4 says the inputs are "scaled by c_in, q_max and T_in"; the code feeds (T - T_in)/10,
-% a shift by T_in and a fixed 10 K scale, not a division by T_in.
 
 \paragraph{Pilot and tests.} The JAX column matches the reference solver to better than
 $5\times10^{-3}$ on the exit curve, and $N_z = 50$ differs from $N_z = 400$ by 0.55\,\%. One
@@ -1247,12 +1051,6 @@ on a fresh column ($k = 0.002$\,s$^{-1}$) runs two L-BFGS steps and checks that 
 finite and the readout returns; it does not test recovery. Three tests check the B88 rule:
 training keeps the best parameters when the solver fails, and a failure on the first
 evaluation is still an error. M1 has no known-answer recovery test.
-% source: results/p2_pilot_m1.json (exit_change_50_vs_400 0.00552, grad_nn_s 145.2,
-% epochs_in_2h_at_grad_nn 49.6); tests/test_p2.py:test_jax_column_matches_verified_solver,
-% test_m1_demo_trains_and_reads_out_on_a_fresh_known_answer_column; tests/test_m1_train.py;
-% PREREG_P2 s.3 (M1 feasibility RESOLVED).
-% NOTE: the smoke test was added with A4 (after the freeze) and the B88 tests after the grid ran,
-% so "passed before the freeze" does not apply to M1's tests.
 
 \subsection*{Success metrics}
 L1 succeeds when the selected support is exactly $\{\qsm, q\}$, the $\qsm$ coefficient is
@@ -1262,9 +1060,6 @@ $\hat k(q) = -(\text{coef}(q) + \text{coef}(cq)\,c + 2\,\text{coef}(q^2)\,q)$ is
 equal bins of $q/q_{\max}$; the state dependence is found when $\{\qsm, q\}$ are selected,
 the Spearman correlation over the bins is below $-0.8$, and the top bin is at most 0.6 of the
 bottom bin. A fit that raised an error counts as a failure.
-% source: p2/metric.py:success_L1 (ratio_tol = 0.10), k_accuracy, success_L2 (n_bins = 10,
-% rho_max = -0.8, drop_max = 0.6); p2_grid_o1.py, p2_grid_extra.py (error rows success False);
-% PREREG_P2 s.4.3 and s.9 A2.4.
 
 \subsection*{Profile-likelihood identifiability}
 Identifiability is judged with the true law known and with the same measured isotherm the
@@ -1276,8 +1071,6 @@ least 5 points lie inside or the step ratio falls below 1.001. The reported ends
 neighbours, so the interval is conservative. As first run, the O1 profile used 21 points per
 pass; it was corrected to the pre-registered 41 before the corrected O1 rows were computed
 (Note~S2).
-% source: p2/identifiability.py:_profile (n_fine; 6 passes, okf.size >= 5, fine[1]/fine[0] < 1.001),
-% profile_interval_o1 (n_fine = 41), identifiable; PREREG_P2 s.3 Phase A (ii), s.4.3; RETRACTIONS_P2 B89.
 
 \paragraph{O1.} The log-likelihood is the Gaussian sum over all 20 probes. For each probe,
 $\qs(t)$ is built by PCHIP interpolation of the observed $c$ and $T$ on a grid 4 times finer
@@ -1288,11 +1081,6 @@ coarse likelihood peaks at either end of that grid, the profile raises an error,
 as not identifiable. The noise standard deviation in the likelihood is
 $\max(\sigma, 10^{-4})$ times the range of the observed $q$. O1 identifiability runs on every
 non-isothermal L1 cell, every $(\sigma, \varepsilon)$, 60 replicates.
-% source: p2/identifiability.py:loglik_o1, _qstar_path (UPSAMPLE = 4, PchipInterpolator), _ldf_exact,
-% profile_interval_o1 (edge ValueError), O1_K_GRID = np.logspace(-7, 1, 81);
-% p2_grid_extra.py:run (cmd o1ident, sq = max(sigma, 1e-4) * ptp(q)); PREREG_P2 s.9 A6.
-% NOTE: the likelihood SD uses the range of the OBSERVED probe q (noisy), while the noise was drawn
-% with SD sigma x the full-field range (p2_observe.py). PREREG_P2 does not fix this choice.
 
 \paragraph{O2 and O3.} Each point of the profile is a full column solve at $N_z = 100$ with
 the measured isotherm, scored on the interior $c$ and $T$ probes (O2) or the outlet $c$ and
@@ -1302,10 +1090,6 @@ at 600\,s of wall time; a capped solve scores $-\infty$, and each row records th
 values and whether one lies within one coarse step ($10^{6/24}$) of the interval. These run on
 the subgrid of all $\Da$, both isotherms, $\Pe \times 1$, L1, $\sigma \in \{0.5, 2\}\,\%$,
 $\varepsilon \in \{0, 2\}\,\%$, with 3 replicates (216 rows per observation model).
-% source: p2/identifiability.py:_profile (default k_grid = np.logspace(-6, 0, 25)),
-% profile_interval_probes, profile_interval_outlet, _loglik_probes, _loglik_outlet, _with_cap,
-% _solve_scored; p2_grid_o23.py SOLVE_CAP_S = 600, COARSE_STEP = 10 ** (6 / 24), run_o3, run_o2_ident
-% (n_z = 100, product((0.005, 0.02), (0.0, 0.02), range(3))); PREREG_P2 s.9 A5.
 
 \paragraph{Known-answer tests.} The exact O1 update agrees with \texttt{solve\_ivp} on a
 piecewise-linear $\qs$ for $kh$ from $10^{-4}$ to 100 (a test added with the B90 correction;
@@ -1318,12 +1102,4 @@ grid whose edge holds the peak. The single-probe profile on a fresh non-isotherm
 profiles on a fresh low-$\Da$ run ($k = 2\times10^{-4}$\,s$^{-1}$) contain $k$ with
 $\mathrm{hi}/\mathrm{lo} < 2$. The solve cap scores a capped solve as $-\infty$, records it, and
 leaves an uncapped solve unchanged.
-% source: tests/test_ldf_exact.py (B90); tests/test_p2.py:test_o1_exact_ldf_likelihood_matches_the_ode_reference,
-% test_o1_profile_over_all_probes_brackets_k, test_ode_profile_with_temperature_brackets_k_on_nonisothermal_probe,
-% test_outlet_profile_likelihood_brackets_k_in_kinetic_regime, test_probe_profile_likelihood_brackets_k_in_kinetic_regime,
-% test_profile_interval_brackets_truth_and_is_narrow_at_low_noise; tests/test_profile_range.py (A6);
-% tests/test_solve_cap.py (A5).
-% NOTE: the A5 and A6 tests were written during and after the grid, not before the freeze.
-% Test suite re-run after B90 on 2026-11-09 (python -m pytest tests -v): 91 passed, 2 xfailed (the
-% documented M8 known-answer failure and the ODR-BINDy coefficient tolerance), 4,586 s; log logs/pytest_p2.log.
 

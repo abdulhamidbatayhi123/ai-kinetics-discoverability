@@ -1,5 +1,5 @@
 {
- "_what": "E16 read with the pre-registered k-aware rule (amendment A1.6): success also needs the fitted k = -coef(q) within a factor of two of the truth. Post hoc, written 2027-01-02 after E16's outcome was read and an independent reader asked for it. No fit is rerun: same rows, slices, selection (replicates 0-14), estimation (15-59) and boundary code as p2_e16_summary.py, whose published boundaries are reproduced first (the script stops if one differs). Reads results/e16_rows (unpack results/e16_rows.tar.xz), results/p2_e16_summary.json, results/p2_verdicts.json; writes results/p2_e16_kaware.json.",
+ "_what": "E16 read with the pre-registered k-aware rule (amendment A1.6): success also needs the fitted k = -coef(q) within a factor of two of the truth. Post hoc, written 2027-01-02 after E16's outcome was read and an AI-assisted reader asked for it. No fit is rerun: same rows, slices, selection (replicates 0-14), estimation (15-59) and boundary code as p2_e16_summary.py, whose published boundaries are reproduced first (the script stops if one differs). Reads results/e16_rows (unpack results/e16_rows.tar.xz), results/p2_e16_summary.json, results/p2_verdicts.json; writes results/p2_e16_kaware.json.",
  "lin5|ratio": {
   "against_identifiability": {
    "with": 2,

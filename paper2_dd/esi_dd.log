@@ -732,7 +732,7 @@ num;+lnum;mapping=tex-text;" at 10.95pt
 
 (esi_body.tex
 LaTeX Font Info:    Trying to load font information for OT1+minntx on input lin
-e 9.
+e 5.
  (ot1minntx.fd
 File: ot1minntx.fd 2022/01/20 v1.0 font definition file for OT1/minntx
 )
@@ -760,7 +760,7 @@ Requested font "ntxexx" at 8.0pt
  -> ntxexx
 Requested font "ntxexx" at 6.1pt
  -> ntxexx
-LaTeX Font Info:    Trying to load font information for U+msa on input line 9.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
@@ -770,7 +770,7 @@ Requested font "msam10" at 8.0pt
  -> msam10
 Requested font "msam7" at 6.1pt
  -> msam7
-LaTeX Font Info:    Trying to load font information for U+msb on input line 9.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
@@ -781,7 +781,7 @@ Requested font "msbm10" at 8.0pt
 Requested font "msbm7" at 6.1pt
  -> msbm7
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-9.
+5.
  (untxmia.fd
 File: untxmia.fd 2018/04/14 Fontinst v1.933 font definitions for U/ntxmia.
 )
@@ -792,7 +792,7 @@ Requested font "ntxmia" at 8.0pt
 Requested font "ntxmia" at 6.1pt
  -> ntxmia
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-9.
+5.
  (untxsym.fd
 File: untxsym.fd 2015/03/20 Fontinst v1.933 font definitions for U/ntxsym.
 )
@@ -803,7 +803,7 @@ Requested font "ntxsym" at 8.0pt
 Requested font "ntxsym" at 6.1pt
  -> ntxsym
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-9.
+5.
 
 (untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
@@ -821,7 +821,7 @@ Requested font "ntxexa" at 8.0pt
 Requested font "ntxexa" at 6.1pt
  -> ntxexa
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 27.
+(Font)              scaled to size 10.0pt on input line 18.
 Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+t
 num;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Bold.otf
@@ -891,12 +891,12 @@ Requested font "[lmmono10-regular]:" at 10.0pt
 
 ]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 68.
+(Font)              scaled to size 9.0pt on input line 57.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 9.0pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
-(Font)              scaled to size 9.0pt on input line 69.
+(Font)              scaled to size 9.0pt on input line 58.
 Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+t
 num;+lnum;mapping=tex-text;" at 9.0pt
  -> TeXGyreTermesX-Bold.otf
@@ -930,13 +930,13 @@ Requested font "[lmmono10-regular]:" at 10.95pt
 
 ]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
-(Font)              scaled to size 10.95pt on input line 270.
+(Font)              scaled to size 10.95pt on input line 222.
 Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
 +tnum;+lnum;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Italic.otf
  [5] [6] [7] [8] [9]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 629.
+(Font)              scaled to size 8.0pt on input line 555.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 8.0pt
  -> TeXGyreTermesX-Regular.otf
@@ -961,20 +961,20 @@ Requested font "ntxsyc" at 6.2pt
 Requested font "ntxexa" at 6.2pt
  -> ntxexa
  [10]
-Underfull \hbox (badness 2503) in paragraph at lines 706--717
+Underfull \hbox (badness 2503) in paragraph at lines 628--638
 \TU/TeXGyreTermesX(0)/m/n/10.95 Every defect found in the design, code or text 
 after it was written is recorded in a public ledger
  []
 
 [11]
-Underfull \hbox (badness 10000) in paragraph at lines 827--836
+Underfull \hbox (badness 10000) in paragraph at lines 729--738
 \TU/TeXGyreTermesX(0)/m/n/10.95 All three sets of verdicts are public (\TU/lmtt
 /m/n/10.95 results/p2_verdicts_asrun.json\TU/TeXGyreTermesX(0)/m/n/10.95 , \TU/
 lmtt/m/n/10.95 results/
  []
 
 
-Underfull \hbox (badness 1406) in paragraph at lines 827--836
+Underfull \hbox (badness 1406) in paragraph at lines 729--738
 \TU/lmtt/m/n/10.95 p2_verdicts_preB90.json \TU/TeXGyreTermesX(0)/m/n/10.95 and 
 \TU/lmtt/m/n/10.95 results/p2_verdicts.json\TU/TeXGyreTermesX(0)/m/n/10.95 ). A
 s first run, the Langmuir positive
@@ -982,7 +982,7 @@ s first run, the Langmuir positive
 
 [12] [13] [14] [15] [16] [17]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 6.1pt on input line 1260.
+(Font)              scaled to size 6.1pt on input line 1058.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 6.1pt
  -> TeXGyreTermesX-Regular.otf
@@ -1043,12 +1043,12 @@ language=dflt;-ss05;+tnum;+lnum;+sups;+smcp;+pcap;mapping=tex-text;"
 ;language=dflt;-ss05;+tnum;+lnum;+sups;+smcp;+pcap;mapping=tex-text;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(1)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 12.
+(Font)              scaled to size 10.95pt on input line 10.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;+sups;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Regular.otf
  [18] [19]) (esi_note_s5.tex
-[20] (esi_tab_library.tex)) [21] (esi_figs.tex
+[20] (esi_tab_library.tex) (esi_tab_lastcrossing.tex) [21]) [22] (esi_figs.tex
 File: ../paper2_cs//figures/fig_ed9_asrun.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_ed9_asrun.pdf>
 File: ../paper2_cs//figures/fig_ed1_h2b_langmuir.pdf Graphic file (type pdf)
@@ -1072,10 +1072,9 @@ File: ../paper2_cs//figures/fig_ed8_coverage.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_ed8_coverage.pdf>
 File: ../paper2_cs//figures/fig_ed6_reaction.pdf Graphic file (type pdf)
 <use ../paper2_cs//figures/fig_ed6_reaction.pdf>
-) [22
+) [23
 
-] [23] [24] [25] [26]
-[27] [28] (refs_dd.tex
+] [24] [25] [26] [27] [28] [29] (refs_dd.tex
 Requested font "[lmsans10-regular]:mapping=tex-text;" at 10.0pt
  -> lmsans10-regular
 Requested font "[lmsans10-bold]:mapping=tex-text;" at 10.0pt
@@ -1084,46 +1083,46 @@ Requested font "[lmsans10-bold]:mapping=tex-text;" at 10.0pt
 Underfull \hbox (badness 3503) in paragraph at lines 12--13
 []\TU/TeXGyreTermesX(0)/m/n/10 K. Katsoulas, M. Tirapelle, E. Sorensen and L. M
 azzei, \TU/TeXGyreTermesX(0)/m/it/10 J. Chromatogr. A\TU/TeXGyreTermesX(0)/m/n/
-10 , \TU/TeXGyreTermesX(0)/b/n/10 2023\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyr
-eTermesX(0)/m/it/10 1708\TU/TeXGyreTermesX(0)/m/n/10 , 464345, DOI:
+10 , 2023, \TU/TeXGyreTermesX(0)/b/n/10 1708\TU/TeXGyreTermesX(0)/m/n/10 , 4643
+45, DOI:
  []
 
 
 Underfull \hbox (badness 5403) in paragraph at lines 13--14
 []\TU/TeXGyreTermesX(0)/m/n/10 R. F. DeJaco and A. J. Kearsley, \TU/TeXGyreTerm
 esX(0)/m/it/10 Commun. Nonlinear Sci. Numer. Simul.\TU/TeXGyreTermesX(0)/m/n/10
- , \TU/TeXGyreTermesX(0)/b/n/10 2024\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyreT
-ermesX(0)/m/it/10 131\TU/TeXGyreTermesX(0)/m/n/10 , 107794, DOI:
+ , 2024, \TU/TeXGyreTermesX(0)/b/n/10 131\TU/TeXGyreTermesX(0)/m/n/10 , 107794,
+ DOI:
  []
 
 
 Underfull \hbox (badness 5832) in paragraph at lines 20--21
 []\TU/TeXGyreTermesX(0)/m/n/10 S. Vajda, H. Rabitz, E. Walter and Y. Lecourtier
 , \TU/TeXGyreTermesX(0)/m/it/10 Chem. Eng. Commun.\TU/TeXGyreTermesX(0)/m/n/10 
-, \TU/TeXGyreTermesX(0)/b/n/10 1989\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyreTe
-rmesX(0)/m/it/10 83\TU/TeXGyreTermesX(0)/m/n/10 , 191–219, DOI:
+, 1989, \TU/TeXGyreTermesX(0)/b/n/10 83\TU/TeXGyreTermesX(0)/m/n/10 , 191–219, 
+DOI:
  []
 
 
 Underfull \hbox (badness 2469) in paragraph at lines 27--28
 []\TU/TeXGyreTermesX(0)/m/n/10 U. Fasel, J. N. Kutz, B. W. Brunton and S. L. Br
 unton, \TU/TeXGyreTermesX(0)/m/it/10 Proc. R. Soc. A\TU/TeXGyreTermesX(0)/m/n/1
-0 , \TU/TeXGyreTermesX(0)/b/n/10 2022\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeXGyre
-TermesX(0)/m/it/10 478\TU/TeXGyreTermesX(0)/m/n/10 , 20210904, DOI:
+0 , 2022, \TU/TeXGyreTermesX(0)/b/n/10 478\TU/TeXGyreTermesX(0)/m/n/10 , 202109
+04, DOI:
  []
 
-[29
+[30
 
 ]
 Underfull \hbox (badness 1057) in paragraph at lines 52--53
 []\TU/TeXGyreTermesX(0)/m/n/10 S. Prabhu, N. Kosir, M. V. Kothare and S. Rangar
 ajan, \TU/TeXGyreTermesX(0)/m/it/10 Ind. Eng. Chem. Res.\TU/TeXGyreTermesX(0)/m
-/n/10 , \TU/TeXGyreTermesX(0)/b/n/10 2025\TU/TeXGyreTermesX(0)/m/n/10 , \TU/TeX
-GyreTermesX(0)/m/it/10 64\TU/TeXGyreTermesX(0)/m/n/10 , 2601–2615, DOI:
+/n/10 , 2025, \TU/TeXGyreTermesX(0)/b/n/10 64\TU/TeXGyreTermesX(0)/m/n/10 , 260
+1–2615, DOI:
  []
 
-[30]) [31] (esi_dd.aux)
+[31]) [32] (esi_dd.aux)
 Package rerunfilecheck Info: File `esi_dd.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  )
-Output written on esi_dd.xdv (31 pages, 937380 bytes).
+Output written on esi_dd.xdv (32 pages, 972692 bytes).

@@ -1,6 +1,3 @@
-% Note S5 of the ESI: the library tests E15 and E16. Hand-written; numbers bound by build_dd.py (dd_bindings);
-% the table is written by build_dd.py (esi_tab_library.tex). Sources: results/p2_e15_summary.json,
-% results/p2_e16_summary.json, results/p2_e16_failures.json; EXPLORATORY_P2 E15, E16.
 \section*{Note S5: the two tests of the candidate library (E15 and E16)}
 Both tests are post hoc: they were declared, with their readings, after the verdicts and after E2 to E14, and before they ran
 (\texttt{EXPLORATORY\_P2.md}). They use the O1 observations of the grid unchanged, for both isotherms, the three P\'eclet numbers, the
@@ -13,8 +10,8 @@ same successes in 1,152 test fits.
 With $d = \qsm - q$, the candidate terms were $d$, $d\,c/c_{\mathrm{in}}$, $d\,q/q_{\max}$, $d\,(T-T_{\mathrm{in}})/T_{\mathrm{in}}$ and $d^2/q_{\max}$, and success
 meant returning $d$ alone with a positive coefficient. The declared reading was \emph{mixed}. Of the 35 slices with a boundary for both this library
 and the grid's, 22 gained at least 0.25 decade (63\,\%, where two thirds were asked); the median gain was 0.37 decade. The gap to identifiability closed in none of
-62 slices (median 2.10 decades left). This test used the grid's original boundary rule, under which a method that succeeds at every level has no boundary and another
-method is chosen; the boundaries of the slices without noise and isotherm error are therefore lower limits. Without those slices the smallest gap is 1.24 decades (59 slices). Against the plain five-term library, in the 16 slices at $\Pe \approx 94$ where both had a
+62 slices (median 2.10 decades left, fitted boundaries). This test used the grid's original boundary rule, under which a method that succeeds at every level has no boundary and another
+method is chosen; the boundaries of the slices without noise and isotherm error are therefore lower limits. Without those slices the smallest gap is 1.24 decades (59 slices), or 1.02 decades by the last crossing defined below (61 slices). Against the plain five-term library, in the 16 slices at $\Pe \approx 94$ where both had a
 boundary, it was at least 0.25 decade better in four, equal in four and worse in eight, so the gain was not credited to the equilibrium
 structure. All 98 step-isotherm levels with at least 50\,\% success were informative.
 
@@ -29,18 +26,37 @@ boundary by a median of 0.38 decade for $cq$ (15 slices), 0.29 for $q^2$ (15) an
 \small
 \input{esi_tab_library.tex}
 \end{center}
-\noindent Discovery boundary ($\Da$) with each library and identifiability boundary, by noise $\sigma$ and isotherm error $\varepsilon$: lowest to highest value over
-the six slices (two isotherms, three P\'eclet numbers), and in brackets the number of slices with a boundary. ``None'': no slice had a boundary.
+\noindent Fitted discovery boundary ($\Da$) with each library and fitted identifiability boundary, by noise $\sigma$ and isotherm error $\varepsilon$: lowest to highest value over
+the six slices (two isotherms, three P\'eclet numbers), and in brackets the number of slices with a boundary. ``None'': no slice had a fitted boundary, which does not mean that no slice had success (see the next table).
+
+\paragraph{The boundaries read as the last crossing (E17).} Written down on 2 January 2027, after two AI-assisted readers of the article had pointed to
+the problem and given figures of their own, and before it was computed here; no fit was rerun. The fitted boundary is the crossing of one falling curve. In
+24 of the 56 slices with a fitted five-term boundary the selected method succeeded in fewer than half of the replicates at $\Da = 0.1$ and in more at a higher
+rate. An example is the step isotherm at $\Pe \approx 94$ with 2\,\% noise and an exact isotherm: success was 0, 0.22, 0.96, 1, 1, 0.71 and 0.09 at the
+seven levels from $\Da = 0.1$ to 100, and the fitted boundary is 2.2. The \emph{last level} is the highest $\Da$ with success in at least half of the 45 estimation
+replicates; the \emph{last crossing} interpolates success linearly in $\log_{10}\Da$ from that level to the next. The next table gives the median gap to the fitted identifiability boundary by both readings. With
+eight terms the last crossing lay more than 0.25 decade above the fitted boundary in 26 of 33 slices. Across the 33 slices in which both libraries have both
+readings, five terms raised the last crossing by 0.11 to 3.23 decades (median 0.74); across all 43 slices in which both have a last crossing the median rise was 0.40 decade, and in one slice
+(Langmuir, $\Pe \approx 94$, 2\,\% noise and isotherm error) it fell by 0.68 decade. ``Any method'' takes, in each slice, the method with the highest last crossing on the estimation replicates, symbolic regression
+included where it ran; it was chosen after the fact and is therefore optimistic. Reading identifiability by its own last crossing instead of its fitted boundary left the smallest eight-term gap of any method in the 37 slices of the main test at 0.91 decade (0.80 against the fitted one).
+
+\begin{center}
+\small
+\input{esi_tab_lastcrossing.tex}
+\end{center}
+\noindent Median gap to identifiability in decades (positive: discovery fails first), by noise $\sigma$ and isotherm error $\varepsilon$, and in brackets the number of slices, of six, that
+have a value.
 
 \paragraph{How the fits failed.} Counted after the outcome was read, on the estimation replicates of the 72 slices with noise (29,160 fits per
-library, with the method chosen in each slice). Eight terms: 15.4\,\% recovered the law, 57.8\,\% missed a true term, 26.4\,\% added terms to the
+library, with the method chosen in each slice). Eight terms: 15.4\,\% met the success rule (the right terms, with a ratio within 10\,\%; $k$ not checked), 57.8\,\% missed a true term, 26.4\,\% added terms to the
 true pair, 0.4\,\% returned the pair alone with a wrong ratio or sign. Five terms: 35.8, 23.4, 39.0 and 1.9\,\%. Two terms:
 87.2, 0.8, 0 and 12.0\,\%. The 123 boundaries inside the tested range were refitted with a second minimiser and agreed within 0.001 decade.
 
-\paragraph{When the rate constant must be right as well.} Added on 2 January 2027, after an independent reading of the article. The same fits were read with the
+\paragraph{When the rate constant must be right as well.} Added on 2 January 2027, after an AI-assisted reading of the article. The same fits were read with the
 pre-registered sensitivity rule of the main test: success also needs $-\hat{\xi}_q$ within a factor of two of $k$, with the method chosen again under that rule. Two terms: the
 boundary lies before identifiability in 54 of the 72 slices with noise, with it in 18 and after it in none (gap 0 to 0.98 decade, median 0.45), where the ratio alone gave 61
-after it. Of the successes counted by ratio, 3,120 of 3,188 had such a $k$ at $\Da = 10$, 2,117 of 2,977 at 31.6, 370 of 2,691 at 100, and none of 2,237 at 316 and 1,803 at 1,000.
+after it. Both boundaries are resolved only to the half-decade spacing of the levels, and many success curves fall from all to none within one or two levels, so the split between ``before'' and ``with'' is approximate. The last levels with at least 50\,\% success
+coincided in 27 slices, were one level apart in 41 and two apart in four, always with identifiability the higher; summed over the levels, the number of replicates in which the two-term library succeeded was smaller than the number in which $k$ was identifiable in 69 slices and equal to it in three. Of the successes counted by ratio, 3,120 of 3,188 had such a $k$ at $\Da = 10$, 2,117 of 2,977 at 31.6, 370 of 2,691 at 100, and none of 2,237 at 316 and 1,803 at 1,000.
 Five terms: before in 54 slices, with it in one, no boundary in 17; the median gaps at 0.5\,\% noise become 0.47 (exact isotherm) and 0.69 decade (0.5\,\% isotherm error).
 
 \paragraph{An adequacy check that did not work.} A practitioner cannot know whether a five-term law is right. As a possible warning, the
