@@ -7,7 +7,8 @@ Abdulhamid Batayhi (Yıldız Technical University, ORCID
 ORCID [0009-0006-3269-5398](https://orcid.org/0009-0006-3269-5398)).
 
 **Start here.** The current manuscript and its ESI are `paper2_dd/main_dd.pdf` and `paper2_dd/esi_dd.pdf`;
-`python paper2_dd/build_dd.py` rebuilds both and checks every number against the results files.
+`python paper2_dd/build_dd.py` rebuilds both and checks every number against the results files; it needs Tectonic (path in the
+environment variable `TECTONIC`) and no column solve, because the two fields drawn in Fig. 3 are shipped in `data/p2/`.
 [`paper2_dd/FIGURES.md`](paper2_dd/FIGURES.md) names the script and the data files behind every figure. The results files
 are in `results/`, the frozen pre-registration is `PREREG_P2_discoverability.md`, and analyses added later are declared in
 `EXPLORATORY_P2.md`. The earlier version in `paper2/` is kept as it was submitted.
@@ -167,7 +168,7 @@ git diff --stat results/p2_verdicts.json   # prints nothing: the shipped verdict
 python -m pytest                 # the full test suite: about 76 min (logs/pytest_p2.log)
 ```
 
-The fields are not tracked, so `p2_generate.py` must run before Fig. 2 (`fig_p2_examples.py`), the
+The fields are not tracked (except the two drawn in Fig. 3 of the current article), so `p2_generate.py` must run before Fig. 2 (`fig_p2_examples.py`), the
 Source Data (`p2_source_data.py`) and the two tests in `tests/test_e8_sampling.py`; those tests are
 skipped, with the reason, while the fields are absent. In `logs/pytest_p2.log` the ten tests now
 marked `slow` took 72 of the 76 minutes.
@@ -271,7 +272,7 @@ written before the move record the original freeze commit (`fafed1b` for A4, her
 | Path | Contents |
 |---|---|
 | `p2/` | harness: discovery methods, weak form, errors-in-variables, identifiability (profile likelihood), analysis estimands, success metrics |
-| `p2_generate.py`, `data/p2/manifest.json` | ground-truth fields (regenerated from the manifest; the `.npz` files are not tracked) |
+| `p2_generate.py`, `data/p2/manifest.json` | ground-truth fields (regenerated from the manifest; of the `.npz` files only the two drawn in Fig. 3 of the current article are tracked) |
 | `p2_observe.py` | observation models O1 to O3, noise and isotherm error |
 | `p2_rstats.py` | the ground-truth quantities behind H2a's error ratio (`results/p2_rstats.json`) |
 | `p2_grid_o1.py`, `p2_grid_o23.py`, `p2_grid_extra.py` | freeze-guarded grid drivers, resumable row by row |
