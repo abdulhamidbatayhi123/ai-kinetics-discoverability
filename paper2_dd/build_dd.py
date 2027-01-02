@@ -91,7 +91,7 @@ def library_numbers():
     b = H["b_split"]
     med = lambda c: f"{b[c]['ident-lin5']['median']:.2f}"
     main = [
-        ("E16 wrong-ratio share (abstract)", f"ratio made up {P('full', 'only the pair', 1)}{pc} of the fits"),
+        ("E16 wrong-ratio share (abstract)", f"terms: {P('full', 'only the pair', 1)}{pc} of fits to noisy data had the right terms with a wrong ratio"),
         ("E16 median rise (abstract)", f"by a median of {a['min_med_max'][1]:.2f} decade"),
         ("E16 tally", f"rule in {P('full', 'ok')}{pc} of its fits; {P('full', 'misses')}{pc} of the fits missed a true term and "
                       f"{P('full', 'adds')}{pc} added terms to the true pair"),
@@ -195,12 +195,13 @@ def last_level_numbers(main, esi, checks):
     lv, k2 = H["two terms with k, levels below identifiability"], H["two terms with k, fewer/equal/more successes than identifiable"]
     m = lambda c, r: med[c][r][0]
     q5 = [m(f"sigma=0.05|eps={e}", r) for e in ("0.0", "0.005", "0.02") for r in ("five fitted", "five last")]
+    B5, B8, one = H["bands, five terms, 72 noisy"], H["bands, 37, selected"], H["37: any method, both limits as last levels, steps of the grid between them"]
     main += [
-        ("E17 abstract, any method", f"(at least {lo(anyc):.1f} decade by the most generous post hoc reading)"),
-        ("E17 abstract, rise", f"decade ({rise['min_med_max'][1]:.2f} by the last 50{pc} crossing)"),
+        ("E17 abstract, any method", f"(at least {lo(anyc):.2f} decade for any method, read post hoc)"),
+        ("E17 abstract, rise", f"decade ({rise['min_med_max'][1]:.2f} by the last 50{pc} crossing, over {rise['n']} conditions)"),
         ("E17 bands", f"In {V['bands among slices with success'][0]} of the 37 slices the selected method succeeded in fewer than half"),
         ("E17 selected", f"was at least {lo(sel):.1f} decades, with a median of {mid(sel):.1f}"),
-        ("E17 any", f"least {lo(anyc):.1f} decade (median {mid(anyc):.1f}); by the last tested level it was at least {lo(anyl):.2f} decades, and below 1.6 in {small} slices"),
+        ("E17 any", f"least {lo(anyc):.2f} decade (median {mid(anyc):.1f}); by the last tested level it was at least {lo(anyl):.2f} decade, and below 1.6 in {small} slices"),
         ("E17 noisy", f"in all {N['any|last_crossing']['n']} conditions with noise in which any method reached"),
         ("E17 Table 5", f"the gap is $-{lo(anyl):.2f}$ or more negative in the {anyl['n']} slices that have one and smaller than 1.6 decades in {small}"),
         ("E17 split", f"coincided in {lv['0']} of the 72 conditions, were one level apart in {lv['1']} and two apart in four"),
@@ -212,9 +213,11 @@ def last_level_numbers(main, esi, checks):
         ("E17 E15", f"(at least {lo(H['E15, 90 inexact slices, last crossing']):.1f} decade by the last crossing, in {H['E15, 90 inexact slices, last crossing']['n']})"),
         ("E17 isotherm error", f"({cell('0.005', '0.005')[0]:.0f} to {cell('0.005', '0.005')[1]:.0f} and {cell('0.02', '0.0')[0]:.1f} to {cell('0.02', '0.0')[1]:.0f} by the last crossing)"),
         ("E17 cost", f"{cost[0]:.1f} to {cost[2]:.1f} decades, with a median of {cost[1]:.1f}"),
-        ("E17 Section 3.9", f"at least {lo(anyc):.1f} decade short"),
+        ("E17 Section 3.9", f"at least {lo(anyc):.2f} decade short"),
         ("E17 Section 3.9, levels", f"in {H['eight terms, noisy slices where any method reaches 50 % at Da >= 10']} of the 72 conditions with noise some method"),
-        ("E17 conclusions", f"the gap was still at least {lo(anyc):.1f} decade (post hoc)"),
+        ("E17 conclusions", f"the gap was still at least {lo(anyc):.2f} decade (post hoc)"),
+        ("E17 fitted against last level", f"In {B5['by more than 0.25 decade']} of these the fitted boundary lies more than 0.25 decade below the last level with success; in the other nine"),
+        ("E17 rise, both readings", f"(the median is {r33['min_med_max'][1]:.2f} decade in the {r33['n']} conditions with both readings)"),
         ("E17 conclusions, rise", f"{rise['min_med_max'][1]:.2f} by the last 50{pc} crossing, which rose in {rise['n_up']} of {rise['n']}"),
         ("E17 conclusions, cost", f"({cost[0]:.1f} to {cost[2]:.1f} by the last crossing)"),
     ]
@@ -227,6 +230,7 @@ def last_level_numbers(main, esi, checks):
         ("E17 rise", f"by {r33['min_med_max'][0]:.2f} to {r33['min_med_max'][2]:.2f} decades (median {r33['min_med_max'][1]:.2f}); across all {rise['n']} slices in which both have a last crossing the median rise was {rise['min_med_max'][1]:.2f} decade"),
         ("E17 fall", f"it fell by {-rise['min_med_max'][0]:.2f} decade"),
         ("E17 identifiability", f"at {lo(V['any|last_crossing, identifiability read the same way']):.2f} decade ({lo(anyc):.2f} against the fitted one)"),
+        ("E17 last levels", "half a decade) in one of them"),
         ("E17 levels", f"coincided in {lv['0']} slices, were one level apart in {lv['1']} and two apart in four"),
         ("E17 successes", f"identifiable in {k2[0]} slices and equal to it in three"),
     ]
@@ -234,7 +238,26 @@ def last_level_numbers(main, esi, checks):
     m7 = json.load(open(os.path.join(ROOT, "results", "p2_extra_m7.json"), encoding="utf-8"))["rows"]
     pysr = lambda c: sum(bool(m7[f"{c}|{r}|m7|strong"]["success"]) for r in range(15, 60))
     e05 = [S[f"sigma=0.005|eps=0.005|step|pe={p}"]["any"] for p in ("0.2", "1.0", "5.0")]
+    vd = json.load(open(os.path.join(ROOT, "results", "p2_verdicts.json"), encoding="utf-8"))["H2b"]
+    sr = [v for k, v in vd.items() if k in S and v["best_method"] == "m7|strong"]
+    oracle = H["errors-in-variables, all 96 slices: where at least half succeed"]
+    o3 = json.load(open(os.path.join(ROOT, "results", "p2_o3_ident.json"), encoding="utf-8"))["rows"]
+    seen = {}
+    for k, v in o3.items():
+        c, s, e, _ = k.split("|")
+        iso, law, _, da = c.split("_")
+        if law == "L1":
+            seen.setdefault(f"sigma={s}|eps={e}|{iso}|pe=1.0", {}).setdefault(float(da[2:]), []).append(v["identifiable"])
+    beyond = [max(d for d, x in f.items() if 2 * sum(x) >= len(x)) / S[k]["any"]["last_level"] for k, f in seen.items()]
+    o1 = json.load(open(os.path.join(ROOT, "results", "p2_o1.json"), encoding="utf-8"))["rows"]
     checks += [
+        ("symbolic regression competed in eight slices and was selected in four without a fitted boundary", sum(v["ran_m7"] for v in S.values()) == 8 and [v["da_disc"] for v in sr] == [None] * 4),
+        ("errors-in-variables: 50 % in six Langmuir slices at 0.5 % noise, only at Da 31.6, 23 to 45 of 45", len(oracle) == 6 and all(k.startswith(("sigma=0.005|eps=0.0|langmuir", "sigma=0.005|eps=0.005|langmuir")) and [round(float(d), 1) for d in x] == [31.6] for k, x in oracle.items())
+         and (round(45 * min(y for x in oracle.values() for y in x.values())), max(y for x in oracle.values() for y in x.values())) == (23, 1.0)),
+        ("outlet: higher level in seven of eight slices, equal in one", len(beyond) == 8 and sorted(x > 1.01 for x in beyond) == [False] + [True] * 7 and abs(min(beyond) - 1) < 1e-2),
+        ("strong-form best subset: no success without noise", not any(v["success"] for k, v in o1.items() if k.endswith("|best_subset|strong") and k.split("|")[1] == "0.0")),
+        ("bands: 24 five-term, 15 with the last level above; 12 of 13 in the main test", (B5["bands with a fitted boundary"], B5["last level above it"], B5["by more than 0.25 decade"], B8["bands with a fitted boundary"], B8["last level above it"]) == (24, 15, 15, 13, 12)),
+        ("E17: one step or more between the last levels", min(map(int, one)) == 1 and one["1"] == 1 and sum(one.values()) == 36),
         ("E17: discovery first in all 36 and 44", ew(anyc) == ew(anyl) == {"before": 36} and ew(N["any|last_crossing"]) == {"before": 44}),
         ("E17: one slice without 50 % at any level", len(H["37: no method reaches 50 % at any level"]) == 1),
         ("E17: two levels apart in four, never the other way", lv["2"] == 4 and len(lv) == 3 and k2[1] == 3 and k2[2] == 0),

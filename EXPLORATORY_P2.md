@@ -518,6 +518,10 @@ main analysis selected in each condition and for any method (the largest over al
 this includes symbolic regression where it ran), and for the five-term library. The reference is the registered identifiability boundary; as
 a check, identifiability is also read by (b). A condition is called a band when the selected method is below 50 % at Da = 0.1 and reaches
 50 % above it. Gaps are log10(discovery) - log10(identifiability), classed with the registered 0.25 decade.
+**Correction, 2 January 2027, after a second pair of readers.** The first version of this script left out the errors-in-variables
+best-subset estimator (M5), although it ran on every cell, so "any method" was not true. It is now in the pool of "any method". It stays out of the
+selected method, as amendment A2.1 fixed, because it is given the true error levels. The smallest gap changed from 0.80 to 0.75 decade; the direction
+of no condition changed. The first version is in the history (commit 4e0f3d2).
 **Two terms with k required.** The grid is half a decade apart; the number of levels between the last level of discovery and the last level of
 identifiability is counted, because the fitted split into "before" and "with" is finer than the grid.
 **Script.** `p2_e17_lastlevel.py` -> `results/p2_e17_lastlevel.json`. It first reproduces the published fitted boundaries and stops otherwise.
