@@ -1,6 +1,9 @@
 # Ground-truth fields: regenerable with p2_generate.py (seeds in data/p2/manifest.json)
 data/p2/*
 !data/p2/manifest.json
+# the two fields drawn in Fig. 3 of paper2_dd, so that its build runs on a fresh copy
+!data/p2/langmuir_L1_pe1_da10.npz
+!data/p2/step_L1_pe1_da10.npz
 
 # Python
 __pycache__/

@@ -7,12 +7,13 @@ Abdulhamid Batayhi (Yıldız Technical University, ORCID
 ORCID [0009-0006-3269-5398](https://orcid.org/0009-0006-3269-5398)).
 
 **Start here.** The current manuscript and its ESI are `paper2_dd/main_dd.pdf` and `paper2_dd/esi_dd.pdf`;
-`python paper2_dd/build_dd.py` rebuilds both and checks every number against the results files.
+`python paper2_dd/build_dd.py` rebuilds both and checks every number against the results files; it needs Tectonic (path in the
+environment variable `TECTONIC`) and no column solve, because the two fields drawn in Fig. 3 are shipped in `data/p2/`.
 [`paper2_dd/FIGURES.md`](paper2_dd/FIGURES.md) names the script and the data files behind every figure. The results files
 are in `results/`, the frozen pre-registration is `PREREG_P2_discoverability.md`, and analyses added later are declared in
 `EXPLORATORY_P2.md`. The earlier version in `paper2/` is kept as it was submitted.
 
-**Added after release v1.4.0-dd (2 January 2027).** Two post hoc readings of stored results, with no fit rerun:
+**Added in release v1.4.2-dd (2 January 2027).** Two post hoc readings of stored results, with no fit rerun:
 `p2_e16_kaware.py` (the two- and five-term libraries when the fitted rate constant must also be right) and
 `p2_e17_lastlevel.py` (every boundary read as the last level, and the last crossing, of 50 % success). The second shows that the
 fitted boundaries lie below the last level with success where a method works only in a middle band of Da: the gaps of 1.6 to 3.7 decades are
@@ -51,12 +52,14 @@ in simulated adsorption columns": Methods before Results, 18 numbered equations,
 the law chosen among three candidates, 200 against about 2,000 observations, and the tests of the candidate library)
 and 5 tables. The study, results and SI text are unchanged. Sources and build: `paper2_dd/` (`part1_front.tex` to
 `part4_end.tex` assembled into `main_dd.tex`; `esi_dd.tex`; `python paper2_dd/build_dd.py` re-checks every number
-binding, the references, the figures and the RSC sections; rules and overrides in `paper2_dd/COMPLIANCE_dd.md`). In this
+binding, the references, the figures and the RSC sections). In this
 version the examples figure is Fig. 4. Release v1.2.0-dd is
 [doi:10.5281/zenodo.25160971](https://doi.org/10.5281/zenodo.25160971); release v1.4.0-dd is
 [doi:10.5281/zenodo.25667259](https://doi.org/10.5281/zenodo.25667259); its text describes the closest recent studies and
 states the limits of the comparison more fully, and adds two post hoc tests of the candidate library (E15, E16; Fig. 9 and ESI
 Note S5). They change the explanation of the gap, not the pre-registered verdicts: the sparse methods fail mostly at choosing the terms, and a library of five terms instead of eight raises the fitted discovery boundary in all 34 comparable slices.
+Release v1.4.2-dd, the version used for the current manuscript, is
+[doi:10.5281/zenodo.25888087](https://doi.org/10.5281/zenodo.25888087); it adds the two post hoc readings described at the top of this file.
 
 ## The question and the answer in brief
 
@@ -154,6 +157,14 @@ python -m pytest -m "not slow"   # the test suite without its ten slowest tests 
 The other figure scripts that need no fields run the same way: `fig_p2_overview.py`,
 `fig_p2_guide.py`, `fig_p2_extended.py` and `fig_p2_ed6_reaction.py`.
 
+**The two analyses added last** read the E16 row files, which are shipped packed (about a minute each):
+
+```bash
+cd results && tar xJf e16_rows.tar.xz && cd ..
+python p2_e16_kaware.py          # -> results/p2_e16_kaware.json
+python p2_e17_lastlevel.py       # -> results/p2_e17_lastlevel.json; stops if a published boundary is not reproduced
+```
+
 **Steps that take half an hour or more.**
 
 ```bash
@@ -165,7 +176,7 @@ git diff --stat results/p2_verdicts.json   # prints nothing: the shipped verdict
 python -m pytest                 # the full test suite: about 76 min (logs/pytest_p2.log)
 ```
 
-The fields are not tracked, so `p2_generate.py` must run before Fig. 2 (`fig_p2_examples.py`), the
+The fields are not tracked (except the two drawn in Fig. 3 of the current article), so `p2_generate.py` must run before Fig. 2 (`fig_p2_examples.py`), the
 Source Data (`p2_source_data.py`) and the two tests in `tests/test_e8_sampling.py`; those tests are
 skipped, with the reason, while the fields are absent. In `logs/pytest_p2.log` the ten tests now
 marked `slow` took 72 of the 76 minutes.
@@ -269,7 +280,7 @@ written before the move record the original freeze commit (`fafed1b` for A4, her
 | Path | Contents |
 |---|---|
 | `p2/` | harness: discovery methods, weak form, errors-in-variables, identifiability (profile likelihood), analysis estimands, success metrics |
-| `p2_generate.py`, `data/p2/manifest.json` | ground-truth fields (regenerated from the manifest; the `.npz` files are not tracked) |
+| `p2_generate.py`, `data/p2/manifest.json` | ground-truth fields (regenerated from the manifest; of the `.npz` files only the two drawn in Fig. 3 of the current article are tracked) |
 | `p2_observe.py` | observation models O1 to O3, noise and isotherm error |
 | `p2_rstats.py` | the ground-truth quantities behind H2a's error ratio (`results/p2_rstats.json`) |
 | `p2_grid_o1.py`, `p2_grid_o23.py`, `p2_grid_extra.py` | freeze-guarded grid drivers, resumable row by row |
